@@ -369,3 +369,6 @@ const _origrenderCdc214=render;render=function(){_origrenderCdc214();renderAgenc
 
 function renderNotarialactscdc(){if(!window.DIAVICIN_NOTARIALACTSCDC||!$(' notarialactscdcView'.trim()))return;const o=DIAVICIN_NOTARIALACTSCDC.build();$(' notarialactscdcNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' notarialactscdcView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['a','Élément'],['b','Règle'],['c','Garde-fou'],['d','Preuve']])}
 const _origrenderCdc215=render;render=function(){_origrenderCdc215();renderNotarialactscdc();};renderNotarialactscdc();
+
+function renderKeyhandovercdc(){if(!window.DIAVICIN_KEYHANDOVERCDC||!$(' keyhandovercdcView'.trim()))return;const o=DIAVICIN_KEYHANDOVERCDC.build();$(' keyhandovercdcNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' keyhandovercdcView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['a','Élément'],['b','Règle'],['c','Garde-fou'],['d','Preuve']])}
+const _origrenderCdc216=render;render=function(){_origrenderCdc216();renderKeyhandovercdc();};renderKeyhandovercdc();

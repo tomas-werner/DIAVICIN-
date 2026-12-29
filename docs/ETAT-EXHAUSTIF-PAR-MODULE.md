@@ -261,3 +261,6 @@ Mandats agences · commercialisation préparés localement, CDC + brainstorm con
 
 ## Lot 215 (2026-12-29)
 Actes notariés · vente préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 214/214, version 3.7.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : notaire, acte signé, conservation foncière et posting serveur. Serveur et portes P0 externes.
+
+## Lot 216 (2026-12-29)
+Livraison · remise des clés préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 215/215, version 3.7.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : PV signé, clés, garanties/SAV et portail acquéreur serveur. Serveur et portes P0 externes.

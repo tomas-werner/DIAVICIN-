@@ -251,3 +251,6 @@ Actes notariés · vente préparés localement, CDC + brainstorm conservés, act
 
 ## Lot 216 (2026-12-29)
 Livraison · remise des clés préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 215/215, version 3.7.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : PV signé, clés, garanties/SAV et portail acquéreur serveur. Serveur et portes P0 externes.
+
+## Lot 217 (2026-12-29)
+Copropriété · appels de charges préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 216/216, version 3.7.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : appels émis, encaissements, relances consenties et comptabilité serveur. Serveur et portes P0 externes.

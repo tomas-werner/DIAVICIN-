@@ -267,3 +267,6 @@ Livraison · remise des clés préparés localement, CDC + brainstorm conservés
 
 ## Lot 217 (2026-12-29)
 Copropriété · appels de charges préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 216/216, version 3.7.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : appels émis, encaissements, relances consenties et comptabilité serveur. Serveur et portes P0 externes.
+
+## Lot 218 (2026-12-29)
+Mainlevées · garanties hypothécaires préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 217/217, version 3.8.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : banque, acte de mainlevée, conservation foncière et journal signé serveur. Serveur et portes P0 externes.

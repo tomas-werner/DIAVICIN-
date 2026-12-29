@@ -375,3 +375,6 @@ const _origrenderCdc216=render;render=function(){_origrenderCdc216();renderKeyha
 
 function renderCondochargescdc(){if(!window.DIAVICIN_CONDOCHARGESCDC||!$(' condochargescdcView'.trim()))return;const o=DIAVICIN_CONDOCHARGESCDC.build();$(' condochargescdcNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' condochargescdcView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['a','Élément'],['b','Règle'],['c','Garde-fou'],['d','Preuve']])}
 const _origrenderCdc217=render;render=function(){_origrenderCdc217();renderCondochargescdc();};renderCondochargescdc();
+
+function renderMortgagereleasecdc(){if(!window.DIAVICIN_MORTGAGERELEASECDC||!$(' mortgagereleasecdcView'.trim()))return;const o=DIAVICIN_MORTGAGERELEASECDC.build();$(' mortgagereleasecdcNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' mortgagereleasecdcView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['a','Élément'],['b','Règle'],['c','Garde-fou'],['d','Preuve']])}
+const _origrenderCdc218=render;render=function(){_origrenderCdc218();renderMortgagereleasecdc();};renderMortgagereleasecdc();

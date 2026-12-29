@@ -396,3 +396,6 @@ const _origrenderFin223=render;render=function(){_origrenderFin223();renderFinde
 
 function renderFinworkingcapital(){if(!window.DIAVICIN_FINWORKINGCAPITAL||!$(' finworkingcapitalView'.trim()))return;const o=DIAVICIN_FINWORKINGCAPITAL.build();$(' finworkingcapitalNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' finworkingcapitalView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
 const _origrenderFin224=render;render=function(){_origrenderFin224();renderFinworkingcapital();};renderFinworkingcapital();
+
+function renderFincostcapital(){if(!window.DIAVICIN_FINCOSTCAPITAL||!$(' fincostcapitalView'.trim()))return;const o=DIAVICIN_FINCOSTCAPITAL.build();$(' fincostcapitalNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' fincostcapitalView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
+const _origrenderFin225=render;render=function(){_origrenderFin225();renderFincostcapital();};renderFincostcapital();

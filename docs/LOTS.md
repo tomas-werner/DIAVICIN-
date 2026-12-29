@@ -275,3 +275,6 @@ Dette, covenants et liquidité programme préparés localement, patterns finance
 
 ## Lot 224 (2026-12-29)
 Optimisation du BFR immobilier préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 223/223, version 3.9.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : alimentation FK, relances consenties, plans fournisseurs approuvés et snapshots serveur. Serveur et portes P0 externes.
+
+## Lot 225 (2026-12-29)
+Coût du capital et comparables prudents préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 224/224, version 3.9.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : sources externes datées, revue experte, UAT et porte décisionnelle serveur. Serveur et portes P0 externes.

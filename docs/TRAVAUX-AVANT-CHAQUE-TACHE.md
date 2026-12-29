@@ -706,3 +706,25 @@ Travaux listés ci-dessus avant exécution, cautions/garanties, sinistres assura
 
 ### Lots 207-210 effectués, push GitHub après chaque lot (2026-12-29)
 Travaux listés ci-dessus avant exécution, provisions, notes de frais, réceptions travaux et consultations entreprises détaillés en écrans testés, CDC + brainstorm conservés, suite complète 209/209 verte, version 3.6.0, scan secrets ciblé 0, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (limite FREE, aucun paiement), alias production lot 107, déploiement unique 108-210 dès fenêtre ouverte (programmé demain vers 08 h 45). Points suivants : déploiement regroupé + READY/SSO, arbitrages ADR/risques, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, portes P0 externes, production NO-GO.
+
+## Lots 211-214 listés avant exécution (2026-12-29, continuation automatique production, push GitHub après chaque lot)
+
+### Lot 211 — Autorisations urbanisme · permis préparés
+- Travaux avant : titre foncier/programme/pièces, dépôt et observations saisis, validité paramétrée société, approbateur distinct ; aucun délai réglementaire inventé ni décision automatique.
+- Test : dossier complet, champ critique absent, garde-fou métier, auto-validation.
+- Reste après : dépôt officiel, observations administration, affichage et conformité serveur.
+
+### Lot 212 — Bornage · géomètre préparés
+- Travaux avant : titre foncier/limites, mesures et photos terrain, voisins convoqués/présences, géomètre et approbateur distincts ; aucune mesure ou validation automatique.
+- Test : dossier complet, champ critique absent, garde-fou métier, auto-validation.
+- Reste après : géomètre agréé, convocation voisins, PV signé et conservation foncière serveur.
+
+### Lot 213 — Études techniques · bureaux de contrôle préparés
+- Travaux avant : périmètre/normes saisies/échéance, rapports versionnés, réserves et responsables, bureau et approbateur distincts ; aucune norme inventée ni levée automatique.
+- Test : dossier complet, champ critique absent, garde-fou métier, auto-validation.
+- Reste après : rapports signés, levée des réserves, GED et verrous chantier serveur.
+
+### Lot 214 — Mandats agences · commercialisation préparés
+- Travaux avant : agence/lots/dates, commission paramétrée société, consentement et canaux autorisés, commercial et approbateur distincts ; aucun taux inventé ni publication automatique.
+- Test : dossier complet, champ critique absent, garde-fou métier, auto-validation.
+- Reste après : mandats signés, portail agences, commissions sur encaissé et notifications consenties serveur.

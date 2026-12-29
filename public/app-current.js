@@ -387,3 +387,6 @@ const _origrenderFin220=render;render=function(){_origrenderFin220();renderFinga
 
 function renderFinthreestatement(){if(!window.DIAVICIN_FINTHREESTATEMENT||!$(' finthreestatementView'.trim()))return;const o=DIAVICIN_FINTHREESTATEMENT.build();$(' finthreestatementNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' finthreestatementView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
 const _origrenderFin221=render;render=function(){_origrenderFin221();renderFinthreestatement();};renderFinthreestatement();
+
+function renderFinforecastkpi(){if(!window.DIAVICIN_FINFORECASTKPI||!$(' finforecastkpiView'.trim()))return;const o=DIAVICIN_FINFORECASTKPI.build();$(' finforecastkpiNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' finforecastkpiView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
+const _origrenderFin222=render;render=function(){_origrenderFin222();renderFinforecastkpi();};renderFinforecastkpi();

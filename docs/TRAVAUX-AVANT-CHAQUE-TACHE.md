@@ -775,3 +775,6 @@ Travaux listés ci-dessus avant exécution, actes notariés, remise des clés, a
 - Travaux avant : drivers lots/prix/jalons/coûts, réel figé + prévision versionnée, KPI formule/substitution/population/période/source, DCF seulement sous hypothèses approuvées.
 - Test : écart, KPI justifié, dénominateur nul nd, DCF conditionné et refus sans source/approbation.
 - Reste après : drivers FK, snapshots KPI, seuils société, UAT et porte décisionnelle serveur.
+
+### Lots 219-222 effectués, push GitHub après chaque lot (2026-12-29)
+Travaux listés ci-dessus avant exécution, patterns finance à forte valeur réécrits en français sans copie du pack externe et adaptés Maroc/immobilier : provenance/hypothèses, portes/contrôles indépendants, trois états/BFR VEFA/trésorerie, rolling forecast/KPI justifiés/valorisation prudente. Suite complète 221/221 verte, version 3.9.0, scan secrets ciblé 0, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (limite FREE), alias production lot 107, déploiement unique 108-222 dès fenêtre ouverte (programmé demain vers 08 h 45). Points suivants : déploiement regroupé + READY/SSO, arbitrages ADR/risques, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, portes P0 externes, production NO-GO.

@@ -279,3 +279,6 @@ Portes de validation finance et contrôles indépendants préparés localement, 
 
 ## Lot 221 (2026-12-29)
 Modèle trois états immobilier, BFR VEFA et trésorerie préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 220/220, version 3.8.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : posting CGNC, alimentation FK, rapprochement bancaire et snapshots serveur. Serveur et portes P0 externes.
+
+## Lot 222 (2026-12-29)
+Rolling forecast, KPI justifiés et valorisation prudente préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 221/221, version 3.9.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : drivers FK, snapshots KPI, seuils société, UAT et porte décisionnelle serveur. Serveur et portes P0 externes.

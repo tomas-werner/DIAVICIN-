@@ -778,3 +778,23 @@ Travaux listés ci-dessus avant exécution, actes notariés, remise des clés, a
 
 ### Lots 219-222 effectués, push GitHub après chaque lot (2026-12-29)
 Travaux listés ci-dessus avant exécution, patterns finance à forte valeur réécrits en français sans copie du pack externe et adaptés Maroc/immobilier : provenance/hypothèses, portes/contrôles indépendants, trois états/BFR VEFA/trésorerie, rolling forecast/KPI justifiés/valorisation prudente. Suite complète 221/221 verte, version 3.9.0, scan secrets ciblé 0, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (limite FREE), alias production lot 107, déploiement unique 108-222 dès fenêtre ouverte (programmé demain vers 08 h 45). Points suivants : déploiement regroupé + READY/SSO, arbitrages ADR/risques, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, portes P0 externes, production NO-GO.
+
+### Lot 223 — Finance · dette, covenants et liquidité programme
+- Travaux avant : échéancier dette en centimes exacts, covenants seulement paramétrés par contrat/société, liquidité disponible hors séquestre, marge avant rupture et approbation distincte ; aucun seuil bancaire inventé.
+- Test : échéancier équilibré, covenant respecté/rompu, séquestre exclu, paramètres manquants bloquants.
+- Reste après : contrats bancaires signés, tirages/remboursements serveur, alertes consenties et preuves.
+
+### Lot 224 — Finance · optimisation du BFR immobilier
+- Travaux avant : créances VEFA, stocks/travaux, dettes fournisseurs et avances en centimes exacts, leviers proposés sans action automatique, impacts trésorerie/résultat distingués.
+- Test : BFR et jours seulement si base sourcée, levier chiffré, dénominateur nul nd, aucune relance/paiement automatique.
+- Reste après : alimentation FK, relances consenties, plans fournisseurs approuvés et snapshots serveur.
+
+### Lot 225 — Finance · coût du capital et comparables prudents
+- Travaux avant : coût dette/capitaux propres et pondérations seulement sourcés/versionnés, comparables avec population/période/exclusions, aucun objectif ni taux inventé.
+- Test : WACC calculé sous paramètres approuvés, pondérations invalides refusées, comparable incomplet nd.
+- Reste après : sources externes datées, revue experte, UAT et porte décisionnelle serveur.
+
+### Lot 226 — Finance · audit modèle, passation et preuves
+- Travaux avant : inventaire sources/hypothèses/formules/contrôles, écarts ouverts, propriétaire/relecteur distincts, passation versionnée et limites explicites ; aucune signature inventée.
+- Test : dossier complet prêt à revue, écart critique bloquant, auto-revue refusée, passation incomplète signalée.
+- Reste après : journal signé serveur, preuves PR/UAT/SEC/NFR, recette et archivage probant.

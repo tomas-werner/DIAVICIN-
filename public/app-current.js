@@ -399,3 +399,6 @@ const _origrenderFin224=render;render=function(){_origrenderFin224();renderFinwo
 
 function renderFincostcapital(){if(!window.DIAVICIN_FINCOSTCAPITAL||!$(' fincostcapitalView'.trim()))return;const o=DIAVICIN_FINCOSTCAPITAL.build();$(' fincostcapitalNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' fincostcapitalView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
 const _origrenderFin225=render;render=function(){_origrenderFin225();renderFincostcapital();};renderFincostcapital();
+
+function renderFinmodelaudit(){if(!window.DIAVICIN_FINMODELAUDIT||!$(' finmodelauditView'.trim()))return;const o=DIAVICIN_FINMODELAUDIT.build();$(' finmodelauditNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' finmodelauditView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
+const _origrenderFin226=render;render=function(){_origrenderFin226();renderFinmodelaudit();};renderFinmodelaudit();

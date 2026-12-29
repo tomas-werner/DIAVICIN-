@@ -798,3 +798,6 @@ Travaux listés ci-dessus avant exécution, patterns finance à forte valeur ré
 - Travaux avant : inventaire sources/hypothèses/formules/contrôles, écarts ouverts, propriétaire/relecteur distincts, passation versionnée et limites explicites ; aucune signature inventée.
 - Test : dossier complet prêt à revue, écart critique bloquant, auto-revue refusée, passation incomplète signalée.
 - Reste après : journal signé serveur, preuves PR/UAT/SEC/NFR, recette et archivage probant.
+
+### Lots 223-226 effectués, push GitHub après chaque lot (2026-12-29)
+Travaux listés ci-dessus avant exécution, patterns finance à forte valeur réécrits en français sans copie du pack externe et adaptés Maroc/immobilier : dette/covenants/liquidité hors séquestre, optimisation BFR, coût du capital/comparables prudents, audit modèle/passation/preuves. Suite complète 225/225 verte, version 4.0.0, scan secrets ciblé 0, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (limite FREE), alias production lot 107, déploiement unique 108-226 dès fenêtre ouverte (programmé demain vers 08 h 45). Points suivants : déploiement regroupé + READY/SSO, arbitrages ADR/risques, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, portes P0 externes, production NO-GO.

@@ -278,3 +278,6 @@ Optimisation du BFR immobilier préparés localement, patterns finance réécrit
 
 ## Lot 225 (2026-12-29)
 Coût du capital et comparables prudents préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 224/224, version 3.9.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : sources externes datées, revue experte, UAT et porte décisionnelle serveur. Serveur et portes P0 externes.
+
+## Lot 226 (2026-12-29)
+Audit modèle, passation et preuves finance préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 225/225, version 4.0.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : journal signé serveur, preuves PR/UAT/SEC/NFR, recette et archivage probant. Serveur et portes P0 externes.

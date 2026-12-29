@@ -224,3 +224,6 @@ Cautions/garanties, sinistres assurances, contrats récurrents/renouvellements e
 
 ## Lot 207 (2026-12-29)
 Provisions · risques et charges préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 206/206, version 3.5.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : avis expert/juridique, posting définitif, suivi serveur et pièces GED. Serveur et portes P0 externes.
+
+## Lot 208 (2026-12-29)
+Notes de frais · avances personnel préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 207/207, version 3.5.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : OCR reçus GED, paie/banque, contrôles plafonds société et posting serveur. Serveur et portes P0 externes.

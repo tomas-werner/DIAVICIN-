@@ -754,3 +754,24 @@ Travaux listés ci-dessus avant exécution, autorisations urbanisme, bornage, é
 
 ### Lots 215-218 effectués, push GitHub après chaque lot (2026-12-29)
 Travaux listés ci-dessus avant exécution, actes notariés, remise des clés, appels de charges et mainlevées détaillés en écrans testés, CDC + brainstorm conservés, suite complète 217/217 verte, version 3.8.0, scan secrets ciblé 0, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (limite FREE, aucun paiement), alias production lot 107, déploiement unique 108-218 dès fenêtre ouverte (programmé demain vers 08 h 45). Points suivants : déploiement regroupé + READY/SSO, arbitrages ADR/risques, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, portes P0 externes, production NO-GO.
+
+
+### Lot 219 — Finance · provenance des chiffres et hypothèses
+- Travaux avant : patterns de gouvernance finance réécrits en français, sans copie textuelle du pack externe ; statuts fait sourcé/dérivé/hypothèse/non résolu adaptés CGNC, TVA/IS/IR paramétrés, VEFA/séquestre/TF.
+- Test : pièce source, formule dérivée, hypothèse approuvée distincte, non-résolu bloquant.
+- Reste après : registre serveur, pièces GED, versions approuvées et file d'exceptions.
+
+### Lot 220 — Finance · portes de validation et contrôles indépendants
+- Travaux avant : conception, hypothèses, modèle intégré, usage décisionnel ; séparation constructeur/relecteur/approbateur, anti-plug, bilan équilibré insuffisant seul.
+- Test : porte complète, plug, auto-revue, séquestre non isolé, décision sans limites/sensibilités.
+- Reste après : enforcement serveur, journal signé, preuves et recette.
+
+### Lot 221 — Finance · trois états, BFR VEFA et trésorerie
+- Travaux avant : résultat/bilan/flux en centimes exacts, stocks/TF/travaux, créances/appels VEFA, séquestre isolé, BFR et trésorerie 13 semaines ; aucun taux inventé.
+- Test : modèle équilibré et réconcilié, bilan faux, trésorerie fausse, champs manquants.
+- Reste après : posting CGNC, alimentation FK, rapprochement bancaire et snapshots serveur.
+
+### Lot 222 — Finance · rolling forecast, KPI justifiés et valorisation prudente
+- Travaux avant : drivers lots/prix/jalons/coûts, réel figé + prévision versionnée, KPI formule/substitution/population/période/source, DCF seulement sous hypothèses approuvées.
+- Test : écart, KPI justifié, dénominateur nul nd, DCF conditionné et refus sans source/approbation.
+- Reste après : drivers FK, snapshots KPI, seuils société, UAT et porte décisionnelle serveur.

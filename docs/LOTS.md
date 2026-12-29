@@ -257,3 +257,6 @@ Copropriété · appels de charges préparés localement, CDC + brainstorm conse
 
 ## Lot 218 (2026-12-29)
 Mainlevées · garanties hypothécaires préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 217/217, version 3.8.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : banque, acte de mainlevée, conservation foncière et journal signé serveur. Serveur et portes P0 externes.
+
+## Lot 219 (2026-12-29)
+Provenance des chiffres et registre d'hypothèses finance préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 218/218, version 3.8.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : registre serveur, pièces GED, versions approuvées et file d'exceptions. Serveur et portes P0 externes.

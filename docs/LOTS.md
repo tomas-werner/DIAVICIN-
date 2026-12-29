@@ -236,3 +236,6 @@ Consultations entreprises · appels d'offres préparés localement, CDC + brains
 
 ## Lot 211 (2026-12-29)
 Autorisations urbanisme · permis préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 210/210, version 3.6.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : dépôt officiel, observations administration, affichage et conformité serveur. Serveur et portes P0 externes.
+
+## Lot 212 (2026-12-29)
+Bornage · géomètre préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 211/211, version 3.6.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : géomètre agréé, convocation voisins, PV signé et conservation foncière serveur. Serveur et portes P0 externes.

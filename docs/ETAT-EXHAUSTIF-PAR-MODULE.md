@@ -285,3 +285,6 @@ Rolling forecast, KPI justifiés et valorisation prudente préparés localement,
 
 ## Lot 223 (2026-12-29)
 Dette, covenants et liquidité programme préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 222/222, version 3.9.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : contrats bancaires signés, tirages/remboursements serveur, alertes consenties et preuves. Serveur et portes P0 externes.
+
+## Lot 224 (2026-12-29)
+Optimisation du BFR immobilier préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 223/223, version 3.9.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : alimentation FK, relances consenties, plans fournisseurs approuvés et snapshots serveur. Serveur et portes P0 externes.

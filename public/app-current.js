@@ -393,3 +393,6 @@ const _origrenderFin222=render;render=function(){_origrenderFin222();renderFinfo
 
 function renderFindebtliquidity(){if(!window.DIAVICIN_FINDEBTLIQUIDITY||!$(' findebtliquidityView'.trim()))return;const o=DIAVICIN_FINDEBTLIQUIDITY.build();$(' findebtliquidityNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' findebtliquidityView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
 const _origrenderFin223=render;render=function(){_origrenderFin223();renderFindebtliquidity();};renderFindebtliquidity();
+
+function renderFinworkingcapital(){if(!window.DIAVICIN_FINWORKINGCAPITAL||!$(' finworkingcapitalView'.trim()))return;const o=DIAVICIN_FINWORKINGCAPITAL.build();$(' finworkingcapitalNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' finworkingcapitalView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
+const _origrenderFin224=render;render=function(){_origrenderFin224();renderFinworkingcapital();};renderFinworkingcapital();

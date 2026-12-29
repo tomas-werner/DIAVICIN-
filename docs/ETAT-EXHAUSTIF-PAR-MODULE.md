@@ -234,3 +234,6 @@ Devises/taux/arrondis société, pièces jointes/contrôles de dépôt, déléga
 
 ## Lots 203-206 (2026-12-29)
 Cautions/garanties, sinistres assurances, contrats récurrents/renouvellements et inventaire physique des immobilisations préparés localement, CDC + brainstorm conservés, émissions/déclarations/renouvellements/sorties automatiques ici = 0, tests 205/205, version 3.5.0, NON déployés limite Vercel FREE, production NO-GO. Déploiement unique lots 108-206 dès fenêtre FREE ouverte : `node tools/deploy-vercel.mjs lots108-206-cdc-brainstorm`, puis vérifier READY/SSO. Restant : banque/signatures/hors bilan, assureur/expertise/GED, notifications/facturation/enforcement, scan terrain/photos/posting, serveur et portes P0.
+
+## Lot 207 (2026-12-29)
+Provisions · risques et charges préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 206/206, version 3.5.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : avis expert/juridique, posting définitif, suivi serveur et pièces GED. Serveur et portes P0 externes.

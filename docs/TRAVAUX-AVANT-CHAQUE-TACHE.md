@@ -681,3 +681,25 @@ Travaux listés ci-dessus avant exécution, devises/taux/arrondis, pièces joint
 
 ### Lots 203-206 effectués en local regroupé (2026-12-29)
 Travaux listés ci-dessus avant exécution, cautions/garanties, sinistres assurances, contrats récurrents/renouvellements et inventaire physique des immobilisations détaillés en écrans testés, CDC + brainstorm conservés, suite complète 205/205 verte, version 3.5.0, IDs DOM 446 sans doublon, scripts 197 sans doublon/manquant, scan secrets ciblé 0, aucun déploiement tenté (limite Vercel FREE supposée fermée, aucun paiement), alias production lot 107, déploiement unique 108-206 dès fenêtre ouverte (programmé demain vers 08 h 45). Points suivants : déploiement regroupé + READY/SSO, arbitrages ADR/risques, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, portes P0 externes, production NO-GO.
+
+## Lots 207-210 listés avant exécution (2026-12-29, continuation automatique production, push GitHub après chaque lot)
+
+### Lot 207 — Provisions · risques et charges préparés
+- Travaux avant : risque/dossier/origine, montant en centimes et hypothèses saisies, revue datée, approbation distincte ; aucune dotation, reprise ou écriture automatique.
+- Test : dossier complet, champ critique absent, garde-fou métier, auto-validation.
+- Reste après : avis expert/juridique, posting définitif, suivi serveur et pièces GED.
+
+### Lot 208 — Notes de frais · avances personnel préparés
+- Travaux avant : collaborateur/motif/période, justificatifs et montants en centimes, avance saisie, manager distinct ; aucun remboursement ou paiement automatique.
+- Test : dossier complet, champ critique absent, garde-fou métier, auto-validation.
+- Reste après : OCR reçus GED, paie/banque, contrôles plafonds société et posting serveur.
+
+### Lot 209 — Réceptions travaux · provisoire et définitive préparés
+- Travaux avant : marché/date/participants, réserves et responsables, retenue saisie en centimes, signataires distincts ; aucune réception, levée ou libération automatique.
+- Test : dossier complet, champ critique absent, garde-fou métier, auto-validation.
+- Reste après : PV/photos GED, signatures, garanties bancaires et verrous serveur.
+
+### Lot 210 — Consultations entreprises · appels d'offres préparés
+- Travaux avant : objet/lots/échéance, offres et prix en centimes, critères paramétrés société, approbateur distinct ; aucune attribution ou notification automatique.
+- Test : dossier complet, champ critique absent, garde-fou métier, auto-validation.
+- Reste après : portail entreprises, signatures, notifications consenties et enforcement serveur.

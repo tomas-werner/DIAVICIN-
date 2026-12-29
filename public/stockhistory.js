@@ -1,0 +1,6 @@
+// DIAVICIN lot 132 — historique statuts stock et vitrine opt-in préparés, aucune publication automatique.
+(function(){const cents=v=>{const n=Number(String(v??'').replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?Math.round(n*100):0};
+function build(entries){let lots=0,transitions=0,optIn=0,sansHistorique=0,sansPrix=0,sansSurface=0,valeurOptInCents=0;
+for(const e of entries||[]){const s=((e.module||'')+' '+(e.form||'')).toLowerCase(),r=e.record||{};if(!/stock immobilier|disponibilit|vitrine|lots/.test(s)||['Annulé','Rejeté'].includes(r.Statut))continue;lots++;const h=String(r.Historique||r['Historique statuts']||r.Transitions||'');const n=h?h.split(/[;>\n]/).filter(Boolean).length:0;transitions+=n;if(!n)sansHistorique++;const prix=cents(r.Prix??r.TTC??r.Montant);if(!prix)sansPrix++;if(!(r.Surface||r['Surface m²']))sansSurface++;if(/oui|opt-in|consent/i.test(String(r.Vitrine||r['Publication vitrine']||r.Consentement||''))){optIn++;valeurOptInCents+=prix}}
+return{lots,transitions,optIn,sansHistorique,sansPrix,sansSurface,valeurOptInCents,auto:0,mention:'Historique et vitrine préparés ; publication seulement avec opt-in explicite saisi, aucune publication ni changement de statut automatique.'}}
+const api={build};if(typeof window!=='undefined')window.DIAVICIN_STOCKHISTORY=api;if(typeof module!=='undefined')module.exports=api;})();

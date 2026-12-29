@@ -1,0 +1,10 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const ctx={window:{}};vm.createContext(ctx);
+for(const f of ["diavifin-forms-1.js","diavifin-forms-2.js","diavifin-forms-3.js","diavifin-forms-4.js","diavifinforms.js"])vm.runInContext(fs.readFileSync(new URL("../public/"+f,import.meta.url),"utf8"),ctx);
+const m=ctx.window.DIAVICIN_DIAVIFIN;const s=m.summary();
+a.strictEqual(s.formulaires,115);a.strictEqual(s.champs,1645);a.strictEqual(s.familles,20);
+a.strictEqual(s.requis,447);a.strictEqual(s.lectureSeule,470);
+a.strictEqual(new Set(m.forms().map(f=>f.code)).size,115);
+for(const code of ["core.company","accounting.journal_entry","treasury.reconciliation","tax.obligation","planning.budget_line","sector.property_sale","reference.exchange_rate"])a.ok(m.get(code),code);
+a.ok(m.forms().every(f=>f.fields.length>0&&f.fields.every(x=>x.key&&x.label&&x.inputType&&x.displayMode)));
+console.log("diavifinforms100 OK total 115/1645");

@@ -1,0 +1,10 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL("../public/workbench.js",import.meta.url),"utf8"),ctx);const m=ctx.window.DIAVICIN_WORKBENCH;
+a.strictEqual(m.CATALOG.length,12);a.ok(m.CATALOG.every(f=>f.humanValidationRequired));
+const rows=[{id:1,label:"Pièce café",status:"pending",critical:true,confidence:.5,amountCents:100,createdBy:"x"},{id:2,label:"Autre",status:"approved",duplicate:true,amountCents:900,createdBy:"y"}];
+a.strictEqual(m.query(rows,{search:"cafe"}).total,1);a.strictEqual(m.query(rows,{criticalOnly:true}).total,1);
+a.strictEqual(m.query(rows,{sort:"amount"}).items[0].id,2);a.strictEqual(m.query(rows,{pageSize:1,page:9}).page,2);
+a.strictEqual(m.bulkPlan(rows,[1],"approve","x").items[0].ok,false);
+a.strictEqual(m.bulkPlan(rows,[1],"approve","z").items[0].reason,"critique non relu");
+a.strictEqual(m.bulkPlan(rows,[2],"reject","z").items[0].reason,"motif requis");
+a.strictEqual(m.bulkPlan(rows,[2],"approve","z").writePerformed,false);
+console.log("workbench OK");

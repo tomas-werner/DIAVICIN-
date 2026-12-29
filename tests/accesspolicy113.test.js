@@ -1,0 +1,13 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL("../public/accesspolicy.js",import.meta.url),"utf8"),ctx);
+const m=ctx.window.DIAVICIN_ACCESSPOLICY,b=m.build();
+a.strictEqual(b.roles,4);a.strictEqual(m.evaluate({role:"viewer"},"approve",{}).ok,false);
+a.strictEqual(m.evaluate({role:"reviewer",id:"u1"},"approve",{creatorId:"u1"}).ok,false);
+a.strictEqual(m.evaluate({role:"reviewer",id:"u2",approveLimitCents:100},"approve",{creatorId:"u1",amountCents:101}).ok,false);
+a.strictEqual(m.evaluate({role:"editor",tenantId:"a"},"read",{tenantId:"b"}).ok,false);
+a.strictEqual(m.evaluate({role:"admin",product:"saas-admin"},"read",{businessData:true}).ok,false);
+a.strictEqual(m.evaluate({role:"editor"},"update",{status:"cloture"}).ok,false);
+a.strictEqual(m.evaluate({role:"inconnu"},"read",{}).ok,false);
+a.strictEqual(m.evaluate({role:"editor"},"create",{}).ok,true);
+console.log("accesspolicy113 OK");

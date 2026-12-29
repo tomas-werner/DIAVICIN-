@@ -1,0 +1,10 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL("../public/productscope.js",import.meta.url),"utf8"),ctx);
+const m=ctx.window.DIAVICIN_PRODUCTSCOPE,b=m.build();
+a.strictEqual(b.produits,3);a.strictEqual(b.auto,0);a.ok(b.refuse>=9);
+a.strictEqual(m.canAccess("saas-admin","données métier des tenants").ok,false);
+a.strictEqual(m.canAccess("portails","ses dossiers").ok,true);
+a.strictEqual(m.canAccess("business","autres tenants").ok,false);
+a.strictEqual(m.canAccess("inconnu","ses dossiers").ok,false);
+console.log("productscope112 OK");

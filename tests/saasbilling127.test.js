@@ -1,0 +1,3 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const load=f=>{const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);return ctx.window};
+const p=load('saasbilling.js').DIAVICIN_SAASBILLING;const b=p.build([{module:'SaaS',form:'Licences',record:{Plan:'Pro',Tenant:'T1','Prix mensuel':'300','Jours utilisés':15,'TVA %':'20',Statut:'Impayé'}},{module:'SaaS',form:'Licences',record:{}}]);a.strictEqual(b.lignes,2);a.strictEqual(b.htCents,15000);a.strictEqual(b.tvaCents,3000);a.strictEqual(b.ttcCents,18000);a.strictEqual(b.impayes,1);a.strictEqual(b.incomplets,1);a.strictEqual(b.auto,0);console.log('saasbilling127 OK');

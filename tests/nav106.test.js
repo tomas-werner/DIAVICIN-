@@ -1,0 +1,16 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL("../public/catalog.js",import.meta.url),"utf8"),ctx);
+vm.runInContext(fs.readFileSync(new URL("../public/structure.js",import.meta.url),"utf8"),ctx);
+const s=ctx.window.DIAVICIN_STRUCTURE,cat=ctx.window.DIAVICIN_CATALOG;
+const g=s.groupNav(cat.modules,"");
+a.strictEqual(g.length,10);
+a.deepStrictEqual([...g.map(x=>x.nav)],[...s.NAV]);
+a.strictEqual(g.reduce((n,x)=>n+x.modules.length,0),29);
+a.strictEqual(g.find(x=>x.nav==="Finance").modules.length,4);
+a.strictEqual(g.find(x=>x.nav==="Immobilier").modules.length,7);
+const q=s.groupNav(cat.modules,"imm-10");
+a.strictEqual(q.length,1);a.strictEqual(q[0].modules[0].id,"ventes");
+const app=fs.readFileSync(new URL("../public/app.js",import.meta.url),"utf8");
+a.ok(app.includes("groupNav"));a.ok(app.includes("navgroup"));
+console.log("nav106 OK");

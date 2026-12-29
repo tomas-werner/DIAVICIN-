@@ -1,0 +1,8 @@
+// DIAVICIN RH/paie — effectif et masse salariale depuis saisies, aucun taux inventé.
+(function(){
+const cents=v=>{const n=Number(String(v??'').replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?Math.round(n*100):0};
+function kind(e){const s=((e.module||'')+' '+(e.form||'')).toLowerCase();if(/bulletin|paie|salaire/.test(s))return'Paie';if(/congé|absence/.test(s))return'Congés / absences';if(/contrat.*travail|recrutement|employé|personnel/.test(s))return'Contrats / effectif';if(/formation|évaluation/.test(s))return'Formation / évaluation';return null}
+function build(entries,today){const now=today?new Date(today+'T00:00:00Z'):new Date();const counts={'Contrats / effectif':0,'Paie':0,'Congés / absences':0,'Formation / évaluation':0};let grossCents=0,totalCents=0,overdue=0,total=0;const rows=[];
+for(const e of entries||[]){const k=kind(e);if(!k)continue;const r=e.record||{};if(['Annulé','Rejeté'].includes(r.Statut))continue;total++;counts[k]++;const gross=cents(r['Salaire brut']);const ttc=cents(r['Montant TTC']);grossCents+=gross;totalCents+=ttc;const due=r.Échéance&&new Date(r.Échéance+'T00:00:00Z')<now&&!['Validé','Clôturé'].includes(r.Statut);if(due)overdue++;rows.push({reference:r.Référence||'',libelle:r.Libellé||'',kind:k,statut:r.Statut||'',echeance:r.Échéance||'',grossCents:gross,ttcCents:ttc,overdue:!!due})}
+rows.sort((a,b)=>(b.overdue-a.overdue)||String(a.echeance||'9999').localeCompare(String(b.echeance||'9999')));return{counts,grossCents,totalCents,overdue,total,rows}}
+const api={build,kind,cents};if(typeof window!=='undefined')window.DIAVICIN_HR=api;if(typeof module!=='undefined')module.exports=api;})();

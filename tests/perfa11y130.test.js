@@ -1,0 +1,3 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const load=f=>{const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);return ctx.window};
+const p=load('perfa11y.js').DIAVICIN_PERFA11Y;const b=p.audit('<a class="skip">x</a><section aria-live="polite"><label>A<input></label><img src="x"></section><script src="a.js"></'+'script>');a.strictEqual(b.sections,1);a.strictEqual(b.scripts,1);a.strictEqual(b.ariaLive,1);a.strictEqual(b.skipLink,true);a.strictEqual(b.imgSansAlt,1);a.strictEqual(b.signe,0);a.strictEqual(p.measure(()=>42).result,42);console.log('perfa11y130 OK');

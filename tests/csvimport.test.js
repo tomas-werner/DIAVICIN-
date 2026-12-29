@@ -1,0 +1,11 @@
+import assert from 'node:assert';import fs from 'node:fs';import vm from 'node:vm';
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL('../public/csvimport.js',import.meta.url),'utf8'),ctx);
+const C=ctx.window.DIAVICIN_CSV;
+const p=C.parseCsv('Référence;Libellé;Montant TTC\nLOT-1;"Villa; A";1000\nLOT-1;Doublon;2000\n;Sans ref;5');
+assert.equal(p.records.length,2);assert.equal(p.records[0].Libellé,'Villa; A');assert.equal(p.errors.length,1);
+const plan=C.planImport(p.records,['EXISTANT']);
+assert.equal(plan.ok.length,1);assert.deepEqual(plan.duplicates,['LOT-1']);assert.equal(plan.blocked,true);
+const plan2=C.planImport([{Référence:'A',Libellé:'x'}],[]);
+assert.equal(plan2.ok[0].Statut,'Brouillon');
+console.log('DIAVICIN import CSV revue humaine OK');

@@ -1,0 +1,11 @@
+import assert from 'node:assert';import fs from 'node:fs';import vm from 'node:vm';
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL('../public/catalog.js',import.meta.url),'utf8'),ctx);
+vm.runInContext(fs.readFileSync(new URL('../public/palette.js',import.meta.url),'utf8'),ctx);
+const P=ctx.window.DIAVICIN_PALETTE,C=ctx.window.DIAVICIN_CATALOG;
+assert.ok(P.search(C,'tresorerie').length>=1,'accent-insensible');
+assert.ok(P.search(C,'vefa').length>=1);
+assert.equal(P.search(C,'zzzqqq').length,0);
+let fav=P.toggleFavorite([],'finance','Budget');assert.deepEqual(fav,['finance|Budget']);
+fav=P.toggleFavorite(fav,'finance','Budget');assert.deepEqual(fav,[]);
+console.log('DIAVICIN palette/favoris OK');

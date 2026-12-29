@@ -1,0 +1,3 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const load=f=>{const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);return ctx.window};
+const p=load('stockvaluation.js').DIAVICIN_STOCKVALUATION;const b=p.build([{module:'Stocks',form:'Articles',record:{Quantité:'10','Coût unitaire':'25.50',Lot:'L1','Méthode valorisation':'CMP'}},{module:'Stocks',form:'Inventaires',record:{Quantité:'-2','Coût unitaire':'10'}}]);a.strictEqual(b.valeurCents,23500);a.strictEqual(b.sansLotSerie,1);a.strictEqual(b.negatifs,1);a.strictEqual(b.cmp,1);a.strictEqual(b.sansMethode,1);a.strictEqual(b.auto,0);console.log('stockvaluation136 OK');

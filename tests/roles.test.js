@@ -1,0 +1,13 @@
+import assert from 'node:assert';import fs from 'node:fs';import vm from 'node:vm';
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL('../public/catalog.js',import.meta.url),'utf8'),ctx);
+vm.runInContext(fs.readFileSync(new URL('../public/roles.js',import.meta.url),'utf8'),ctx);
+const C=ctx.window.DIAVICIN_CATALOG,R=ctx.window.DIAVICIN_ROLES;
+const m=R.matrix(C.roles,C.modules);
+assert.strictEqual(m.length,35);
+assert.ok(m.every(x=>x.count>0),'chaque poste a au moins un module suggéré');
+assert.strictEqual(m.find(x=>x.role==='Direction générale').count,29);
+assert.ok(m.find(x=>x.role==='Comptable').modules.includes('compta'));
+assert.ok(!m.find(x=>x.role==='Comptable').modules.includes('chantier'));
+assert.ok(m.find(x=>x.role==='Commercial').modules.includes('ventes'));
+console.log('DIAVICIN matrice postes OK 35 postes');

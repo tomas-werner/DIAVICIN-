@@ -1,0 +1,3 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const load=f=>{const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);return ctx.window};
+const p=load('paymentlimits.js').DIAVICIN_PAYMENTLIMITS;const b=p.build([{module:'Finance',form:'Séquestres',record:{Montant:'60000',Limite:'50000',Condition:'PV',Statut:'Validé'}},{module:'Finance',form:'Paiements',record:{Montant:'1000',Limite:'5000'}}]);a.strictEqual(b.depassements,1);a.strictEqual(b.depassementCents,1000000);a.strictEqual(b.conditionsManquantes,1);a.strictEqual(b.sansApprobation,1);a.strictEqual(b.auto,0);console.log('paymentlimits137 OK');

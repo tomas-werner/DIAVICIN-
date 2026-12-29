@@ -1,0 +1,4 @@
+import assert from 'node:assert';import fs from 'node:fs';import vm from 'node:vm';
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL('../public/lotgrid.js',import.meta.url),'utf8'),ctx);const api=ctx.window.DIAVICIN_LOTGRID;
+const r=api.build([{module:'Stock immobilier',form:'Lots',record:{Statut:'Validé','Étage':'2','Surface m²':'80,5','État du lot':'Disponible'}},{module:'Stock immobilier',form:'Lots',record:{Statut:'Validé','Étage':'3','Surface m²':100,'État du lot':'Réservé'}},{module:'Ventes',form:'Réservations',record:{}}]);assert.strictEqual(r.lots,2);assert.strictEqual(r.etages,2);assert.strictEqual(r.disponibles,1);assert.strictEqual(r.reservesVendus,1);assert.strictEqual(r.surfaceM2,180.5);
+console.log('DIAVICIN Stock immobilier — grille des lots par étage OK');

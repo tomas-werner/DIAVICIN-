@@ -1,0 +1,3 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const load=f=>{const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);return ctx.window};
+const p=load('procurementcommit.js').DIAVICIN_PROCUREMENTCOMMIT;const b=p.build([{module:'Achats',form:'Commandes',record:{Budget:'100000',Engagé:'80000',Facturé:'50000','Retenue de garantie':'5000',Responsable:'R'}},{module:'Achats',form:'Engagements',record:{Budget:'10000',Engagé:'12000'}}]);a.strictEqual(b.disponibleCents,1800000);a.strictEqual(b.retenuesCents,500000);a.strictEqual(b.depassements,1);a.strictEqual(b.sansResponsable,1);a.strictEqual(b.auto,0);console.log('procurementcommit135 OK');

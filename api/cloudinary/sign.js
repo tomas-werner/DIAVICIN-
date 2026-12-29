@@ -1,0 +1,17 @@
+import crypto from 'node:crypto';import {requirePerm} from '../_lib/auth.js';
+// Signature upload Cloudinary — fail-closed sans clés env chiffrées. Le secret ne sort jamais.
+export function cloudinaryConfigured(env=process.env){return Boolean(env.CLOUDINARY_CLOUD_NAME&&env.CLOUDINARY_API_KEY&&env.CLOUDINARY_API_SECRET);}
+export function signUpload(params,env=process.env){
+  const toSign=Object.keys(params).sort().map(k=>`${k}=${params[k]}`).join('&');
+  return crypto.createHash('sha1').update(toSign+env.CLOUDINARY_API_SECRET).digest('hex');
+}
+export default function handler(req,res){
+  res.setHeader('Cache-Control','no-store');
+  if(req.method!=='POST')return res.status(405).json({ok:false,error:'methode'});
+  const user=requirePerm(req,res,'create');if(!user)return;
+  if(!cloudinaryConfigured())return res.status(503).json({ok:false,error:'cloudinary_non_configure',detail:'Clés Cloudinary FREE en saisie sécurisée / env chiffrées.'});
+  const timestamp=Math.floor(Date.now()/1000);
+  const folder='diavicin/'+String(req.body?.module||'ged').replace(/[^a-z0-9_-]/gi,'').slice(0,40);
+  const params={folder,timestamp};
+  return res.status(200).json({ok:true,cloudName:process.env.CLOUDINARY_CLOUD_NAME,apiKey:process.env.CLOUDINARY_API_KEY,timestamp,folder,signature:signUpload(params),by:user.email});
+}

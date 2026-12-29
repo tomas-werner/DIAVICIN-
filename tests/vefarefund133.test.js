@@ -1,0 +1,3 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const load=f=>{const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);return ctx.window};
+const p=load('vefarefund.js').DIAVICIN_VEFAREFUND;const b=p.build([{module:'Ventes VEFA',form:'Désistements',record:{'Montant payé':'10000',Retenues:'500','Pièces manquantes':'Acte'}},{module:'Ventes VEFA',form:'Contrats',record:{Montant:'999'}}]);a.strictEqual(b.dossiers,1);a.strictEqual(b.netCents,950000);a.strictEqual(b.sansApprobation,1);a.strictEqual(b.piecesManquantes,1);a.strictEqual(b.auto,0);console.log('vefarefund133 OK');

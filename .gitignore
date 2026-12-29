@@ -1,0 +1,7 @@
+.env*
+!.env.example
+node_modules/
+.vercel/
+*.log
+
+tools/.deploy-state.json

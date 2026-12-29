@@ -1,0 +1,3 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const load=f=>{const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);return ctx.window};
+const p=load('assetdisposal.js').DIAVICIN_ASSETDISPOSAL;const b=p.build([{module:'Immobilisations',form:'Cessions',record:{'Valeur brute':'1000','Amortissements cumulés':'400','Prix de cession':'700',Approbation:'Oui',Pièces:'Complet'}},{module:'Immobilisations',form:'Cessions',record:{}}]);a.strictEqual(b.cessions,2);a.strictEqual(b.vncCents,60000);a.strictEqual(b.plusValueCents,10000);a.strictEqual(b.incompletes,1);a.strictEqual(b.sansApprobation,1);a.strictEqual(b.auto,0);console.log('assetdisposal128 OK');

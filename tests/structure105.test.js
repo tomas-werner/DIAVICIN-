@@ -1,0 +1,17 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL("../public/catalog.js",import.meta.url),"utf8"),ctx);
+vm.runInContext(fs.readFileSync(new URL("../public/structure.js",import.meta.url),"utf8"),ctx);
+const s=ctx.window.DIAVICIN_STRUCTURE,cat=ctx.window.DIAVICIN_CATALOG;
+a.strictEqual(s.PRODUCTS.length,3);a.strictEqual(s.LAYERS.length,3);
+a.strictEqual(s.NAV.length,10);a.strictEqual(s.IMM.length,15);a.strictEqual(s.CORE.length,14);
+a.strictEqual(s.MATURITY.length,6);a.strictEqual(s.CYCLE_MINIMAL.length,12);
+const au=s.audit(cat.modules);
+a.strictEqual(au.modules,29);a.strictEqual(au.mapped,29);a.strictEqual(au.unmapped.length,0);
+a.strictEqual(au.immCovered,15);a.strictEqual(au.coreCovered,14);a.strictEqual(au.navCovered,10);
+a.strictEqual(au.byProduct["saas-admin"],1);a.strictEqual(au.byProduct.portails,1);a.strictEqual(au.byProduct.business,27);
+a.strictEqual(s.classify("ventes").nav,"Gestion commerciale");
+a.ok(s.classify("compta").codes.includes("IMM-14"));
+a.strictEqual(s.classify("inconnu"),null);
+a.strictEqual(au.productionAuthorized,false);
+console.log("structure105 OK");

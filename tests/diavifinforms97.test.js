@@ -1,0 +1,10 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const ctx={window:{}};vm.createContext(ctx);
+for(const f of ["diavifin-forms-1.js","diavifinforms.js"])vm.runInContext(fs.readFileSync(new URL("../public/"+f,import.meta.url),"utf8"),ctx);
+const m=ctx.window.DIAVICIN_DIAVIFIN;const s=m.summary();
+a.strictEqual(s.formulaires,35);a.strictEqual(s.champs,458);a.strictEqual(s.familles,5);
+a.strictEqual(new Set(m.forms().map(f=>f.code)).size,35);
+a.ok(m.get("core.company"));a.ok(m.search("societe").some(f=>f.code==="core.company"));
+const f=m.get("core.company");a.strictEqual(m.validate(f,{}).ok,false);
+a.strictEqual(m.inputKind({inputType:"amount"}),"number");a.strictEqual(m.inputKind({inputType:"relation"}),"text");
+console.log("diavifinforms97 OK 35/458");

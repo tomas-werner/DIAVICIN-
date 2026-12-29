@@ -1,0 +1,33 @@
+// DIAVICIN — champs métier détaillés par module (société immobilière, Maroc).
+// Format : [libellé, type?, options?]  types: text|number|date|select|email|tel
+window.DIAVICIN_FORMDEFS={
+direction:[["Période"],["Objectif"],["Réalisé","number"],["Écart %","number"],["Décision"]],
+foncier:[["Commune"],["Superficie m²","number"],["Titre foncier"],["Prix demandé MAD","number"],["Zonage"],["Statut foncier","select",["Prospection","En négociation","Compromis","Acquis","Abandonné"]]],
+projets:[["Programme"],["Phase","select",["Étude","Permis","Travaux","Réception","Livraison","Clôturé"]],["Budget MAD","number"],["Avancement %","number"],["Date début","date"],["Date fin prévue","date"]],
+stock:[["Programme"],["Bâtiment"],["Étage"],["Typologie","select",["Studio","F2","F3","F4","F5","Duplex","Penthouse","Commerce","Bureau","Parking"]],["Surface m²","number"],["Prix m²","number"],["Disponibilité","select",["Disponible","Optionné","Réservé","Vendu","Livré","Bloqué"]]],
+crm:[["Téléphone","tel"],["E-mail","email"],["Source","select",["Portail","Réseaux sociaux","Recommandation","Agence","Salon","Direct"]],["Budget déclaré","number"],["Consentement","select",["Oui","Non"]],["Prochaine relance","date"]],
+ventes:[["Acquéreur"],["Lot"],["Prix de vente MAD","number"],["Jalon VEFA %","number"],["Notaire"],["Date signature","date"],["Mode de financement","select",["Comptant","Crédit bancaire","Mixte"]]],
+actes:[["Notaire"],["Type d'acte","select",["Réservation","VEFA","Vente définitive","Hypothèque","Mainlevée","Autre"]],["Titre foncier"],["Date d'acte","date"],["Frais MAD","number"]],
+chantier:[["Marché"],["Entreprise"],["Avancement %","number"],["Retenue garantie %","number"],["Date réception","date"],["Réserves ouvertes","number"]],
+achats:[["Fournisseur"],["Centre de coût"],["Budget disponible","number"],["Délai livraison jours","number"],["Mode de paiement","select",["Virement","Chèque","Effet","Espèces"]]],
+stocks:[["Article"],["Unité","select",["Pièce","Kg","Mètre","M²","M³","Litre","Palette"]],["Quantité","number"],["Stock min","number"],["Emplacement"]],
+finance:[["Compte"],["Sens","select",["Encaissement","Décaissement"]],["Mode de paiement","select",["Virement","Chèque","Espèces","Carte","Prélèvement"]],["Séquestre"],["Banque"]],
+compta:[["Journal","select",["Ventes","Achats","Banque","Caisse","Opérations diverses","Paie"]],["Compte comptable"],["Centre de coût"],["Période"],["Lettrage"]],
+fiscal:[["Taxe","select",["TVA","IS","IR","Taxe professionnelle","Taxe d'habitation","Autre"]],["Période"],["Base imposable","number"],["Taux %","number"],["Date limite","date"]],
+banque:[["Banque"],["RIB / compte"],["Sens","select",["Crédit","Débit"]],["Référence instrument"],["Pointé","select",["Oui","Non"]]],
+rh:[["Matricule"],["Poste"],["Date embauche","date"],["Type contrat","select",["CDI","CDD","Stage","Intérim","Freelance"]],["Salaire brut","number"]],
+paie:[["Matricule"],["Période paie"],["Salaire brut","number"],["CNSS MAD","number"],["AMO MAD","number"],["Net à payer","number"]],
+locatif:[["Bien"],["Locataire"],["Loyer mensuel","number"],["Dépôt garantie","number"],["Date début bail","date"],["Date fin bail","date"]],
+syndic:[["Copropriété"],["Tantièmes","number"],["Clé de répartition"],["Budget copropriété","number"],["Appel de charges","number"]],
+sav:[["Priorité SAV","select",["Critique","Haute","Normale","Basse"]],["Garantie","select",["Sous garantie","Hors garantie"]],["Intervenant"],["Délai SLA heures","number"],["Date intervention","date"]],
+qualite:[["Type contrôle"],["Conformité","select",["Conforme","Non conforme","Observation"]],["Gravité","select",["Critique","Majeure","Mineure"]],["Action corrective"],["Date clôture","date"]],
+ged:[["Type document","select",["Contrat","Facture","Acte","Plan","Permis","Courrier","Autre"]],["SHA-256"],["Confiance OCR %","number"],["Validation humaine","select",["En attente","Approuvée","Rejetée"]],["Classement"]],
+bi:[["Indicateur"],["Période"],["Valeur","number"],["Cible","number"],["Source de calcul"]],
+admin:[["Utilisateur"],["Rôle","select",["Administrateur","Contrôleur","Éditeur","Viewer"]],["Société / dossier"],["MFA","select",["Activée","Non activée"]],["Statut compte","select",["Actif","Désactivé"]]],
+referentiels:[["Type tiers","select",["Client","Fournisseur","Banque","Administration","Partenaire"]],["ICE"],["Identifiant fiscal"],["Ville"]],
+workflow:[["Circuit"],["Étape"],["Validateur"],["Délai jours","number"],["Escalade","select",["Oui","Non"]]],
+portails:[["Portail","select",["Acquéreur","Locataire","Copropriétaire","Fournisseur"]],["Consentement","select",["Donné","Retiré","En attente"]],["Date consentement","date"],["Demande"],["Statut demande","select",["Nouvelle","En cours","Traitée","Rejetée"]]],
+saas:[["Tenant"],["Plan","select",["Free","Pro","Enterprise"]],["Utilisateurs","number"],["Consommation"],["Statut abonnement","select",["Actif","Essai","Suspendu","Résilié"]]],
+"immo-actifs":[["Catégorie actif"],["Date acquisition","date"],["Valeur acquisition","number"],["Durée amortissement ans","number"],["Valeur nette comptable","number"]],
+controle:[["Centre de coût"],["Budget","number"],["Réalisé","number"],["Écart","number"],["Commentaire écart"]]
+};

@@ -1,0 +1,16 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL("../public/fichecommune.js",import.meta.url),"utf8"),ctx);
+const m=ctx.window.DIAVICIN_FICHECOMMUNE;
+a.strictEqual(m.BLOCKS.length,9);a.strictEqual(m.FINANCIAL_STATUSES.length,8);
+const full={"Référence":"R1","Libellé":"L","Statut":"Validé","Responsable":"X","Date":"2026-12-29","Échéance":"2027-01-15","Société / dossier":"S","Notes":"n","Document joint":"d.pdf","Priorité":"Haute","Montant HT":"100","TVA %":"20","Montant TTC":"120","Devise":"MAD"};
+const c=m.completeness(full);a.strictEqual(c.complete,9);a.strictEqual(c.score,100);a.strictEqual(c.missing.length,0);
+const empty=m.completeness({});a.strictEqual(empty.complete,0);a.strictEqual(empty.missing.length,9);
+a.strictEqual(m.canTransition("Brouillon","Soumis"),true);
+a.strictEqual(m.canTransition("Brouillon","Comptabilisé"),false);
+a.strictEqual(m.canTransition("Comptabilisé","Soldé"),true);
+a.strictEqual(m.canTransition("Annulé/contrepassé","Brouillon"),false);
+a.strictEqual(m.WORKFLOW_TO_FINANCIAL["Validé"],"Approuvé");
+const b=m.build([{record:full},{record:{Statut:"Annulé"}}]);
+a.strictEqual(b.saisies,1);a.strictEqual(b.completes,1);a.strictEqual(b.auto,0);
+console.log("fiche107 OK");

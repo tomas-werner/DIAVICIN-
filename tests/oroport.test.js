@@ -1,0 +1,13 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL("../public/oroport.js",import.meta.url),"utf8"),ctx);const m=ctx.window.DIAVICIN_OROPORT;
+a.strictEqual(m.CATALOG.length,20);a.strictEqual(m.CATALOG.filter(f=>f.module==="oro_stocks").length,16);
+a.strictEqual(m.lotTransition("disponible","vendu",{hasOpenFile:true,approved:true}).ok,false);
+a.strictEqual(m.lotTransition("disponible","reserve",{}).ok,false);
+const s=m.vefaSchedule(1000001,[["a",10],["b",20],["c",70]]);
+a.strictEqual(s.milestones.reduce((x,r)=>x+r.amountCents,0),1000001);
+a.throws(()=>m.vefaSchedule(100,[["a",50]]));
+const al=m.paymentAllocation(s,[100000,50000]);a.strictEqual(al.paidCents,150000);a.strictEqual(al.outstandingCents,850001);
+a.strictEqual(m.maskCin("AB123456"),"AB***6");
+a.strictEqual(m.ocrMultipagePlan([{sha256:"h",text:"x"},{sha256:"h",text:"y"}],{approved:true}).status,"blocked");
+a.strictEqual(m.ocrMultipagePlan([{sha256:"h1",text:"x"}],{approved:true}).approvalAllowed,true);
+a.strictEqual(m.ocrMultipagePlan([{sha256:"h1"}],{cancelled:true}).draftCleared,true);
+console.log("oroport OK");

@@ -1,0 +1,8 @@
+// DIAVICIN locatif/syndic — loyers, dépôts, charges et retards depuis saisies.
+(function(){
+const cents=v=>{const n=Number(String(v??'').replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?Math.round(n*100):0};
+function kind(e){const s=((e.module||'')+' '+(e.form||'')).toLowerCase();if(/syndic|copropri|assemblée|charges.*copropri/.test(s))return'Syndic / copropriété';if(/baux|bail|locatif|locataire|loyer|location/.test(s))return'Baux / loyers';if(/état des lieux|remise.*clés/.test(s))return'États des lieux';return null}
+function build(entries,today){const now=today?new Date(today+'T00:00:00Z'):new Date();const counts={'Baux / loyers':0,'Syndic / copropriété':0,'États des lieux':0};let rentCents=0,depositCents=0,totalCents=0,overdue=0,total=0;const rows=[];
+for(const e of entries||[]){const k=kind(e);if(!k)continue;const r=e.record||{};if(['Annulé','Rejeté'].includes(r.Statut))continue;total++;counts[k]++;const rent=cents(r['Loyer mensuel']);const dep=cents(r['Dépôt garantie']);const ttc=cents(r['Montant TTC']);rentCents+=rent;depositCents+=dep;totalCents+=ttc;const due=r.Échéance&&new Date(r.Échéance+'T00:00:00Z')<now&&!['Validé','Clôturé'].includes(r.Statut);if(due)overdue++;rows.push({reference:r.Référence||'',libelle:r.Libellé||'',kind:k,statut:r.Statut||'',echeance:r.Échéance||'',rentCents:rent,depositCents:dep,ttcCents:ttc,overdue:!!due})}
+rows.sort((a,b)=>(b.overdue-a.overdue)||String(a.echeance||'9999').localeCompare(String(b.echeance||'9999')));return{counts,rentCents,depositCents,totalCents,overdue,total,rows}}
+const api={build,kind,cents};if(typeof window!=='undefined')window.DIAVICIN_RENTAL=api;if(typeof module!=='undefined')module.exports=api;})();

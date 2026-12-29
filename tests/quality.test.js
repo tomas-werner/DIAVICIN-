@@ -1,0 +1,12 @@
+import assert from 'node:assert';import fs from 'node:fs';import vm from 'node:vm';
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(new URL('../public/quality.js',import.meta.url),'utf8'),ctx);
+const Q=ctx.window.DIAVICIN_QUALITY;
+const ok=Q.audit([{module:'finance',form:'Appels',record:{Référence:'A1',Libellé:'x',Responsable:'Sara',Date:'2026-12-28','Échéance':'2027-01-15','Montant HT':'100','TVA %':'20','Montant TTC':'120'}}]);
+assert.equal(ok.score,100);assert.equal(ok.issues.length,0);
+const bad=Q.audit([{module:'finance',form:'Appels',record:{Référence:'',Libellé:'x',Responsable:'',Date:'2026-12-28','Échéance':'2026-12-01','Montant HT':'100','TVA %':'20','Montant TTC':'999','E-mail':'invalide'}}]);
+assert.ok(bad.score<100);
+assert.ok(bad.issues.some(i=>i.type==='tva'));
+assert.ok(bad.issues.some(i=>i.type==='echeance'));
+assert.equal(Q.audit([]).score,100);
+console.log('DIAVICIN qualité données OK');

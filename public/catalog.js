@@ -1,0 +1,36 @@
+window.DIAVICIN_CATALOG={
+roles:["Direction générale","Directeur financier","Contrôleur de gestion","Comptable","Trésorier","Fiscaliste","Auditeur interne","Directeur commercial","Commercial","CRM / Relation client","Marketing","Directeur technique","Chef de projet immobilier","Architecte / Bureau d'études","Conducteur de travaux","Chef de chantier","Qualité HSE","Acheteur","Magasinier / Stock","Logistique","Directeur RH","RH / Paie","Juriste / Foncier","Notaire / Actes","Gestion locative","Syndic / Copropriété","SAV / Maintenance","Informatique","Administrateur système","Secrétariat / Accueil","Archiviste / GED","Viewer","Éditeur","Contrôleur","Administrateur"],
+modules:[
+["direction","Direction & pilotage","📊",["Tableau de bord direction","Objectifs & KPI","Décisions & comités","Risques & conformité","Reporting consolidé"]],
+["foncier","Foncier & développement","🗺️",["Prospection foncière","Études de faisabilité","Acquisition terrain","Titres fonciers","Permis & autorisations","Partenariats"]],
+["projets","Projets immobiliers","🏗️",["Programmes","Phases & planning","Budget projet","Avancement","Réunions & PV","Clôture projet"]],
+["stock","Stock immobilier","🏢",["Résidences & bâtiments","Lots / unités","Disponibilités","Prix & grilles","Options & réservations","Vitrine commerciale"]],
+["crm","CRM & commercial","🤝",["Prospects","Clients / acquéreurs","Rendez-vous & visites","Devis & offres","Réservations","Réclamations"]],
+["ventes","Ventes & VEFA","✍️",["Contrats de réservation","VEFA & jalons","Appels de fonds","Avenants","Désistements","Livraisons"]],
+["actes","Actes & juridique","⚖️",["Dossiers notariés","Actes de vente","Contrats fournisseurs","Contentieux","Assurances","Conformité CNDP"]],
+["chantier","Chantier & travaux","👷",["Ordres de service","Situations travaux","Attachements","Réceptions","Réserves & levées","Journal de chantier"]],
+["achats","Achats & fournisseurs","🛒",["Demandes d'achat","Appels d'offres","Commandes","Fournisseurs","Réceptions","Évaluation fournisseurs"]],
+["stocks","Stocks & magasin","📦",["Articles","Entrées / sorties","Inventaires","Transferts","Alertes stock","Outillage"]],
+["finance","Finance & trésorerie","💶",["Budgets","Prévisions trésorerie","Encaissements","Décaissements","Séquestres","Financements & crédits"]],
+["compta","Comptabilité","🧾",["Plan comptable","Écritures","Journaux","Lettrage","Clôture","États de synthèse"]],
+["fiscal","Fiscalité & taxes","🏛️",["TVA","IS / IR","Taxes locales","Déclarations","Contrôles fiscaux","Échéancier fiscal"]],
+["banque","Banque & rapprochement","🏦",["Comptes bancaires","Relevés","Rapprochements","Chèques & effets","Virements","Garanties bancaires"]],
+["rh","Ressources humaines","👥",["Employés","Recrutement","Contrats","Congés & absences","Évaluations","Formation"]],
+["paie","Paie & charges sociales","💼",["Éléments de paie","Bulletins","CNSS / AMO","Congés payés","Avances personnel","Déclarations sociales"]],
+["locatif","Gestion locative","🔑",["Baux","Locataires","Loyers & charges","État des lieux","Impayés","Renouvellements"]],
+["syndic","Syndic & copropriété","🏘️",["Copropriétaires","Budgets syndic","Appels de charges","Assemblées générales","Travaux copropriété","Incidents"]],
+["sav","SAV & maintenance","🔧",["Tickets SAV","Interventions","Garanties","Contrats maintenance","Pièces détachées","Satisfaction client"]],
+["qualite","Qualité, sécurité, environnement","🦺",["Contrôles qualité","Non-conformités","Audits","Accidents & incidents","Permis de travail","Environnement"]],
+["ged","Documents & OCR","🗂️",["Documents","Scan OCR","Validation OCR","Classement GED","Versions","Signatures"]],
+["bi","Analyse & BI","📈",["Ratios financiers","Analyse des postes","Budgets vs réel","Rentabilité projet","Trésorerie 13 semaines","Exports"]],
+["admin","Administration & accès","🔐",["Utilisateurs","Rôles & permissions","Sociétés / dossiers","Paramètres","Journal d'audit","Sauvegardes"]]
+,["referentiels","Référentiels","🧭",["Tiers","Sociétés & établissements","Articles & services","Taxes & devises","Banques","Unités & nomenclatures"]],
+["workflow","Workflows & validations","✅",["Boîte d'approbation","Circuits de validation","Délégations","Relances","Notifications","Exceptions"]],
+["portails","Portails externes","🌐",["Portail acquéreur","Portail locataire","Portail copropriétaire","Portail fournisseur","Consentements","Demandes externes"]],
+["saas","Administration SaaS","☁️",["Tenants","Plans & licences","Abonnements","Support","Consommation","Supervision"]],
+["immo-actifs","Immobilisations & patrimoine","🏛️",["Actifs","Amortissements","Inventaire physique","Cessions","Assurances actifs","Maintenance patrimoine"]],
+["controle","Contrôle de gestion","🎯",["Centres de coût","Budgets analytiques","Écarts","Rentabilité programme","KPI 192","Scénarios"]]
+].map(([id,name,icon,forms])=>({id,name,icon,forms})),
+fields:["Référence","Libellé","Société / dossier","Responsable","Date","Échéance","Statut","Priorité","Montant HT","TVA %","Montant TTC","Devise","Client / tiers","Projet / lot","Document joint","Notes"],
+statuses:["Brouillon","En cours","En attente validation","Validé","Rejeté","Clôturé","Annulé"]
+};

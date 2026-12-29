@@ -1,0 +1,10 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);
+for(const f of ['kpidict.js','kpiforms.js'])vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);
+const D=ctx.window.DIAVICIN_KPIDICT.dictionary(),F=ctx.window.DIAVICIN_KPIFORMS;
+const pct=D.find(k=>k.typeCalcul==='percent'),out=F.compute(pct,{a:80,b:100,source:'Preuve test'});
+a.strictEqual(out.result,80);a.ok(out.substitution.includes('80'));a.ok(out.justification.includes('Substitution'));
+a.strictEqual(F.compute(pct,{a:1,b:0}).nd,true);a.ok(F.compute(pct,{a:1,b:0}).justification.includes('dénominateur nul'));
+const credit=D.find(k=>k.nom==='Crédit TVA reporté');a.strictEqual(F.compute(credit,{a:120,b:100}).result,20);a.strictEqual(F.compute(credit,{a:80,b:100}).result,0);
+const b=F.build([{code:pct.code,periode:'2026-12',a:80,b:100,source:'Source'}]);a.strictEqual(b.measured,1);a.strictEqual(b.nd,191);a.ok(b.rows.every(r=>r.formule&&r.justification));
+console.log('kpiformulas141 OK');

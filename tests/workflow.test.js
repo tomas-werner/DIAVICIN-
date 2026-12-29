@@ -1,0 +1,12 @@
+import assert from 'node:assert';
+import {transition,validateRecord,computeTtc,idempotencyKey} from '../api/_lib/workflow.js';
+const rec={status:'Brouillon',createdBy:'editor@x.local',version:1,history:[]};
+let r=transition(rec,'submit',{email:'editor@x.local',role:'editor'});assert(r.ok&&r.record.status==='En attente validation');
+assert.equal(transition(r.record,'approve',{email:'editor@x.local',role:'reviewer'}).error,'separation_des_taches');
+r=transition(r.record,'approve',{email:'rev@x.local',role:'reviewer'});assert(r.ok&&r.record.status==='Validé'&&r.record.history.length===2);
+assert.equal(transition({status:'En attente validation'},'reject',{email:'rev@x.local'}).error,'motif_requis');
+assert.equal(transition(rec,'approve',{email:'rev@x.local'}).error,'transition_refusee');
+assert.equal(computeTtc('100.00','20'),'120.00');assert.equal(computeTtc('33.33','10'),'36.66');
+assert(validateRecord({}).length===2);assert.equal(validateRecord({'Référence':'R1','Libellé':'L'}).length,0);
+assert(idempotencyKey('ventes','VEFA',{'Référence':'R1'}).includes('r1'));
+console.log('DIAVICIN workflow/CRUD OK');

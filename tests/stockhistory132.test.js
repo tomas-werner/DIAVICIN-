@@ -1,0 +1,3 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";
+const load=f=>{const ctx={window:{},module:{exports:{}}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);return ctx.window};
+const p=load('stockhistory.js').DIAVICIN_STOCKHISTORY;const b=p.build([{module:'Stock immobilier',form:'Lots',record:{Historique:'Disponible > Réservé',Vitrine:'Oui opt-in',Prix:'200000',Surface:'80'}},{module:'Stock immobilier',form:'Disponibilités',record:{}}]);a.strictEqual(b.lots,2);a.strictEqual(b.transitions,2);a.strictEqual(b.optIn,1);a.strictEqual(b.sansHistorique,1);a.strictEqual(b.valeurOptInCents,20000000);a.strictEqual(b.auto,0);console.log('stockhistory132 OK');

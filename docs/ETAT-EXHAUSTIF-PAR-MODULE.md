@@ -276,3 +276,6 @@ Provenance des chiffres et registre d'hypothèses finance préparés localement,
 
 ## Lot 220 (2026-12-29)
 Portes de validation finance et contrôles indépendants préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 219/219, version 3.8.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : enforcement serveur, journal signé, preuves et recette. Serveur et portes P0 externes.
+
+## Lot 221 (2026-12-29)
+Modèle trois états immobilier, BFR VEFA et trésorerie préparés localement, patterns finance réécrits sans copie, adaptés Maroc/immobilier, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 220/220, version 3.8.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : posting CGNC, alimentation FK, rapprochement bancaire et snapshots serveur. Serveur et portes P0 externes.

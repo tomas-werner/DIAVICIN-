@@ -1,0 +1,4 @@
+import a from "node:assert";import fs from "node:fs";import vm from "node:vm";const c={window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync(new URL("../public/finthreestatement.js",import.meta.url),"utf8"),c);const m=c.window.DIAVICIN_FINTHREESTATEMENT;
+const ok={revenueCents:1000000,operatingCostsCents:600000,depreciationCents:50000,interestCents:20000,taxCents:30000,assetsCents:2000000,liabilitiesCents:1200000,equityCents:800000,openingCashCents:100000,closingCashCents:390000,workingCapitalChangeCents:40000,capexCents:100000,financingCashFlowCents:80000,escrowCents:90000};
+const r=m.calculate(ok);a.equal(r.ready,true);a.equal(r.netIncomeCents,300000);a.equal(r.operatingCashFlowCents,310000);a.equal(r.availableCashCents,300000);
+a.equal(m.calculate({...ok,assetsCents:2000001}).ready,false);a.equal(m.calculate({...ok,closingCashCents:390001}).ready,false);a.equal(m.calculate({}).missing.length,14);console.log("finthreestatement221 OK");

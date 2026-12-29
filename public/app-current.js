@@ -384,3 +384,6 @@ const _origrenderFin219=render;render=function(){_origrenderFin219();renderFinpr
 
 function renderFingates(){if(!window.DIAVICIN_FINGATES||!$(' fingatesView'.trim()))return;const o=DIAVICIN_FINGATES.build();$(' fingatesNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' fingatesView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
 const _origrenderFin220=render;render=function(){_origrenderFin220();renderFingates();};renderFingates();
+
+function renderFinthreestatement(){if(!window.DIAVICIN_FINTHREESTATEMENT||!$(' finthreestatementView'.trim()))return;const o=DIAVICIN_FINTHREESTATEMENT.build();$(' finthreestatementNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' finthreestatementView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
+const _origrenderFin221=render;render=function(){_origrenderFin221();renderFinthreestatement();};renderFinthreestatement();

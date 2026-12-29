@@ -728,3 +728,6 @@ Travaux listés ci-dessus avant exécution, provisions, notes de frais, récepti
 - Travaux avant : agence/lots/dates, commission paramétrée société, consentement et canaux autorisés, commercial et approbateur distincts ; aucun taux inventé ni publication automatique.
 - Test : dossier complet, champ critique absent, garde-fou métier, auto-validation.
 - Reste après : mandats signés, portail agences, commissions sur encaissé et notifications consenties serveur.
+
+### Lots 211-214 effectués, push GitHub après chaque lot (2026-12-29)
+Travaux listés ci-dessus avant exécution, autorisations urbanisme, bornage, études techniques et mandats agences détaillés en écrans testés, CDC + brainstorm conservés, suite complète 213/213 verte, version 3.7.0, scan secrets ciblé 0, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (limite FREE, aucun paiement), alias production lot 107, déploiement unique 108-214 dès fenêtre ouverte (programmé demain vers 08 h 45). Points suivants : déploiement regroupé + READY/SSO, arbitrages ADR/risques, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, portes P0 externes, production NO-GO.

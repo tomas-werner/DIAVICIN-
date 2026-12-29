@@ -703,3 +703,6 @@ Travaux listés ci-dessus avant exécution, cautions/garanties, sinistres assura
 - Travaux avant : objet/lots/échéance, offres et prix en centimes, critères paramétrés société, approbateur distinct ; aucune attribution ou notification automatique.
 - Test : dossier complet, champ critique absent, garde-fou métier, auto-validation.
 - Reste après : portail entreprises, signatures, notifications consenties et enforcement serveur.
+
+### Lots 207-210 effectués, push GitHub après chaque lot (2026-12-29)
+Travaux listés ci-dessus avant exécution, provisions, notes de frais, réceptions travaux et consultations entreprises détaillés en écrans testés, CDC + brainstorm conservés, suite complète 209/209 verte, version 3.6.0, scan secrets ciblé 0, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (limite FREE, aucun paiement), alias production lot 107, déploiement unique 108-210 dès fenêtre ouverte (programmé demain vers 08 h 45). Points suivants : déploiement regroupé + READY/SSO, arbitrages ADR/risques, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, portes P0 externes, production NO-GO.

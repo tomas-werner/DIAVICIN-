@@ -230,3 +230,6 @@ Notes de frais · avances personnel préparés localement, CDC + brainstorm cons
 
 ## Lot 209 (2026-12-29)
 Réceptions travaux · provisoire et définitive préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 208/208, version 3.5.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : PV/photos GED, signatures, garanties bancaires et verrous serveur. Serveur et portes P0 externes.
+
+## Lot 210 (2026-12-29)
+Consultations entreprises · appels d'offres préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 209/209, version 3.6.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : portail entreprises, signatures, notifications consenties et enforcement serveur. Serveur et portes P0 externes.

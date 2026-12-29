@@ -258,3 +258,6 @@ Bornage · géomètre préparés localement, CDC + brainstorm conservés, activa
 
 ## Lot 214 (2026-12-29)
 Mandats agences · commercialisation préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 213/213, version 3.7.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : mandats signés, portail agences, commissions sur encaissé et notifications consenties serveur. Serveur et portes P0 externes.
+
+## Lot 215 (2026-12-29)
+Actes notariés · vente préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 214/214, version 3.7.0, push GitHub DIAVICIN- après lot, NON déployés Vercel limite FREE, production NO-GO. Restant : notaire, acte signé, conservation foncière et posting serveur. Serveur et portes P0 externes.

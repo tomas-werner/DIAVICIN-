@@ -311,3 +311,6 @@ RBAC ABAC serveur enforcement préparés localement, éléments restants audit s
 
 ## Lot 236 (2026-12-30)
 Neon RLS FORCE preuve tenant pack préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 235/235, version 4.2.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : DATABASE_URL en saisie sécurisée, migrations et preuve tenant A/B réelles, restauration RPO/RTO. Serveur et portes P0 externes.
+
+## Lot 237 (2026-12-30)
+Admin session revocation MFA preparation préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 236/236, version 4.2.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : admin/session en saisie sécurisée, login réel, enrôlement MFA téléphone et révocation prouvée. Serveur et portes P0 externes.

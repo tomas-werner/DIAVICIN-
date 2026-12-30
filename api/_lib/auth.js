@@ -29,7 +29,7 @@ export const authConfigured=(env=process.env)=>Boolean(env.DIAVICIN_SESSION_SECR
 const b64=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
 export function signSession(user,env=process.env,now=Date.now()){
   if(!env.DIAVICIN_SESSION_SECRET)throw new Error('session_secret_absent');
-  const payload={sub:user.email,name:user.name,role:user.role,company:user.company,exp:now+8*3600*1000};
+  const payload={sub:user.email,name:user.name,role:user.role,company:user.company,companyId:user.companyId||null,product:user.product||'business',iat:now,exp:now+8*3600*1000};
   const body=b64(payload);
   const sig=crypto.createHmac('sha256',env.DIAVICIN_SESSION_SECRET).update(body).digest('base64url');
   return `${body}.${sig}`;
@@ -41,7 +41,8 @@ export function verifySession(token,env=process.env,now=Date.now()){
   const a=Buffer.from(sig),b=Buffer.from(want);
   if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return null;
   try{const p=JSON.parse(Buffer.from(body,'base64url').toString());
-    return p.exp>now&&ROLES[p.role]?{email:p.sub,name:p.name,role:p.role,company:p.company,permissions:ROLES[p.role].perms}:null;}catch{return null;}
+    const revokedBefore=Number(env.DIAVICIN_SESSION_REVOKED_BEFORE||0);if(revokedBefore&&(!Number.isFinite(p.iat)||p.iat<revokedBefore))return null;
+    return p.exp>now&&ROLES[p.role]?{email:p.sub,name:p.name,role:p.role,company:p.company,companyId:p.companyId||null,product:p.product||'business',permissions:ROLES[p.role].perms}:null;}catch{return null;}
 }
 export function sessionFromRequest(req,env=process.env){
   const cookie=req.headers?.cookie||'';

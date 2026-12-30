@@ -1,0 +1,13 @@
+import a from 'node:assert';import {evaluateSession,mfaEnrollment} from '../api/_lib/session-policy.js';
+const now=1000000000000;
+a.equal(evaluateSession({sub:'a@exemple.local',role:'admin',iat:now,exp:now+3600000},{now}).valid,true);
+a.equal(evaluateSession({sub:'a',role:'admin',exp:now-1},{now}).reason,'session_expiree');
+a.equal(evaluateSession({sub:'a',role:'admin',iat:now-10000,exp:now+3600000},{now,revokedBefore:now}).reason,'session_revoquee');
+a.equal(evaluateSession({sub:'a',role:'admin',iat:now,exp:now+9*3600000},{now}).reason,'session_trop_longue');
+a.equal(evaluateSession({sub:'a',role:'admin',exp:now+1000,product:'business'},{now,requiredProduct:'saas'}).reason,'produit_refuse');
+a.equal(mfaEnrollment('not_started',{type:'begin'},{role:'editor'}).changed,false);
+a.equal(mfaEnrollment('not_started',{type:'begin'},{role:'admin'}).state,'pending');
+a.equal(mfaEnrollment('pending',{type:'confirm',codeVerified:true}).reason,'codes_secours_non_haches');
+a.equal(mfaEnrollment('pending',{type:'confirm',codeVerified:true,recoveryCodesHashed:true}).state,'enrolled');
+a.equal(mfaEnrollment('enrolled',{type:'disable'},{role:'admin'}).changed,false);
+console.log('sessionmfa237 OK');

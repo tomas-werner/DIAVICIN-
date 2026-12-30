@@ -821,3 +821,6 @@ Travaux listés ci-dessus avant exécution, patterns finance à forte valeur ré
 - Travaux avant : accessoire rattaché programme/lot, statut et attribution anti-double, prix en centimes, acte/mandat lié, approbateur distinct ; aucune vente/location automatique.
 - Test : double attribution refusée, prix/reste exacts, attribution sans approbateur distinct refusée.
 - Reste après : actes signés, conservation foncière, encaissements/posting, portail acquéreur serveur.
+
+### Lots 227-230 effectués, push GitHub après chaque lot (2026-12-30)
+Travaux listés ci-dessus avant exécution : recouvrement/contentieux, contrôles équipements, parties communes, parkings/box/caves. Suite complète 229/229 verte, version 4.1.0, scan secrets ciblé 0 à chaque lot, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (déploiement regroupé programmé 08 h 45, non doublé), alias production lot 107. Points suivants : déploiement regroupé lots 108-230 + READY/SSO par la tâche programmée, décision GitHub privé/renommage, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, ADR, portes P0 externes, production NO-GO.

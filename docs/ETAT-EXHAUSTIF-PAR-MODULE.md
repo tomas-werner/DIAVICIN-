@@ -303,3 +303,6 @@ Contrôles réglementaires équipements préparés localement, périodicité par
 
 ## Lot 229 (2026-12-30)
 Parties communes entretien, gardiennage et nettoyage préparés localement, SLA paramétré société, CDC + brainstorm conservés, paiements/renouvellements/écritures automatiques ici = 0, tests 228/228, version 4.0.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : portail prestataires, pointage terrain, factures/posting, signatures serveur. Serveur et portes P0 externes.
+
+## Lot 230 (2026-12-30)
+Parkings, box et caves accessoires préparés localement, attribution anti-double, CDC + brainstorm conservés, ventes/locations/encaissements/écritures automatiques ici = 0, tests 229/229, version 4.1.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : actes signés, conservation foncière, encaissements/posting, portail acquéreur serveur. Serveur et portes P0 externes.

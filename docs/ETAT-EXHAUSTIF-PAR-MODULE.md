@@ -309,3 +309,6 @@ Parkings, box et caves accessoires préparés localement, attribution anti-doubl
 
 ## Lot 231 (2026-12-30)
 Visites de commercialisation et rendez-vous prospects préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 230/230, version 4.1.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : agenda serveur, notifications consenties, portail prospect et journal signé. Serveur et portes P0 externes.
+
+## Lot 232 (2026-12-30)
+État des lieux locatif entrée et sortie préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 231/231, version 4.1.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : signatures, GED/OCR, dépôt de garantie et posting. Serveur et portes P0 externes.

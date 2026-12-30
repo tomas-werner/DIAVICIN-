@@ -847,3 +847,11 @@ Travaux listés ci-dessus avant exécution : recouvrement/contentieux, contrôle
 
 ### Lots 231-234 effectués, push GitHub après chaque lot (2026-12-30)
 Travaux listés ci-dessus avant exécution : visites de commercialisation, état des lieux locatif, assurances chantier, clés/badges d’accès. Suite complète 233/233 verte, version 4.2.0, scan secrets ciblé 0 à chaque lot, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (déploiement regroupé programmé 08 h 45, non doublé), alias production lot 107. Points suivants : déploiement regroupé lots 108-234 + READY/SSO par la tâche programmée, décision GitHub privé/renommage, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, ADR, portes P0 externes, production NO-GO.
+
+### Lots 235-238 — Éléments restants audit, serveur/structurel non bloqués (2026-12-30)
+Travaux listés avant exécution, passage aux éléments restants de l'audit, sans doubler le déploiement regroupé programmé 08 h 45, sans secret, production NO-GO :
+- Lot 235 RBAC+ABAC serveur : décision fail-closed rôle×action, produit Business/SaaS/Portail, société/tenant, statut verrouillé, seuil société paramétré, séparation des tâches ; branché sur transitions /api/records ; test refus inter-tenant/produit/verrouillé/seuil/auto-approbation.
+- Lot 236 Neon/RLS préparés : migration FORCE RLS + rôle applicatif NOBYPASSRLS sans mot de passe, preuve tenant A/B transactionnelle rollback, sauvegarde/restauration checklist ; aucun secret, aucune migration lancée ; test statique du pack SQL/docs.
+- Lot 237 Admin/session/MFA préparés : politique session (expiration, révocation par version, produit/société), machine d'états enrôlement MFA fail-closed, portes booléennes sans valeur ; test révocation/expiration/enrôlement incomplet refusés.
+- Lot 238 Cloudinary/GED préparés : politique upload signée types/tailles/dossier tenant, SHA-256 requis, OCR validation humaine, quarantaine ; branché sur /api/cloudinary/sign ; test type/taille/hash refusés, secret jamais exposé.
+- Après chaque lot : suite complète, scan secrets ciblé, journal LOTS/état/README, push GitHub DIAVICIN- du lot, tête distante vérifiée. Restant après : saisies sécurisées Neon/admin/Cloudinary par Yassine, preuves serveur réelles, recette signée, ADR, déploiement regroupé 08 h 45 par la tâche programmée.

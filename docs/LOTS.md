@@ -305,3 +305,6 @@ Assurances chantier, polices et attestations préparés localement, CDC + brains
 
 ## Lot 234 (2026-12-30)
 Clés et badges d’accès résidence préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 233/233, version 4.2.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : contrôle d’accès physique, journal d’accès, portail résident et révocation. Serveur et portes P0 externes.
+
+## Lot 235 (2026-12-30)
+RBAC ABAC serveur enforcement préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 234/234, version 4.2.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : enforcement sur toutes les routes serveur, comptes produits distincts et journal signé. Serveur et portes P0 externes.

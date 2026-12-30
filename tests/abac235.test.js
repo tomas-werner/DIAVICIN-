@@ -1,0 +1,16 @@
+import a from 'node:assert';import {decideAccess} from '../api/_lib/abac.js';
+const admin={email:'a@exemple.local',role:'admin',company:'Société A'};
+const reviewer={email:'r@exemple.local',role:'reviewer',company:'Société A'};
+const viewer={email:'v@exemple.local',role:'viewer',company:'Société A'};
+a.equal(decideAccess(reviewer,'approve',{company:'Société A',createdBy:'x@exemple.local'}).allowed,true);
+a.equal(decideAccess(viewer,'approve',{company:'Société A'}).reason,'permission_refusee');
+a.equal(decideAccess(reviewer,'read',{company:'Société B'}).reason,'societe_refusee');
+a.equal(decideAccess(admin,'read',{product:'saas'}).reason,'produit_saas_refuse');
+a.equal(decideAccess({...admin,product:'saas'},'admin',{product:'saas'}).allowed,true);
+a.equal(decideAccess(reviewer,'approve',{product:'portal'}).reason,'produit_portail_refuse');
+a.equal(decideAccess(reviewer,'update',{status:'Clôturé'}).reason,'statut_verrouille');
+a.equal(decideAccess(reviewer,'approve',{createdBy:'r@exemple.local'}).reason,'separation_des_taches');
+a.equal(decideAccess(reviewer,'approve',{amountCents:200000},{approvalThresholdCents:100000}).reason,'seuil_approbation_depasse');
+a.equal(decideAccess(admin,'approve',{amountCents:200000},{approvalThresholdCents:100000}).allowed,true);
+a.equal(decideAccess(null,'read',{}).allowed,false);
+console.log('abac235 OK');

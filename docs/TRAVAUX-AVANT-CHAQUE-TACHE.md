@@ -855,3 +855,11 @@ Travaux listés avant exécution, passage aux éléments restants de l'audit, sa
 - Lot 237 Admin/session/MFA préparés : politique session (expiration, révocation par version, produit/société), machine d'états enrôlement MFA fail-closed, portes booléennes sans valeur ; test révocation/expiration/enrôlement incomplet refusés.
 - Lot 238 Cloudinary/GED préparés : politique upload signée types/tailles/dossier tenant, SHA-256 requis, OCR validation humaine, quarantaine ; branché sur /api/cloudinary/sign ; test type/taille/hash refusés, secret jamais exposé.
 - Après chaque lot : suite complète, scan secrets ciblé, journal LOTS/état/README, push GitHub DIAVICIN- du lot, tête distante vérifiée. Restant après : saisies sécurisées Neon/admin/Cloudinary par Yassine, preuves serveur réelles, recette signée, ADR, déploiement regroupé 08 h 45 par la tâche programmée.
+
+### Lots 239-242 — Éléments restants audit, serveur/structurel non bloqués (2026-12-30)
+Travaux listés avant exécution, sans doubler le déploiement regroupé programmé 08 h 45, sans secret ni donnée réelle, production NO-GO :
+- Lot 239 Enforcement routes serveur : registre des routes API, méthode/action/produit, garde RBAC+ABAC fail-closed branchée Cloudinary, routes publiques limitées health/gates/me ; test route inconnue/méthode/produit/tenant refusés.
+- Lot 240 FK/modèle 162 préparés : graphe tables/relations, FK composites tenant, orphelins/cycles signalés, compte cible 162 sans migration déclarée ; test relation valide/croisée/orpheline.
+- Lot 241 Posting CGNC préparé : lignes débit/crédit centimes exacts, comptes/période/pièce requis, équilibre, approbateur distinct, zéro écriture automatique ; test équilibré/déséquilibré/période fermée/auto-approbation.
+- Lot 242 KPI serveur/seuils préparés : snapshot tenant/société/période, formule/substitution/justification/source/fraîcheur, seuil seulement paramétré société, alerte proposée seulement ; test nd dénominateur nul/seuil absent/périmé.
+- Après chaque lot : suite complète, scan secrets ciblé, journal LOTS/état/README, push GitHub DIAVICIN- du lot, tête distante vérifiée. Restant après : saisies sécurisées Neon/admin/Cloudinary, migrations/preuves réelles, recette signée, ADR, déploiement regroupé 08 h 45.

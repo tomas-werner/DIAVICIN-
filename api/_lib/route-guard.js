@@ -1,0 +1,22 @@
+// Enforcement routes serveur DIAVICIN (lot 239) — fail-closed.
+// Registre unique méthode/action/produit ; seules health/gates/me sont publiques
+// en lecture d'état (aucune donnée métier, aucun secret exposé).
+import {decideAccess} from './abac.js';
+export const ROUTES={
+  'GET /api/health':{public:true},
+  'GET /api/gates':{public:true},
+  'GET /api/auth/me':{public:true},
+  'POST /api/auth/login':{public:true},
+  'POST /api/auth/logout':{action:'read',product:'business'},
+  'GET /api/records':{action:'read',product:'business'},
+  'POST /api/records':{action:'create',product:'business'},
+  'DELETE /api/records':{action:'delete',product:'business'},
+  'POST /api/cloudinary/sign':{action:'create',product:'business'},
+};
+export function guardRoute(user,method,path,resource={},policy={}){
+  const route=ROUTES[`${method} ${path}`];
+  if(!route)return{allowed:false,reason:'route_inconnue',status:404,writePerformed:false};
+  if(route.public)return{allowed:true,reason:'route_publique_etat',status:200,writePerformed:false};
+  const decision=decideAccess(user,route.action,{...resource,product:resource.product||route.product},policy);
+  return{...decision,status:decision.allowed?200:403};
+}

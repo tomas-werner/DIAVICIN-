@@ -317,3 +317,6 @@ Admin session revocation MFA preparation préparés localement, éléments resta
 
 ## Lot 238 (2026-12-30)
 Cloudinary GED OCR quarantaine preparation préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 237/237, version 4.3.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : clés Cloudinary en saisie sécurisée, upload signé prouvé, OCR multi-pages validation humaine, antivirus/CNDP. Serveur et portes P0 externes.
+
+## Lot 239 (2026-12-30)
+Enforcement routes serveur préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 238/238, version 4.3.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : comptes produits distincts, journal signé, preuves routes réelles. Serveur et portes P0 externes.

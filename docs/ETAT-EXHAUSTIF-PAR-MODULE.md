@@ -321,3 +321,6 @@ Clés et badges d’accès résidence préparés localement, CDC + brainstorm co
 
 ## Lot 235 (2026-12-30)
 RBAC ABAC serveur enforcement préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 234/234, version 4.2.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : enforcement sur toutes les routes serveur, comptes produits distincts et journal signé. Serveur et portes P0 externes.
+
+## Lot 236 (2026-12-30)
+Neon RLS FORCE preuve tenant pack préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 235/235, version 4.2.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : DATABASE_URL en saisie sécurisée, migrations et preuve tenant A/B réelles, restauration RPO/RTO. Serveur et portes P0 externes.

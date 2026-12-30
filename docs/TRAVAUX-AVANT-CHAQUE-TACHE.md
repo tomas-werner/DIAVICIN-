@@ -824,3 +824,23 @@ Travaux listés ci-dessus avant exécution, patterns finance à forte valeur ré
 
 ### Lots 227-230 effectués, push GitHub après chaque lot (2026-12-30)
 Travaux listés ci-dessus avant exécution : recouvrement/contentieux, contrôles équipements, parties communes, parkings/box/caves. Suite complète 229/229 verte, version 4.1.0, scan secrets ciblé 0 à chaque lot, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (déploiement regroupé programmé 08 h 45, non doublé), alias production lot 107. Points suivants : déploiement regroupé lots 108-230 + READY/SSO par la tâche programmée, décision GitHub privé/renommage, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, ADR, portes P0 externes, production NO-GO.
+
+### Lot 231 — Visites de commercialisation · rendez-vous prospects
+- Travaux avant : prospect/lot/programme, créneau et commercial anti-double, consentement de contact tracé, compte rendu et suite proposée, validation distincte ; aucune confirmation, relance ni réservation automatique.
+- Test : créneau libre prêt, conflit commercial/lot refusé, consentement absent bloquant, auto-validation refusée.
+- Reste après : agenda serveur, notifications consenties, portail prospect et journal signé.
+
+### Lot 232 — État des lieux locatif · entrée et sortie
+- Travaux avant : bail/lot, pièces, compteurs et photos versionnées, dégradations chiffrées en centimes avec justificatifs, retenue seulement paramétrée et justifiée société, signataires distincts ; aucune retenue, facturation ni remboursement automatique.
+- Test : dossier complet et écart exact, justificatif absent bloquant, retenue supérieure au dépôt refusée, auto-validation refusée.
+- Reste après : signatures, GED/OCR, dépôt de garantie et posting serveur.
+
+### Lot 233 — Assurances chantier · polices et attestations
+- Travaux avant : programme/chantier, assureur, police et attestation versionnées, garanties, période et prime saisies en centimes, échéance calculée, réserve bloquante, validateur distinct ; aucune souscription, renouvellement ni déclaration automatique, aucun taux/délai inventé.
+- Test : police en vigueur prête, attestation expirée/absente bloquante, prime incohérente refusée, auto-validation refusée.
+- Reste après : assureur/courtier, attestations signées GED, sinistres et alertes consenties serveur.
+
+### Lot 234 — Clés et badges · accès résidence
+- Travaux avant : clé/badge rattaché résidence/lot/zone, inventaire et détenteur anti-double, remise et révocation tracées avec motif, approbateur distinct ; aucune activation, désactivation ni ouverture automatique.
+- Test : attribution prête, double détention refusée, révocation sans motif refusée, auto-validation refusée.
+- Reste après : contrôle d'accès physique, journal d'accès, portail résident et révocation serveur.

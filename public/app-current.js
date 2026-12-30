@@ -420,3 +420,6 @@ const _origrenderCdc231=render;render=function(){_origrenderCdc231();renderVisit
 
 function renderConditionreportcdc(){if(!window.DIAVICIN_CONDITIONREPORTCDC||!$(' conditionreportcdcView'.trim()))return;const o=DIAVICIN_CONDITIONREPORTCDC.build();$(' conditionreportcdcNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' conditionreportcdcView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
 const _origrenderCdc232=render;render=function(){_origrenderCdc232();renderConditionreportcdc();};renderConditionreportcdc();
+
+function renderSiteinsurancecdc(){if(!window.DIAVICIN_SITEINSURANCECDC||!$(' siteinsurancecdcView'.trim()))return;const o=DIAVICIN_SITEINSURANCECDC.build();$(' siteinsurancecdcNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' siteinsurancecdcView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
+const _origrenderCdc233=render;render=function(){_origrenderCdc233();renderSiteinsurancecdc();};renderSiteinsurancecdc();

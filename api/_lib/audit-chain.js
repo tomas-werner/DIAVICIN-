@@ -7,7 +7,7 @@ export function chainEntry(prev,input={}){
  const seq=(prev?.seq||0)+1, prevHash=prev?.hash||'GENESIS';
  const payload=[prevHash,seq,input.tenantId,input.actor,input.action,input.at,clean(input.detail)].join('|');
  const hash=createHash('sha256').update(payload).digest('hex');
- return{ok:errors.length===0,errors,seq,prevHash,hash,detail:clean(input.detail),writePerformed:false};
+ return{ok:errors.length===0,errors,seq,prevHash,hash,tenantId:input.tenantId,actor:input.actor,action:input.action,at:input.at,detail:clean(input.detail),writePerformed:false};
 }
 export function verifyChain(entries=[]){
  let prev=null;

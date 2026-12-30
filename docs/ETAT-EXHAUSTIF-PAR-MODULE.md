@@ -297,3 +297,6 @@ Audit modèle, passation et preuves finance préparés localement, patterns fina
 
 ## Lot 227 (2026-12-30)
 Recouvrement et contentieux créances préparés localement, CDC + brainstorm conservés, relances/pénalités/procédures/écritures automatiques ici = 0, tests 226/226, version 4.0.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : envois consentis serveur, avocat/huissier, provisions/posting CGNC, journal signé. Serveur et portes P0 externes.
+
+## Lot 228 (2026-12-30)
+Contrôles réglementaires équipements préparés localement, périodicité paramétrée société, CDC + brainstorm conservés, conformités/alertes/commandes/écritures automatiques ici = 0, tests 227/227, version 4.0.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : organismes de contrôle, rapports signés GED, alertes consenties, preuves serveur. Serveur et portes P0 externes.

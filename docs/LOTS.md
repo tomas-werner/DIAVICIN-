@@ -329,3 +329,9 @@ Posting CGNC préparé localement, éléments restants audit serveur/structurel,
 
 ## Lot 242 (2026-12-30)
 KPI serveur snapshots seuils préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, alertes/décisions/écritures automatiques ici = 0, tests 241/241, version 4.4.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : alimentation FK Neon, seuils société validés, snapshots/alertes serveur et UAT KPI. Serveur et portes P0 externes.
+
+## Déploiement regroupé lots 108-242 (2026-12-30 08 h 48 Africa/Casablanca)
+Fenêtre Vercel FREE rouverte, aucun paiement. L'outil `tools/deploy-vercel.mjs` a d'abord échoué en E2BIG (payload des 141 fichiers modifiés trop gros pour argv, aucun déploiement créé) : upload incrémental en 6 déploiements preview de staging (fichiers modifiés seulement, état local corrigé après chaque succès), puis UN déploiement production final référençant les 246 fichiers par SHA, libellé `lots108-242-cdc-brainstorm`. Déploiement `dpl_HTp1pvRUUhz3PPy5gZP9V3ns8HiY` READY, alias `diavicin.vercel.app` assigné, SSO 302 vérifié sur l'alias et l'URL de déploiement. Version 4.4.0, tests 241/241 relancés verts avant déploiement, aucune donnée réelle, `production_authorized:false`, production réelle toujours NO-GO (portes P0 inchangées).
+
+## Lot 243 (2026-12-30)
+Journal d'audit chaîné SHA-256 serveur préparé localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 242/242, version 4.4.0, push GitHub DIAVICIN- après lot, déploiement regroupé FREE après lots 243-246 si quota, production NO-GO. Restant : persistance Neon, journal signé et archivage probant. Serveur et portes P0 externes.

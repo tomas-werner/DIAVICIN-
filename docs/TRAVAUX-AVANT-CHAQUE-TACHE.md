@@ -863,3 +863,11 @@ Travaux listés avant exécution, sans doubler le déploiement regroupé program
 - Lot 241 Posting CGNC préparé : lignes débit/crédit centimes exacts, comptes/période/pièce requis, équilibre, approbateur distinct, zéro écriture automatique ; test équilibré/déséquilibré/période fermée/auto-approbation.
 - Lot 242 KPI serveur/seuils préparés : snapshot tenant/société/période, formule/substitution/justification/source/fraîcheur, seuil seulement paramétré société, alerte proposée seulement ; test nd dénominateur nul/seuil absent/périmé.
 - Après chaque lot : suite complète, scan secrets ciblé, journal LOTS/état/README, push GitHub DIAVICIN- du lot, tête distante vérifiée. Restant après : saisies sécurisées Neon/admin/Cloudinary, migrations/preuves réelles, recette signée, ADR, déploiement regroupé 08 h 45.
+
+### Lots 243-246 — Restants non bloqués + préparation demain/quotidien (2026-12-30)
+Travaux listés avant exécution, sans secret ni donnée réelle, production NO-GO :
+- Lot 243 Journal d'audit chaîné serveur préparé : empreinte SHA-256 chaînée, séquence tenant, masquage, vérification rupture ; aucune écriture automatique.
+- Lot 244 Produits distincts préparés : registre Business/SaaS Administration/Portails, comptes/journaux/interfaces séparés, croisement refusé fail-closed.
+- Lot 245 Plan quotidien et travaux de demain : docs/PLAN-QUOTIDIEN-DEMAIN.md, routine chaque jour (vérifier pause, lots restants, tests, scan, push chaque lot, déploiement regroupé FREE si quota, bilan effectué/restant/demain), ordre demain 2026-12-31.
+- Lot 246 Préparation portes P0 : checklist noms seuls Neon/admin/Cloudinary/recette/ADR, état prêt/non prêt sans valeur, aucune saisie ni activation.
+- Après chaque lot : suite complète, scan secrets ciblé, journal, push GitHub. Puis déploiement regroupé Vercel FREE lots 243-246 si quota, READY/SSO, arrêt si 402, aucun paiement.

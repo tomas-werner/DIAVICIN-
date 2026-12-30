@@ -342,3 +342,6 @@ Posting CGNC préparé localement, éléments restants audit serveur/structurel,
 
 ## Lot 242 (2026-12-30)
 KPI serveur snapshots seuils préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, alertes/décisions/écritures automatiques ici = 0, tests 241/241, version 4.4.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : alimentation FK Neon, seuils société validés, snapshots/alertes serveur et UAT KPI. Serveur et portes P0 externes.
+
+## Lot 243 (2026-12-30)
+Journal d'audit chaîné SHA-256 serveur préparé localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 242/242, version 4.4.0, push GitHub DIAVICIN- après lot, déploiement regroupé FREE après lots 243-246 si quota, production NO-GO. Restant : persistance Neon, journal signé et archivage probant. Serveur et portes P0 externes.

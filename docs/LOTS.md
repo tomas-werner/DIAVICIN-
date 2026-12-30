@@ -302,3 +302,6 @@ Visites de commercialisation et rendez-vous prospects préparés localement, CDC
 
 ## Lot 233 (2026-12-30)
 Assurances chantier, polices et attestations préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 232/232, version 4.1.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : assureur/courtier, attestations signées GED, sinistres et alertes consenties. Serveur et portes P0 externes.
+
+## Lot 234 (2026-12-30)
+Clés et badges d’accès résidence préparés localement, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 233/233, version 4.2.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : contrôle d’accès physique, journal d’accès, portail résident et révocation. Serveur et portes P0 externes.

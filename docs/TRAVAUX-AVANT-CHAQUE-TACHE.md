@@ -844,3 +844,6 @@ Travaux listés ci-dessus avant exécution : recouvrement/contentieux, contrôle
 - Travaux avant : clé/badge rattaché résidence/lot/zone, inventaire et détenteur anti-double, remise et révocation tracées avec motif, approbateur distinct ; aucune activation, désactivation ni ouverture automatique.
 - Test : attribution prête, double détention refusée, révocation sans motif refusée, auto-validation refusée.
 - Reste après : contrôle d'accès physique, journal d'accès, portail résident et révocation serveur.
+
+### Lots 231-234 effectués, push GitHub après chaque lot (2026-12-30)
+Travaux listés ci-dessus avant exécution : visites de commercialisation, état des lieux locatif, assurances chantier, clés/badges d’accès. Suite complète 233/233 verte, version 4.2.0, scan secrets ciblé 0 à chaque lot, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (déploiement regroupé programmé 08 h 45, non doublé), alias production lot 107. Points suivants : déploiement regroupé lots 108-234 + READY/SSO par la tâche programmée, décision GitHub privé/renommage, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, ADR, portes P0 externes, production NO-GO.

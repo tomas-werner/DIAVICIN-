@@ -339,3 +339,6 @@ FK modèle 162 préparés localement, éléments restants audit serveur/structur
 
 ## Lot 241 (2026-12-30)
 Posting CGNC préparé localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, écritures/postings automatiques ici = 0, tests 240/240, version 4.3.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : plan comptable société, verrou période, posting définitif et journal signé serveur. Serveur et portes P0 externes.
+
+## Lot 242 (2026-12-30)
+KPI serveur snapshots seuils préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, alertes/décisions/écritures automatiques ici = 0, tests 241/241, version 4.4.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : alimentation FK Neon, seuils société validés, snapshots/alertes serveur et UAT KPI. Serveur et portes P0 externes.

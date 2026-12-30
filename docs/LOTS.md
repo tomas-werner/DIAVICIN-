@@ -320,3 +320,6 @@ Cloudinary GED OCR quarantaine preparation préparés localement, éléments res
 
 ## Lot 239 (2026-12-30)
 Enforcement routes serveur préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, activations/décisions/écritures automatiques ici = 0, tests 238/238, version 4.3.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : comptes produits distincts, journal signé, preuves routes réelles. Serveur et portes P0 externes.
+
+## Lot 240 (2026-12-30)
+FK modèle 162 préparés localement, éléments restants audit serveur/structurel, CDC + brainstorm conservés, migrations/activations/écritures automatiques ici = 0, tests 239/239, version 4.3.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : Neon, migration 162/source de vérité, FK/RLS tenant A/B prouvées. Serveur et portes P0 externes.

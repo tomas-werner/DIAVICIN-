@@ -287,3 +287,6 @@ Recouvrement et contentieux créances préparés localement, CDC + brainstorm co
 
 ## Lot 228 (2026-12-30)
 Contrôles réglementaires équipements préparés localement, périodicité paramétrée société, CDC + brainstorm conservés, conformités/alertes/commandes/écritures automatiques ici = 0, tests 227/227, version 4.0.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : organismes de contrôle, rapports signés GED, alertes consenties, preuves serveur. Serveur et portes P0 externes.
+
+## Lot 229 (2026-12-30)
+Parties communes entretien, gardiennage et nettoyage préparés localement, SLA paramétré société, CDC + brainstorm conservés, paiements/renouvellements/écritures automatiques ici = 0, tests 228/228, version 4.0.0, push GitHub DIAVICIN- après lot, NON déployé Vercel (déploiement regroupé programmé 08 h 45, non doublé), production NO-GO. Restant : portail prestataires, pointage terrain, factures/posting, signatures serveur. Serveur et portes P0 externes.

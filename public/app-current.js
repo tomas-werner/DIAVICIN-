@@ -408,3 +408,6 @@ const _origrenderCdc227=render;render=function(){_origrenderCdc227();renderRecov
 
 function renderEquipcontrols(){if(!window.DIAVICIN_EQUIPCONTROLS||!$(' equipcontrolsView'.trim()))return;const o=DIAVICIN_EQUIPCONTROLS.build();$(' equipcontrolsNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' equipcontrolsView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
 const _origrenderCdc228=render;render=function(){_origrenderCdc228();renderEquipcontrols();};renderEquipcontrols();
+
+function renderCommonservices(){if(!window.DIAVICIN_COMMONSERVICES||!$(' commonservicesView'.trim()))return;const o=DIAVICIN_COMMONSERVICES.build();$(' commonservicesNote'.trim()).textContent=o.total+' éléments · actifs ici '+o.activesIci;$(' commonservicesView'.trim()).innerHTML='<p class="hint">'+esc(o.mention)+'</p>'+cdcTable(o.rows,[['element','Élément'],['regle','Règle'],['garde','Garde-fou'],['preuve','Preuve']])}
+const _origrenderCdc229=render;render=function(){_origrenderCdc229();renderCommonservices();};renderCommonservices();

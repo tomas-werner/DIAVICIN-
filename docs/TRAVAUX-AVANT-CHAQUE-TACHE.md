@@ -801,3 +801,23 @@ Travaux listés ci-dessus avant exécution, patterns finance à forte valeur ré
 
 ### Lots 223-226 effectués, push GitHub après chaque lot (2026-12-29)
 Travaux listés ci-dessus avant exécution, patterns finance à forte valeur réécrits en français sans copie du pack externe et adaptés Maroc/immobilier : dette/covenants/liquidité hors séquestre, optimisation BFR, coût du capital/comparables prudents, audit modèle/passation/preuves. Suite complète 225/225 verte, version 4.0.0, scan secrets ciblé 0, push GitHub DIAVICIN- après chaque lot, aucun déploiement Vercel tenté (limite FREE), alias production lot 107, déploiement unique 108-226 dès fenêtre ouverte (programmé demain vers 08 h 45). Points suivants : déploiement regroupé + READY/SSO, arbitrages ADR/risques, serveur Neon/RLS/162/RBAC-ABAC/produits distincts, recette signée, portes P0 externes, production NO-GO.
+
+### Lot 227 — Recouvrement et contentieux créances
+- Travaux avant : créance VEFA/locative/charges en centimes, échéance et ancienneté, relances consenties tracées, échéancier négocié approuvé distinctement, passage contentieux seulement décision humaine motivée ; aucune relance, pénalité ni procédure automatique, aucun taux inventé.
+- Test : ancienneté et reste dû exacts, échéancier équilibré au centime, auto-approbation refusée, contentieux sans motif/relances refusé.
+- Reste après : envois consentis serveur, avocat/huissier, provisions et posting CGNC, journal signé.
+
+### Lot 228 — Contrôles réglementaires équipements
+- Travaux avant : équipement (ascenseur, groupe, pompe, VMC, incendie), périodicité seulement paramétrée/sourcée par société, dernier contrôle et prochaine échéance, rapport versionné, réserve bloquante, validateur distinct ; aucune conformité déclarée automatiquement.
+- Test : échéance calculée depuis périodicité saisie, retard signalé, réserve critique bloquante, périodicité absente = nd.
+- Reste après : organismes de contrôle, rapports signés GED, alertes consenties, preuves serveur.
+
+### Lot 229 — Parties communes · entretien, gardiennage, nettoyage
+- Travaux avant : périmètre résidence/parties communes, contrat prestataire et SLA paramétrés société, passages planifiés/réalisés, incidents, validation distincte avant facturation préparée ; aucun paiement ni renouvellement automatique.
+- Test : taux de réalisation exact, passage manquant signalé, facturation préparée seulement si validée distinctement.
+- Reste après : portail prestataires, pointage terrain, factures/posting, signatures serveur.
+
+### Lot 230 — Parkings, box et caves · accessoires
+- Travaux avant : accessoire rattaché programme/lot, statut et attribution anti-double, prix en centimes, acte/mandat lié, approbateur distinct ; aucune vente/location automatique.
+- Test : double attribution refusée, prix/reste exacts, attribution sans approbateur distinct refusée.
+- Reste après : actes signés, conservation foncière, encaissements/posting, portail acquéreur serveur.

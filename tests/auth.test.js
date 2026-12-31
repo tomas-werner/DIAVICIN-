@@ -1,11 +1,11 @@
-import assert from 'node:assert';
+import assert from 'node:assert';import crypto from 'node:crypto';
 import {hashPassword,verifyPassword,signSession,verifySession,can,authConfigured,configuredUsers} from '../api/_lib/auth.js';
 const h=hashPassword('mot-de-passe-test-12');
 assert(verifyPassword('mot-de-passe-test-12',h));assert(!verifyPassword('faux',h));
-const env={DIAVICIN_SESSION_SECRET:'secret-test',DIAVICIN_ADMIN_EMAIL:'admin@exemple.local',DIAVICIN_ADMIN_PASSWORD_HASH:h};
+const env={DIAVICIN_SESSION_SECRET:crypto.randomBytes(32).toString('hex'),DIAVICIN_ADMIN_EMAIL:'admin@exemple.local',DIAVICIN_ADMIN_PASSWORD_HASH:h};
 assert(authConfigured(env));assert.equal(configuredUsers(env)[0].role,'admin');
 assert(!authConfigured({}));
-const t=signSession(configuredUsers(env)[0],env);
+const t=signSession(configuredUsers(env)[0],env,Date.now(),{mfaVerified:true});
 assert.equal(verifySession(t,env).role,'admin');
 assert.equal(verifySession(t+'x',env),null);
 assert.equal(verifySession(t,{DIAVICIN_SESSION_SECRET:'autre'}),null);

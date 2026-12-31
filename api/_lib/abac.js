@@ -16,13 +16,14 @@ export function decideAccess(user,action,resource={},policy={}){
   if(product==='portal'&&!PORTAL_ACTIONS.includes(action))return deny('produit_portail_refuse');
   if(user.product&&user.product!==product&&!(user.product==='business'&&product==='portal'))return deny('produit_refuse');
   // Tenant/société : toute ressource d'une autre société est refusée.
-  if(resource.company&&user.company&&resource.company!==user.company)return deny('societe_refusee');
+  if(resource.company&&resource.company!==user.company)return deny('societe_refusee');
+  if(policy.requireCompanyId&&!user.companyId)return deny('tenant_non_prouve');
   if(resource.companyId&&user.companyId&&resource.companyId!==user.companyId)return deny('tenant_refuse');
-  if(resource.companyId&&!user.companyId&&policy.requireCompanyId)return deny('tenant_non_prouve');
+  if(resource.companyId&&!user.companyId)return deny('tenant_non_prouve');
   // Statut verrouillé : plus de modification/suppression, lecture/export seuls.
   if(LOCKED_STATUSES.includes(resource.status)&&['update','delete'].includes(action))return deny('statut_verrouille');
   // Séparation des tâches sur approbation/rejet.
-  if(['approve','reject'].includes(action)&&resource.createdBy&&user.email&&resource.createdBy===user.email)return deny('separation_des_taches');
+  if(['approve','reject'].includes(action)&&resource.createdBy&&user.email&&String(resource.createdBy).toLowerCase()===user.email.toLowerCase())return deny('separation_des_taches');
   // Seuil société : seulement s'il est paramétré (absent = aucun seuil inventé).
   const threshold=policy.approvalThresholdCents;
   const amount=resource.amountCents;

@@ -1,4 +1,4 @@
-import assert from 'node:assert';import fs from 'node:fs';
+import assert from 'node:assert';import fs from 'node:fs';import crypto from 'node:crypto';
 import {hashPassword,signSession} from '../api/_lib/auth.js';
 import records from '../api/records.js';
 import health from '../api/health.js';
@@ -34,7 +34,7 @@ globalThis.window={};eval(fs.readFileSync(new URL('public/exportall.js',root),'u
 const csv=globalThis.window.DIAVICIN_EXPORTALL.build([{module:'m',form:'f',record:{Référence:'=2+2',Libellé:'@cmd'}}]).csv;
 assert.ok(csv.includes("'=2+2"));assert.ok(csv.includes("'@cmd"));
 // API : un editor ne peut pas approuver via transition (permission serveur).
-process.env.DIAVICIN_SESSION_SECRET='secret-test-audit125';
+process.env.DIAVICIN_SESSION_SECRET=crypto.randomBytes(32).toString('hex');
 process.env.DIAVICIN_USERS_JSON=JSON.stringify([{email:'editor@exemple.local',role:'editor',passwordHash:hashPassword('mot-de-passe-test','00'.repeat(16))}]);
 const token=signSession({email:'editor@exemple.local',name:'Editor',role:'editor',company:'Test'});
 let status=0,body=null;

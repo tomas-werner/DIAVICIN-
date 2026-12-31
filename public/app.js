@@ -112,8 +112,8 @@ async function refreshSession(){try{const r=await fetch('/api/auth/me');const x=
   const ro=x.user&&!x.user.permissions.includes('create');$('newBtn').disabled=Boolean(ro);$('newBtn').title=ro?'Lecture seule pour ce rôle':'';
  }catch{$('sessionBadge').textContent='Session indisponible';}}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();
-  const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('loginEmail').value,password:$('loginPassword').value})});
-  const x=await r.json();$('loginPassword').value='';
+  const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('loginEmail').value,password:$('loginPassword').value,totp:$('loginTotp').value})});
+  const x=await r.json();$('loginPassword').value='';$('loginTotp').value='';
   $('authState').textContent=r.ok?('Bienvenue '+x.user.name):('Connexion refusée : '+(x.detail||x.error));refreshSession();});
 $('logoutBtn').onclick=async()=>{await fetch('/api/auth/logout',{method:'POST'});refreshSession();};
 refreshSession();

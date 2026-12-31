@@ -5,9 +5,9 @@ export function evaluateSession(payload,{now=Date.now(),revokedBefore=0,required
   const deny=reason=>({valid:false,reason,writePerformed:false});
   if(!payload||!payload.sub||!payload.role)return deny('session_invalide');
   if(!Number.isFinite(payload.exp)||payload.exp<=now)return deny('session_expiree');
-  if(Number.isFinite(payload.iat)&&payload.exp-payload.iat>SESSION_MAX_AGE_MS)return deny('session_trop_longue');
-  if(revokedBefore&&(!Number.isFinite(payload.iat)||payload.iat<revokedBefore))return deny('session_revoquee');
   if(requiredProduct&&(payload.product||'business')!==requiredProduct)return deny('produit_refuse');
+  if(!Number.isFinite(payload.iat)||payload.iat>now||payload.exp<=payload.iat||payload.exp-payload.iat>SESSION_MAX_AGE_MS)return deny('session_trop_longue');
+  if(revokedBefore&&(!Number.isFinite(payload.iat)||payload.iat<revokedBefore))return deny('session_revoquee');
   return {valid:true,reason:'session_valide',writePerformed:false};
 }
 export function mfaEnrollment(state='not_started',event={},actor={}){

@@ -1,20 +1,22 @@
 import {requirePerm,can} from './_lib/auth.js';
 import {TRANSITIONS} from './_lib/workflow.js';
-import {validateRecord,transition,idempotencyKey,computeTtc} from './_lib/workflow.js';
+import {validateRecord,idempotencyKey,computeTtc} from './_lib/workflow.js';
 import {decideAccess} from './_lib/abac.js';
+import {guardRoute} from './_lib/route-guard.js';
 // CRUD serveur DIAVICIN — fail-closed sans base : aucune écriture volatile présentée comme durable.
 // Branchement Neon/Supabase dès DATABASE_URL fourni en env chiffrée (schéma db/schema.sql, RLS).
 export default function handler(req,res){
   res.setHeader('Cache-Control','no-store');
+  if(!['GET','POST','DELETE'].includes(req.method))return res.status(405).json({ok:false,error:'methode'});
   const perm=req.method==='GET'?'read':req.method==='DELETE'?'delete':'create';
   const user=requirePerm(req,res,perm); if(!user)return;
+  const route=guardRoute(user,req.method,'/api/records',{company:req.body?.company,companyId:req.body?.companyId,product:req.body?.product});
+  if(!route.allowed)return res.status(route.status).json({ok:false,error:route.reason});
   if(req.method==='POST'&&req.body?.action==='transition'){
-    const permNeeded=TRANSITIONS[req.body.transition]?.perm;
+    const permNeeded=Object.hasOwn(TRANSITIONS,req.body.transition)?TRANSITIONS[req.body.transition].perm:null;
     if(!permNeeded||!can(user.role,permNeeded))return res.status(403).json({ok:false,error:'permission_refusee',perm:permNeeded||null});
-    const abac=decideAccess(user,permNeeded,req.body.record||{});
-    if(!abac.allowed)return res.status(403).json({ok:false,error:abac.reason,perm:permNeeded});
-    const r=transition(req.body.record||{},req.body.transition,user,req.body.reason);
-    return res.status(r.ok?200:422).json(r);
+    // Ne jamais valider un état ou un créateur fourni par le client.
+    return res.status(process.env.DATABASE_URL?501:503).json({ok:false,error:process.env.DATABASE_URL?'transition_durable_a_activer':'base_non_configuree'});
   }
   if(req.method==='POST'){
     const abac=decideAccess(user,'create',{company:req.body?.company,product:req.body?.product});

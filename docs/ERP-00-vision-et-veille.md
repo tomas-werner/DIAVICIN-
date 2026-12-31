@@ -31,3 +31,11 @@ Collecte séparée des données ERP; registre URL, date, licence, résumé origi
 
 ## Critères de recette
 Chaque lot doit fournir fichiers, tests et résultats, commit, état du déploiement FREE si applicable, bilan effectué/restant. Aucun GO réel sans fermeture documentée des P0 et approbations requises.
+
+## Décisions complémentaires — 2026-12-31
+- DIAVIFIN : réutilisation prioritaire des modules, calculs, composants et tests compatibles avant développement neuf. Dépôt source privé : aucun transfert vers le dépôt public sans contrôle de confidentialité et de droits.
+- ERP-00B : inventaire DIAVIFIN; ERP-00C : comparaison avec DIAVICIN; ERP-00D : transfert contrôlé et tests. Puis UX-P1, COL-01/02 et ERP-01 à ERP-10.
+- OpenAlex : connecté selon Yassine; essai de recherche académique effectué, réponse HTTP 429. Suspendre les appels jusqu'au retour du quota, sans contournement ni paiement.
+- NVIDIA AI FREE : fournisseur prioritaire Muse, sous réserve de quotas et droits professionnels vérifiés. Clé uniquement en variable serveur sécurisée; aucun appel payant; fonctionnement ERP indépendant de l'IA. Aucun secret configuré ici.
+- Notre touche : immobilier marocain, VEFA, stocks immobiliers, CGNC, contrôle de gestion, 192 KPI explicables, OCR et agents proposant sans validation autonome.
+- ERP-00 : cadrage documentaire, audit détaillé et vérification des sources encore à compléter; aucun test applicatif nouveau ni déploiement attesté.

@@ -911,3 +911,8 @@ Prochain lot ERP-03A : contrôler les contrats de chaîne commerciale/achats, ve
 Contrat serveur local : devis/commande/livraison/facture/règlement et commande/réception/facture/règlement, source/version, tenant/tiers/devise, validation indépendante, allocations par ligne et paiements partiels. Aucun acte automatique. Preuve : `tests/erp03a-trade.test.js`, suite 255/255. Reste intégration, concurrence, référentiels, budget, avoirs, taxes et VEFA dédiés. Voir `docs/ERP-03A-chaines-commerciales-achats.md`.
 
 Prochain ERP-03B : contrats de référentiels, demande/offres et contrôle d'engagement budget par dimensions et version ; aucune réservation comptable ni sélection automatique.
+
+### ERP-03B — référentiels, offres et engagement
+Contrat local maître tiers/articles/tarifs approuvés et versionnés, demande/offres comparables/choix humain, politique datée, budget analytique disponible et engagements/consommation/libération. Preuve : `tests/erp03b-procurement.test.js`, suite 256/256. Reste intégration A/B, DB et verrou atomique, seuils et droits métier à confirmer, avoirs/VEFA spécialisés. Voir `docs/ERP-03B-referentiels-engagement.md`.
+
+Prochain ERP-04 : contrat stock physique distinct du stock immobilier, valorisation explicite FIFO/CMP à approuver, transferts et inventaires sans mouvement ni posting automatique.

@@ -1,0 +1,9 @@
+# ERP-03B — Référentiels et engagement achats préparés
+31/12/2026 — Pas d'engagement, de réservation, de sélection de fournisseur, d'envoi ni de posting automatique.
+
+- Existant : `public/catalog.js` expose référentiels et achats ; `public/procurementcommit.js` agrège budgets et engagements saisis ; `public/procurement.js` suit les pièces. Les vues restent inchangées.
+- Contrat original `api/_lib/procurement-decision.js` : tiers client/fournisseur, article/unité, tarif par tiers/article/devise/sens, version et validité, montant exact, tous actifs et validés, isolés par société. Les rôles génériques et identités sont des préconditions locales, non une nouvelle preuve d'autorisation métier.
+- Demande → offres comparables du même périmètre et version, fournisseurs distincts, date et validité, choix humain motivé (pas de sélection par prix automatique), version de la politique datée. Seuil/quantité minimale d'offres définis exclusivement par une politique approuvée ; aucune valeur métier par défaut.
+- Enveloppe par projet/centre/coût compte/période, montant TTC, version approuvée, engagements ou consommés actifs pris en compte, libérés exclus, rejet des doublons et dépassements. Les montants TTC et taxes sont rapprochés, pas calculés réglementairement. Le contrat travaille sur la période courante du contrôle ; pas de report inter-période ni ventilation d'une ligne sur plusieurs enveloppes.
+- Tests locaux : refus tiers/article/tarif, versions, dates, fournisseurs dupliqués, choix non humain, politique, insuffisance, consommation/libération, isolation et seuil.
+- Restant : brancher ERP-03A/03B avec DB et références serveur, verrou budget et journal d'engagement atomiques, suivi de la consommation sans double déduction, circuit demande/DAF/achats spécifique, remises/avoirs/acompte, approbation des politiques, tests de concurrence Preview. RFQ d'offres expirées ou partielles : revue manuelle. Aucune activation de règles réelles.

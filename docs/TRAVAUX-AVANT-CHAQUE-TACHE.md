@@ -921,3 +921,8 @@ Prochain ERP-04 : contrat stock physique distinct du stock immobilier, valorisat
 Contrat local multi-entrepôts distinct des lots immobiliers : FIFO/CMP explicite, couches, lots/séries, transfert conservatif, entrées/sorties/inventaire, contrôle des versions et de la période. Preuve : `tests/erp04-physical-stock.test.js`, suite 257/257. Reste politique de valorisation approuvée, comptes CGNC, concurrence DB, retours/coûts accessoires/précision fractionnaire et UI. Voir `docs/ERP-04-stock-physique.md`.
 
 Prochain ERP-05A : référentiel immobilier canonique, versions/états, revendication et transfert réservation→VEFA sans libération intermédiaire, préparation sans migration réelle.
+
+### ERP-05A — référentiel immobilier
+Contrat local terrain/programme/bâtiment/niveau/unité, identités et versions tenant, proposition de transfert atomique revendication réservation → VEFA sans libération. SQL fermé par défaut préparé (6 tables et version revendication), non exécuté. Preuve : `tests/erp05a-real-estate.test.js`, suite 258/258. Restent validation métier/notaire, migration, route spécialisée transactionnelle, audit, concurrence Preview. Voir `docs/ERP-05A-immobilier-canonique.md`.
+
+Prochain ERP-05B : contrats versionnés, appels et encaissements/séquestres, dossier notaire/livraison, contrôle travaux ; les modalités juridiques et financières réelles exigent expert et Yassine.

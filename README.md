@@ -3,7 +3,7 @@
 ERP complet en français pour société immobilière, tous les postes et toutes les fonctions : direction, foncier, projets, stock immobilier, CRM, ventes/VEFA, actes, chantier, achats, stocks, finance, comptabilité, fiscalité, banque, RH, paie, locatif, syndic, SAV, qualité, GED/OCR, BI et administration.
 
 ## État
-- Version 4.5.0, ERP-01A/B/C : 249/249 suites locales réussies, 13 portes P0 ouvertes ; liste maître et ordre d'exécution : [docs/TODO-MAITRE-DIAVICIN.md](docs/TODO-MAITRE-DIAVICIN.md). Dernier déploiement historique 243-246 ; UX-P1/ERP-01 non déployés ici. Alias historique https://diavicin.vercel.app (connexion personnelle), production réelle NO-GO (`production_authorized:false`).
+- Version 4.5.0, ERP-01A/B/C/D-A : 250/250 suites locales réussies, 13 portes P0 ouvertes ; liste maître et ordre d'exécution : [docs/TODO-MAITRE-DIAVICIN.md](docs/TODO-MAITRE-DIAVICIN.md). Dernier déploiement historique 243-246 ; UX-P1/ERP-01 non déployés ici. Alias historique https://diavicin.vercel.app (connexion personnelle), production réelle NO-GO (`production_authorized:false`).
 - Structure cahier des charges : 3 produits, 3 couches, IMM-01→15, CORE-01→14, navigation 10 entrées ; catalogue 29 modules / 173 formulaires / 35 postes + 115 formulaires DIAVIFIN / 1 645 champs copiés/adaptés.
 - Application sans données réelles.
 - Chaque formulaire affiche une ligne grisée d'exemple qui disparaît à la première saisie.

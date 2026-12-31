@@ -1,27 +1,21 @@
 import {createHash} from 'node:crypto';
 import {validUuid} from './auth.js';
 import {DbError,buildInsertRecord,buildListRecords} from './db.js';
-import {knownForm} from './record-catalog.js';
+import {RECORD_FORMS} from './record-catalog.js';
+import {allowedForm,needsLotClaim,specializedModules,validateNativeFields} from './record-contract.js';
+export {needsLotClaim} from './record-contract.js';
 import {chainEntry} from './audit-chain.js';
 import {decideAccess} from './abac.js';
 import {TRANSITIONS,transition,validateRecord} from './workflow.js';
 
-const CLAIM_FORMS=new Set(['stock|Options & réservations','crm|Réservations','ventes|Contrats de réservation','ventes|VEFA & jalons','actes|Actes de vente']);
-const BLOCKED_MODULES=new Set(['admin','saas','portails','workflow','compta','referentiels','rh','paie','ged']); // P0 spécialisés : pas de contournement par CRUD générique.
-export const needsLotClaim=(module,form)=>CLAIM_FORMS.has(module+'|'+form);
+const BLOCKED_MODULES=new Set(specializedModules());
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const norm=v=>String(v??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
 const bad=(code,status=422)=>{throw new DbError(code,status);};
-const allowedForm=(module,form)=>typeof module==='string'&&typeof form==='string'&&knownForm(module,form)&&!BLOCKED_MODULES.has(module);
-function validateData(data){
-  if(!data||typeof data!=='object'||Array.isArray(data)||Object.keys(data).length>200)bad('donnees_invalides');
-  const out=Object.create(null);
-  for(const [k,v] of Object.entries(data)){
-    if(k.startsWith('_')||['Statut','__proto__','constructor','prototype'].includes(k))continue;
-    if(k.length>150||!(v===null||typeof v==='string'||typeof v==='boolean'||typeof v==='number'&&Number.isFinite(v)))bad('champ_invalide');
-    if(typeof v==='string'&&v.length>10000)bad('champ_trop_long');
-    out[k]=v;
-  }
+function validateData(module,form,data){
+  const valid=validateNativeFields(module,form,data);
+  if(!valid.ok)bad(valid.error);
+  const out=valid.data;
   if(JSON.stringify(out).length>100000||validateRecord(out).length)bad('donnees_invalides');
   return out;
 }
@@ -54,15 +48,18 @@ async function appendAudit(client,user,action,id,reason=''){
   await client.query("insert into public.audit_events(company_id,seq,prev_hash,hash,actor_id,action,at_iso,detail) values($1,$2,$3,$4,$5,$6,$7,$8)",[user.companyId,entry.seq,entry.prevHash,entry.hash,user.userId,action,entry.at,entry.detail]);
 }
 export async function listRecords(client,user,query={}){
+  if(query.module&&(typeof query.module!=='string'||!Object.hasOwn(RECORD_FORMS,query.module)))bad('module_inconnu');
   if(query.module&&BLOCKED_MODULES.has(query.module))bad('module_specialise',403);
   if(query.form&&(!query.module||!allowedForm(query.module,query.form)))bad('formulaire_inconnu');
   const built=buildListRecords({companyId:user.companyId,module:query.module,form:query.form,status:query.status,limit:query.limit,offset:query.offset});
-  built.text=built.text.replace('where company_id=$1','where company_id=$1 and not (module=any($7::text[]))');built.values.push([...BLOCKED_MODULES]);
+  const visible=Object.entries(RECORD_FORMS).flatMap(([module,forms])=>forms.filter(form=>allowedForm(module,form)).map(form=>({module,form})));
+  built.text=built.text.replace('where company_id=$1','where company_id=$1 and not (module=any($7::text[])) and exists (select 1 from jsonb_to_recordset($8::jsonb) as allowed(module text,form text) where allowed.module=records.module and allowed.form=records.form)');
+  built.values.push([...BLOCKED_MODULES],JSON.stringify(visible));
   return {records:(await client.query(built.text,built.values)).rows};
 }
 export async function createRecord(client,user,input={}){
   const {module,form,lotId}=input;if(!allowedForm(module,form))bad('formulaire_inconnu');
-  const data=validateData(input.data),amounts=money(data),claim=needsLotClaim(module,form);
+  const data=validateData(module,form,input.data),amounts=money(data),claim=needsLotClaim(module,form);
   if(claim&&!validUuid(lotId))bad('lot_canonique_requis');
   if(!claim&&lotId!==undefined)bad('lot_non_applicable');
   const identity=hash([module,form,norm(data['Référence'])]);

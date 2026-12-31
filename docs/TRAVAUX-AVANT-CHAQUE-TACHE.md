@@ -877,3 +877,9 @@ Travaux listés avant exécution, sans secret ni donnée réelle, production NO-
 Le registre courant est [TODO-MAITRE-DIAVICIN.md](TODO-MAITRE-DIAVICIN.md) ; l'état historique ci-dessus est conservé. ERP-00/00B-C-D, UX-P1, COL-01, ERP-01A/B/C rapprochés avec main 05b1608b, 249/249 suites lors d'ERP-01C, 13 portes P0 ouvertes. Prochain ordre : ERP-01D contrats 288 formulaires / recette DB / CRUD, ERP-02..10 selon dépendances. Aucun déploiement, secret ou donnée réelle. Preview Vercel bloquée connexion personnelle. Postman arrêté.
 
 Travaux immédiats ERP-01D-A planifiés : classifier 173+115 formulaires à partir des seuls catalogues publics actuels, vérifier modes et droits, tests ciblés + suite, journal et push main.
+
+
+## ERP-01D-A — Contrats formulaires (31/12/2026)
+Plan : inventorier les 288 écrans publics, séparer modes et droits, contrôler champs côté serveur. Effectué : 173 natifs / 3 826 contrôles, 119 contrats génériques Preview préparés, 54 spécialisés refusés, 5 formulaires avec claim lot, 115 brouillons historiques / 1 645 champs sans API. Générateur et matrice [ERP-01D-A-contrats-formulaires.md](ERP-01D-A-contrats-formulaires.md), identifiants historiques non réexportés ; refus champs hors contrat, type/date invalide et listes non cataloguées ; tests ciblés 2/2, suite 250/250. Restant : pilote/migration/recette DB, CRUD spécialisés et édition, intégration UI, preuves réelles, droits historiques. NO-GO, pas de déploiement.
+
+Prochain lot ERP-01D-B : préparer harness PostgreSQL dédié fictif avec rôle restreint, contrôle permissions effectives, isolation A/B et concurrence ; pas de connexion/migration sans cible autorisée.

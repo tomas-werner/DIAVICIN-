@@ -25,7 +25,7 @@ L'ordre respecte le plan quotidien du 31/12 et priorise les preuves P0. Les pré
 | Ordre / ID | Statut | Travaux et preuve de sortie | Dépendance / Yassine |
 |---|---|---|---|
 | 00 ROAD-01 | Effectué documentaire | Publier ce registre, cohérence 29 modules/19 DIAV/12 BI/9 L/13 P0, journal et relecture main | Couverture conversations limitée ci-dessus |
-| 01 ERP-01D-A | Restant | Matrice 288 formulaires (173 natifs + 115 catalogués historiques), routes/modes CRUD, refus sensibles, aucun contrat fantôme ni champ inventé ; test ciblé et suite | Pas de code privé nouveau |
+| 01 ERP-01D-A | Effectué local | Matrice 288 formulaires (173 natifs + 115 catalogués historiques), routes/modes CRUD, refus sensibles, aucun contrat fantôme ni champ inventé ; test ciblé et suite | Pas de code privé nouveau |
 | 02 ERP-01D-B | Restant | Préparer recette reproductible PostgreSQL isolée : driver/lockfile si accessible, vérifications schema/FORCE/role, tests A/B, transaction concurrente et audit/rollback, restauration ; dry run local sans accès réel | Connexion DB/chiffrage pour preuve réelle ; pas de migration sans cible isolée |
 | 03 ERP-01D-C | Restant | Contrats CRUD durables supplémentaires : version, mise à jour, référence stable, relecture serveur, modules spécialisés et intégration UI Preview distincte du brouillon local ; tests négatifs | Ne pas activer module RH/paie/compta/GED tant que droits et modèles dédiés manquent |
 | 04 ERP-02A | Restant | Finance : référentiels CGNC plan/journaux/tiers/exercice, verrou période, pièce et approval, journal immutable/contrepassation, idempotence & tests ; jamais posting sur OCR seul | Plan/règles et seuils validés par expert/Yassine ; DB intégrée |
@@ -228,3 +228,7 @@ L'extraction ci-dessous préserve les mentions "Restant :" du document public ET
 
 ## 7. Règle de mise à jour continue
 Avant chaque lot : ajouter plan dans TRAVAUX-AVANT-CHAQUE-TACHE.md (ou journal de lot lié), vérifier main et pause explicite ; après : tests ciblés + suite pertinente/complète, scan secrets des changements (aucune valeur publiée), journal preuves, un commit/main, relecture/compare, mise à jour du présent registre. Déploiement Preview FREE regroupé seulement si autorisé, jamais Production sans P0 fermé et décision formelle. Reprendre automatiquement les tâches non bloquées, rapporter précisément les limites et action personnelle nécessaire.
+
+
+## ERP-01D-A — Contrats formulaires (31/12/2026)
+Plan : inventorier les 288 écrans publics, séparer modes et droits, contrôler champs côté serveur. Effectué : 173 natifs / 3 826 contrôles, 119 contrats génériques Preview préparés, 54 spécialisés refusés, 5 formulaires avec claim lot, 115 brouillons historiques / 1 645 champs sans API. Générateur et matrice [ERP-01D-A-contrats-formulaires.md](ERP-01D-A-contrats-formulaires.md), identifiants historiques non réexportés ; refus champs hors contrat, type/date invalide et listes non cataloguées ; tests ciblés 2/2, suite 250/250. Restant : pilote/migration/recette DB, CRUD spécialisés et édition, intégration UI, preuves réelles, droits historiques. NO-GO, pas de déploiement.

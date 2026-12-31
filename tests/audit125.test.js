@@ -42,7 +42,7 @@ const res={setHeader(){},status(s){status=s;return this},json(b){body=b;return t
 await records({method:'POST',headers:{cookie:'diavicin_session='+encodeURIComponent(token)},body:{action:'transition',transition:'approve',record:{status:'En attente validation',createdBy:'autre@exemple.local'}}},res);
 assert.equal(status,403);assert.equal(body.error,'permission_refusee');
 // Santé alignée + portes : configuré ne vaut pas prouvé, NO-GO maintenu.
-let h=null;health({},{setHeader(){},status(){return this},json(b){h=b;return this}});
+let h=null;health({method:'GET'},{setHeader(){},status(){return this},json(b){h=b;return this}});
 assert.match(h.version,/^\d+\.\d+\.\d+$/);assert.equal(h.production_authorized,false);
 const g=gates({DATABASE_URL:'x',CLOUDINARY_CLOUD_NAME:'a',CLOUDINARY_API_KEY:'b',CLOUDINARY_API_SECRET:'c',DIAVICIN_ADMIN_TOTP_SECRET:'d'});
 for(const id of ['base','cloudinary','mfa']){const gate=g.gates.find(x=>x.id===id);assert.equal(gate.configured,true);assert.equal(gate.ok,false);}

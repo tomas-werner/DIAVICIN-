@@ -1,15 +1,22 @@
-// Portes production DIAVICIN — état honnête, aucun secret exposé (booléens seulement).
+// Registre P0 : preuve distincte de configuration, aucun auto-GO même si toutes les variables existent.
 import {authConfigured} from './_lib/auth.js';
 export function gates(env=process.env){
-  const g=[
-    {id:'auth',label:'Authentification et rôles configurés',ok:authConfigured(env),etape:'Admin : e-mail + hash + secret de session en env chiffrées'},
-    {id:'base',label:'Base Neon/Supabase branchée et prouvée',ok:false,configured:Boolean(env.DATABASE_URL),etape:'Neon FREE : DATABASE_URL en saisie sécurisée, puis migrations + preuve tenant A/B'},
-    {id:'rls',label:'Isolation RLS tenant A/B prouvée',ok:false,etape:'Après base : migrations + preuve tenant A/B + sauvegarde restaurée'},
-    {id:'cloudinary',label:'Cloudinary GED/OCR branché et prouvé',ok:false,configured:Boolean(env.CLOUDINARY_CLOUD_NAME&&env.CLOUDINARY_API_KEY&&env.CLOUDINARY_API_SECRET),etape:'Cloudinary FREE : clés en saisie sécurisée, puis upload signé + OCR validation humaine prouvés'},
-    {id:'mfa',label:'MFA admin enrôlée et prouvée',ok:false,configured:Boolean(env.DIAVICIN_ADMIN_TOTP_SECRET),etape:'Après login admin : enrôlement TOTP sur téléphone + récupération testée'},
-    {id:'github',label:'Dépôt GitHub privé DIAVICIN',ok:false,configured:true,etape:'Dépôt public DIAVICIN- actuel : décision Yassine renommage DIAVICIN et/ou passage en privé'},
-    {id:'recette',label:'Recette mobile/accessibilité par Yassine',ok:false,etape:'Parcours docs/RECETTE.md sur mobile'},
-  ];
-  return {production_authorized:false,preproduction:true,gates:g,ouvertes:g.filter(x=>!x.ok).length};
+ const gate=(id,label,etape,configured=false,localProven=false)=>({id,label,ok:false,configured,localProven,etape});
+ const g=[
+ gate('auth','Identité, RBAC et ABAC','Login réel Preview, association identité/société et matrice des rôles métier',authConfigured(env),true),
+ gate('base','Persistance PostgreSQL durable','Pilote, migrations Preview FREE, CRUD, redémarrage, intégration UI',Boolean(env.DATABASE_URL),true),
+ gate('rls','Isolation tenant A/B et RLS','Tests SQL inter-tenant, rôle non propriétaire, refus sans contexte',false,true),
+ gate('sessions','Sessions, révocation, limiteur','Révocation individuelle, inactivité, appareils et contrôle distribué prouvés',authConfigured(env),true),
+ gate('mfa','MFA admin enrôlée et prouvée','Enrôlement sur téléphone et récupération sécurisée',Boolean(env.DIAVICIN_ADMIN_TOTP_SECRET),true),
+ gate('anti_double_vente','Anti-double vente transactionnel','Deux connexions réelles, un seul commit, référentiel lot canonique',false,true),
+ gate('audit','Journal d’audit durable','Chaîne et rollback réels, droits effectifs, ancrage externe et journal connexion',false,true),
+ gate('posting','Posting CGNC humain','Référentiels, période, journal immutable durable et approbation comptable réelle',false,true),
+ gate('cloudinary','Cloudinary GED/OCR et quarantaine','Preset signé, accès privé, contrôle octets, antivirus, OCR et validation humaine',Boolean(env.CLOUDINARY_CLOUD_NAME&&env.CLOUDINARY_API_KEY&&env.CLOUDINARY_API_SECRET),true),
+ gate('backup','Sauvegarde et restauration','Restauration isolée, RPO/RTO mesurés et preuve de sauvegarde',false),
+ gate('github','Dépôt GitHub privé DIAVICIN','Décision Yassine sur visibilité/renommage, protections branche',true),
+ gate('recette','Recette mobile/accessibilité par Yassine','Parcours Preview UX-P1 et validation humaine',false),
+ gate('free','Conditions hébergement FREE et exploitation','Vérifier termes de chaque compte et usage commercial, sans paiement ni déploiement réel',false)
+ ];
+ return {production_authorized:false,preproduction:true,gates:g,ouvertes:g.filter(x=>!x.ok).length};
 }
-export default function handler(req,res){res.setHeader('Cache-Control','no-store');res.status(200).json({ok:true,service:'DIAVICIN',...gates()});}
+export default function handler(req,res){res.setHeader('Cache-Control','no-store');if(req.method!=='GET')return res.status(405).json({ok:false,error:'methode'});res.status(200).json({ok:true,service:'DIAVICIN',...gates()});}

@@ -376,3 +376,6 @@ Effectué : PATCH /api/records, relecture verrouillée, version optimiste, seul 
 
 ## ERP-02A — Journal CGNC préparé (31/12/2026)
 Effectué : contrats proposition/empreinte, relecture source version/période ouverte/journal/comptes/centimes, validation humaine distincte et second approbateur si politique confirmée, contrepassation ; SQL 6 tables spécialisées FORCE RLS, unicité source/contrepassation, verrou période, équilibre différé et immutabilité. Aucun droit au runtime, aucune route/écriture réelle. Ciblé 1/1, suite 253/253. [Rapport](ERP-02A-journal-cgnc.md). ERP-01D-C commit 43f527dfb78c. Restant : plan comptable/seuils expert, DB/migrations, journal numéroté et posting transactionnel humain prouvé, audit et états. Prochain ERP-02B banque/fiscal/trésorerie. NO-GO.
+
+### ERP-02B — banque, fiscalité et trésorerie
+Contrats locaux originaux : import bancaire normalisé avec contrôle des soldes et doublons, rapprochement directionnel et allocations partielles, dossier fiscal avec règles datées approuvées, prévision 13 semaines avec distinction prévision/réalisé et résiduel. Aucune déclaration, écriture ni paiement automatique. Preuve : `tests/erp02b-finance.test.js`, suite 254/254. Sans connexion ni données réelles ; intégration transactionnelle, validation métier et preuve Preview restent ouvertes. Voir `docs/ERP-02B-banque-fiscalite-tresorerie.md`.

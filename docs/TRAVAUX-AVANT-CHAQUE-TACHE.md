@@ -871,3 +871,9 @@ Travaux listés avant exécution, sans secret ni donnée réelle, production NO-
 - Lot 245 Plan quotidien et travaux de demain : docs/PLAN-QUOTIDIEN-DEMAIN.md, routine chaque jour (vérifier pause, lots restants, tests, scan, push chaque lot, déploiement regroupé FREE si quota, bilan effectué/restant/demain), ordre demain 2026-12-31.
 - Lot 246 Préparation portes P0 : checklist noms seuls Neon/admin/Cloudinary/recette/ADR, état prêt/non prêt sans valeur, aucune saisie ni activation.
 - Après chaque lot : suite complète, scan secrets ciblé, journal, push GitHub. Puis déploiement regroupé Vercel FREE lots 243-246 si quota, READY/SSO, arrêt si 402, aucun paiement.
+
+
+## ROAD-01 — Réconciliation 31/12/2026
+Le registre courant est [TODO-MAITRE-DIAVICIN.md](TODO-MAITRE-DIAVICIN.md) ; l'état historique ci-dessus est conservé. ERP-00/00B-C-D, UX-P1, COL-01, ERP-01A/B/C rapprochés avec main 05b1608b, 249/249 suites lors d'ERP-01C, 13 portes P0 ouvertes. Prochain ordre : ERP-01D contrats 288 formulaires / recette DB / CRUD, ERP-02..10 selon dépendances. Aucun déploiement, secret ou donnée réelle. Preview Vercel bloquée connexion personnelle. Postman arrêté.
+
+Travaux immédiats ERP-01D-A planifiés : classifier 173+115 formulaires à partir des seuls catalogues publics actuels, vérifier modes et droits, tests ciblés + suite, journal et push main.

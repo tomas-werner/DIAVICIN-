@@ -349,3 +349,7 @@ Correction lot 243 (2026-12-30) : entrée du journal chaîné conserve tenant/ac
 
 ## Déploiement regroupé lots 243-246 (2026-12-30)
 Vercel FREE, aucun paiement, déploiement `dpl_FSsQLgej2kFg7W24NkwWpiYwdFpX` READY, alias https://diavicin.vercel.app SSO 302 vérifié. Version 4.5.0, tests 245/245 verts, aucune donnée réelle, `production_authorized:false`, production NO-GO. Plan quotidien/demain : docs/PLAN-QUOTIDIEN-DEMAIN.md.
+
+
+## ROAD-01 — Réconciliation 31/12/2026
+Le registre courant est [TODO-MAITRE-DIAVICIN.md](TODO-MAITRE-DIAVICIN.md) ; l'état historique ci-dessus est conservé. ERP-00/00B-C-D, UX-P1, COL-01, ERP-01A/B/C rapprochés avec main 05b1608b, 249/249 suites lors d'ERP-01C, 13 portes P0 ouvertes. Prochain ordre : ERP-01D contrats 288 formulaires / recette DB / CRUD, ERP-02..10 selon dépendances. Aucun déploiement, secret ou donnée réelle. Preview Vercel bloquée connexion personnelle. Postman arrêté.

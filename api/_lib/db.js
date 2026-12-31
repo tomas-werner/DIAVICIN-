@@ -35,11 +35,13 @@ export async function withDb(env,fn,{user,connect=connectPg}={}){
     await client.query("set local statement_timeout='10000ms'");
     await client.query("set local lock_timeout='5000ms'");
     await client.query('set local row_security=on');
-    const role=await client.query("select current_user as name,rolsuper,rolbypassrls,rolcreaterole,rolcreatedb from pg_roles where rolname=current_user");
+    const role=await client.query("select current_user as name,r.rolsuper,r.rolbypassrls,r.rolcreaterole,r.rolcreatedb,exists(select 1 from pg_roles p where (p.rolsuper or p.rolbypassrls or p.rolcreaterole or p.rolcreatedb) and pg_has_role(r.oid,p.oid,'MEMBER')) as privileged_membership from pg_roles r where r.rolname=current_user");
     const r=role.rows[0];
-    if(!r||r.name!=='diavicin_app'||r.rolsuper||r.rolbypassrls||r.rolcreaterole||r.rolcreatedb)throw new DbError('role_base_non_autorise');
-    const forced=await client.query("select count(*)::int as n from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname=any($1::text[]) and c.relrowsecurity and c.relforcerowsecurity and c.relowner<>(select oid from pg_roles where rolname=current_user)",[['companies','memberships','app_users','records','documents','audit_log','record_lot_claims','audit_events']]);
+    if(!r||r.name!=='diavicin_app'||r.rolsuper||r.rolbypassrls||r.rolcreaterole||r.rolcreatedb||r.privileged_membership!==false)throw new DbError('role_base_non_autorise');
+    const forced=await client.query("select count(*)::int as n from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname=any($1::text[]) and c.relrowsecurity and c.relforcerowsecurity and row_security_active(c.oid) and not pg_has_role((select oid from pg_roles where rolname=current_user),c.relowner,'MEMBER')",[['companies','memberships','app_users','records','documents','audit_log','record_lot_claims','audit_events']]);
     if(forced.rows[0]?.n!==8)throw new DbError('rls_non_configuree');
+    const grants=await client.query("select (has_any_column_privilege('public.audit_events','UPDATE') or has_table_privilege('public.audit_events','DELETE,TRUNCATE') or has_table_privilege('public.records','DELETE,TRUNCATE') or has_table_privilege('public.record_lot_claims','TRUNCATE') or has_any_column_privilege('public.records','INSERT WITH GRANT OPTION')) as unsafe");
+    if(grants.rows[0]?.unsafe!==false)throw new DbError('droits_base_excessifs');
     await client.query(tenantContextSql,[user.companyId,user.userId]);
     const member=await client.query("select m.role from public.memberships m join public.app_users u on u.id=m.user_id where m.company_id=$1 and m.user_id=$2 and lower(u.email)=$3 and u.active and m.role=$4",[user.companyId,user.userId,user.email,user.role]);
     if(member.rows.length!==1)throw new DbError('adhesion_tenant_refusee',403);

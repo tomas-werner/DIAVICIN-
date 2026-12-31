@@ -14,10 +14,10 @@ assert(needsLotClaim('stock','Options & réservations')&&needsLotClaim('crm','R�
 assert.match(buildInsertRecord({}).text,/on conflict\(company_id,idempotency_key\)/);
 const preview={DATABASE_URL:'fixture-not-a-connection',VERCEL_ENV:'preview',DIAVICIN_DB_PREVIEW_ENABLED:'1'};
 let connects=0;
-function fake({role='diavicin_app',member=true,forced=8,claim=true,failAudit=false,record=null}={}){
+function fake({role='diavicin_app',member=true,forced=8,claim=true,failAudit=false,record=null,privileged=false,unsafe=false}={}){
  const calls=[];return {calls,connect:async()=>{connects++;return {end:async()=>calls.push(['end']),query:async(sql,params)=>{calls.push([sql,params]);const rows=
- sql.includes('rolbypassrls')?[{name:role,rolsuper:false,rolbypassrls:false,rolcreaterole:false,rolcreatedb:false}]:
- sql.includes('relforcerowsecurity')?[{n:forced}]:sql.includes('join public.app_users')?(member?[{role:user.role}]:[]):
+ sql.includes('rolbypassrls')?[{name:role,rolsuper:false,rolbypassrls:false,rolcreaterole:false,rolcreatedb:false,privileged_membership:privileged}]:
+ sql.includes('relforcerowsecurity')?[{n:forced}]:sql.includes('has_any_column_privilege')?[{unsafe}]:sql.includes('join public.app_users')?(member?[{role:user.role}]:[]):
  sql.startsWith('insert into public.records')?[{id,status:'Brouillon',row_version:1}]:
  sql.includes("form='Lots / unités'")?[{id:lotId}]:
  sql.startsWith('insert into public.record_lot_claims')?(claim?[{lot_id:lotId}]:[]):
@@ -30,7 +30,7 @@ assert.equal((await withDb({},()=>{}, {user,connect:fake().connect})).error,'bas
 assert.equal((await withDb({...preview,VERCEL_ENV:'production'},()=>{}, {user,connect:fake().connect})).error,'base_preview_non_autorisee');
 assert.equal((await withDb(preview,()=>{}, {user:{...user,companyId:null},connect:fake().connect})).status,403);
 assert.equal(connects,0);
-for(const [setup,error] of [[{role:'postgres'},'role_base_non_autorise'],[{forced:7},'rls_non_configuree'],[{member:false},'adhesion_tenant_refusee']]){
+for(const [setup,error] of [[{role:'postgres'},'role_base_non_autorise'],[{forced:7},'rls_non_configuree'],[{privileged:true},'role_base_non_autorise'],[{unsafe:true},'droits_base_excessifs'],[{member:false},'adhesion_tenant_refusee']]){
  const f=fake(setup),r=await withDb(preview,()=>{assert.fail('callback interdit')},{user,connect:f.connect});assert.equal(r.error,error);assert(f.calls.some(([s])=>s==='rollback'));assert(!f.calls.some(([s])=>s==='commit'));
 }
 let f=fake(),r=await withDb(preview,client=>createRecord(client,user,fixture),{user,connect:f.connect});

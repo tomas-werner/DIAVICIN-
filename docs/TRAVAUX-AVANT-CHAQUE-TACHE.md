@@ -883,3 +883,9 @@ Travaux immédiats ERP-01D-A planifiés : classifier 173+115 formulaires à part
 Plan : inventorier les 288 écrans publics, séparer modes et droits, contrôler champs côté serveur. Effectué : 173 natifs / 3 826 contrôles, 119 contrats génériques Preview préparés, 54 spécialisés refusés, 5 formulaires avec claim lot, 115 brouillons historiques / 1 645 champs sans API. Générateur et matrice [ERP-01D-A-contrats-formulaires.md](ERP-01D-A-contrats-formulaires.md), identifiants historiques non réexportés ; refus champs hors contrat, type/date invalide et listes non cataloguées ; tests ciblés 2/2, suite 250/250. Restant : pilote/migration/recette DB, CRUD spécialisés et édition, intégration UI, preuves réelles, droits historiques. NO-GO, pas de déploiement.
 
 Prochain lot ERP-01D-B : préparer harness PostgreSQL dédié fictif avec rôle restreint, contrôle permissions effectives, isolation A/B et concurrence ; pas de connexion/migration sans cible autorisée.
+
+
+## ERP-01D-B — Recette PostgreSQL Preview (31/12/2026)
+Effectué : vérification renforcée des droits effectifs (rôle direct/hérité, RLS effective, privilèges excessifs), harness 12 preuves, garde base jetable et dry-run sans connexion, tests simulés 2/2, suite 251/251. [Plan de preuve](ERP-01D-B-preuve-preview.md). Installation pg offline ENOTCACHED sortie 1 ; aucun lock, serveur ni connexion. Restant : environnement autorisé avec registre, cible DB fictive Yassine, exécution 12 preuves réelles, restore RPO/RTO, aucun déploiement. ERP-01D-A preuve commit cd2faaca9f97.
+
+Prochain ERP-01D-C : édition brouillon/version, créateur, référence et lot immuables, contrôle ABAC, SQL/audit et tests ; aucun module spécialisé activé.

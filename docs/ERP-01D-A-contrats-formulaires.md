@@ -1,6 +1,6 @@
 # ERP-01D-A — Matrice des 288 formulaires
 
-Générée depuis les seuls catalogues publics actuels. Aucun code privé ni champ historique republié. Les actions génériques sont **préparées, non prouvées sur base distante**, exclusivement Preview. Aucun effacement/édition durable activé ; la présence d’un contrat ne vaut pas une recette.
+Générée depuis les seuls catalogues publics actuels. Aucun code privé ni champ historique republié. Les actions génériques sont **préparées, non prouvées sur base distante**, exclusivement Preview. Édition brouillon préparée, aucune édition durable prouvée, aucun effacement activé ; la présence d’un contrat ne vaut pas une recette.
 
 | Compteur | Valeur |
 |---|---:|
@@ -12,6 +12,7 @@ Générée depuis les seuls catalogues publics actuels. Aucun code privé ni cha
 | historic | 115 |
 | historicFields | 1645 |
 | total | 288 |
+| updatePrepared | 119 |
 | updateDurable | 0 |
 | deleteDurable | 0 |
 | recetteSignee | 0 |
@@ -19,89 +20,89 @@ Générée depuis les seuls catalogues publics actuels. Aucun code privé ni cha
 ## Formulaires natifs (173)
 | Module | Formulaire | Contrôles | Mode | Actions prévues | Lot canonique |
 |---|---|---:|---|---|---|
-| direction | Tableau de bord direction | 28 | preview_generic | list, create, transition | — |
-| direction | Objectifs & KPI | 28 | preview_generic | list, create, transition | — |
-| direction | Décisions & comités | 28 | preview_generic | list, create, transition | — |
-| direction | Risques & conformité | 28 | preview_generic | list, create, transition | — |
-| direction | Reporting consolidé | 28 | preview_generic | list, create, transition | — |
-| foncier | Prospection foncière | 27 | preview_generic | list, create, transition | — |
-| foncier | Études de faisabilité | 22 | preview_generic | list, create, transition | — |
-| foncier | Acquisition terrain | 22 | preview_generic | list, create, transition | — |
-| foncier | Titres fonciers | 22 | preview_generic | list, create, transition | — |
-| foncier | Permis & autorisations | 22 | preview_generic | list, create, transition | — |
-| foncier | Partenariats | 22 | preview_generic | list, create, transition | — |
-| projets | Programmes | 22 | preview_generic | list, create, transition | — |
-| projets | Phases & planning | 22 | preview_generic | list, create, transition | — |
-| projets | Budget projet | 22 | preview_generic | list, create, transition | — |
-| projets | Avancement | 22 | preview_generic | list, create, transition | — |
-| projets | Réunions & PV | 22 | preview_generic | list, create, transition | — |
-| projets | Clôture projet | 22 | preview_generic | list, create, transition | — |
-| stock | Résidences & bâtiments | 24 | preview_generic | list, create, transition | — |
-| stock | Lots / unités | 24 | preview_generic | list, create, transition | — |
-| stock | Disponibilités | 24 | preview_generic | list, create, transition | — |
-| stock | Prix & grilles | 23 | preview_generic | list, create, transition | — |
-| stock | Options & réservations | 23 | preview_generic | list, create, transition | requis |
-| stock | Vitrine commerciale | 23 | preview_generic | list, create, transition | — |
-| crm | Prospects | 22 | preview_generic | list, create, transition | — |
-| crm | Clients / acquéreurs | 22 | preview_generic | list, create, transition | — |
-| crm | Rendez-vous & visites | 22 | preview_generic | list, create, transition | — |
-| crm | Devis & offres | 22 | preview_generic | list, create, transition | — |
-| crm | Réservations | 22 | preview_generic | list, create, transition | requis |
-| crm | Réclamations | 22 | preview_generic | list, create, transition | — |
-| ventes | Contrats de réservation | 27 | preview_generic | list, create, transition | requis |
-| ventes | VEFA & jalons | 23 | preview_generic | list, create, transition | requis |
-| ventes | Appels de fonds | 23 | preview_generic | list, create, transition | — |
-| ventes | Avenants | 23 | preview_generic | list, create, transition | — |
-| ventes | Désistements | 23 | preview_generic | list, create, transition | — |
-| ventes | Livraisons | 23 | preview_generic | list, create, transition | — |
-| actes | Dossiers notariés | 25 | preview_generic | list, create, transition | — |
-| actes | Actes de vente | 25 | preview_generic | list, create, transition | requis |
-| actes | Contrats fournisseurs | 33 | preview_generic | list, create, transition | — |
-| actes | Contentieux | 25 | preview_generic | list, create, transition | — |
-| actes | Assurances | 25 | preview_generic | list, create, transition | — |
-| actes | Conformité CNDP | 25 | preview_generic | list, create, transition | — |
-| chantier | Ordres de service | 22 | preview_generic | list, create, transition | — |
-| chantier | Situations travaux | 22 | preview_generic | list, create, transition | — |
-| chantier | Attachements | 22 | preview_generic | list, create, transition | — |
-| chantier | Réceptions | 22 | preview_generic | list, create, transition | — |
-| chantier | Réserves & levées | 22 | preview_generic | list, create, transition | — |
-| chantier | Journal de chantier | 22 | preview_generic | list, create, transition | — |
-| achats | Demandes d'achat | 22 | preview_generic | list, create, transition | — |
-| achats | Appels d'offres | 22 | preview_generic | list, create, transition | — |
-| achats | Commandes | 22 | preview_generic | list, create, transition | — |
-| achats | Fournisseurs | 22 | preview_generic | list, create, transition | — |
-| achats | Réceptions | 26 | preview_generic | list, create, transition | — |
-| achats | Évaluation fournisseurs | 22 | preview_generic | list, create, transition | — |
-| stocks | Articles | 21 | preview_generic | list, create, transition | — |
-| stocks | Entrées / sorties | 21 | preview_generic | list, create, transition | — |
-| stocks | Inventaires | 21 | preview_generic | list, create, transition | — |
-| stocks | Transferts | 21 | preview_generic | list, create, transition | — |
-| stocks | Alertes stock | 21 | preview_generic | list, create, transition | — |
-| stocks | Outillage | 21 | preview_generic | list, create, transition | — |
-| finance | Budgets | 21 | preview_generic | list, create, transition | — |
-| finance | Prévisions trésorerie | 21 | preview_generic | list, create, transition | — |
-| finance | Encaissements | 23 | preview_generic | list, create, transition | — |
-| finance | Décaissements | 21 | preview_generic | list, create, transition | — |
-| finance | Séquestres | 23 | preview_generic | list, create, transition | — |
-| finance | Financements & crédits | 21 | preview_generic | list, create, transition | — |
+| direction | Tableau de bord direction | 28 | preview_generic | list, create, update, transition | — |
+| direction | Objectifs & KPI | 28 | preview_generic | list, create, update, transition | — |
+| direction | Décisions & comités | 28 | preview_generic | list, create, update, transition | — |
+| direction | Risques & conformité | 28 | preview_generic | list, create, update, transition | — |
+| direction | Reporting consolidé | 28 | preview_generic | list, create, update, transition | — |
+| foncier | Prospection foncière | 27 | preview_generic | list, create, update, transition | — |
+| foncier | Études de faisabilité | 22 | preview_generic | list, create, update, transition | — |
+| foncier | Acquisition terrain | 22 | preview_generic | list, create, update, transition | — |
+| foncier | Titres fonciers | 22 | preview_generic | list, create, update, transition | — |
+| foncier | Permis & autorisations | 22 | preview_generic | list, create, update, transition | — |
+| foncier | Partenariats | 22 | preview_generic | list, create, update, transition | — |
+| projets | Programmes | 22 | preview_generic | list, create, update, transition | — |
+| projets | Phases & planning | 22 | preview_generic | list, create, update, transition | — |
+| projets | Budget projet | 22 | preview_generic | list, create, update, transition | — |
+| projets | Avancement | 22 | preview_generic | list, create, update, transition | — |
+| projets | Réunions & PV | 22 | preview_generic | list, create, update, transition | — |
+| projets | Clôture projet | 22 | preview_generic | list, create, update, transition | — |
+| stock | Résidences & bâtiments | 24 | preview_generic | list, create, update, transition | — |
+| stock | Lots / unités | 24 | preview_generic | list, create, update, transition | — |
+| stock | Disponibilités | 24 | preview_generic | list, create, update, transition | — |
+| stock | Prix & grilles | 23 | preview_generic | list, create, update, transition | — |
+| stock | Options & réservations | 23 | preview_generic | list, create, update, transition | requis |
+| stock | Vitrine commerciale | 23 | preview_generic | list, create, update, transition | — |
+| crm | Prospects | 22 | preview_generic | list, create, update, transition | — |
+| crm | Clients / acquéreurs | 22 | preview_generic | list, create, update, transition | — |
+| crm | Rendez-vous & visites | 22 | preview_generic | list, create, update, transition | — |
+| crm | Devis & offres | 22 | preview_generic | list, create, update, transition | — |
+| crm | Réservations | 22 | preview_generic | list, create, update, transition | requis |
+| crm | Réclamations | 22 | preview_generic | list, create, update, transition | — |
+| ventes | Contrats de réservation | 27 | preview_generic | list, create, update, transition | requis |
+| ventes | VEFA & jalons | 23 | preview_generic | list, create, update, transition | requis |
+| ventes | Appels de fonds | 23 | preview_generic | list, create, update, transition | — |
+| ventes | Avenants | 23 | preview_generic | list, create, update, transition | — |
+| ventes | Désistements | 23 | preview_generic | list, create, update, transition | — |
+| ventes | Livraisons | 23 | preview_generic | list, create, update, transition | — |
+| actes | Dossiers notariés | 25 | preview_generic | list, create, update, transition | — |
+| actes | Actes de vente | 25 | preview_generic | list, create, update, transition | requis |
+| actes | Contrats fournisseurs | 33 | preview_generic | list, create, update, transition | — |
+| actes | Contentieux | 25 | preview_generic | list, create, update, transition | — |
+| actes | Assurances | 25 | preview_generic | list, create, update, transition | — |
+| actes | Conformité CNDP | 25 | preview_generic | list, create, update, transition | — |
+| chantier | Ordres de service | 22 | preview_generic | list, create, update, transition | — |
+| chantier | Situations travaux | 22 | preview_generic | list, create, update, transition | — |
+| chantier | Attachements | 22 | preview_generic | list, create, update, transition | — |
+| chantier | Réceptions | 22 | preview_generic | list, create, update, transition | — |
+| chantier | Réserves & levées | 22 | preview_generic | list, create, update, transition | — |
+| chantier | Journal de chantier | 22 | preview_generic | list, create, update, transition | — |
+| achats | Demandes d'achat | 22 | preview_generic | list, create, update, transition | — |
+| achats | Appels d'offres | 22 | preview_generic | list, create, update, transition | — |
+| achats | Commandes | 22 | preview_generic | list, create, update, transition | — |
+| achats | Fournisseurs | 22 | preview_generic | list, create, update, transition | — |
+| achats | Réceptions | 26 | preview_generic | list, create, update, transition | — |
+| achats | Évaluation fournisseurs | 22 | preview_generic | list, create, update, transition | — |
+| stocks | Articles | 21 | preview_generic | list, create, update, transition | — |
+| stocks | Entrées / sorties | 21 | preview_generic | list, create, update, transition | — |
+| stocks | Inventaires | 21 | preview_generic | list, create, update, transition | — |
+| stocks | Transferts | 21 | preview_generic | list, create, update, transition | — |
+| stocks | Alertes stock | 21 | preview_generic | list, create, update, transition | — |
+| stocks | Outillage | 21 | preview_generic | list, create, update, transition | — |
+| finance | Budgets | 21 | preview_generic | list, create, update, transition | — |
+| finance | Prévisions trésorerie | 21 | preview_generic | list, create, update, transition | — |
+| finance | Encaissements | 23 | preview_generic | list, create, update, transition | — |
+| finance | Décaissements | 21 | preview_generic | list, create, update, transition | — |
+| finance | Séquestres | 23 | preview_generic | list, create, update, transition | — |
+| finance | Financements & crédits | 21 | preview_generic | list, create, update, transition | — |
 | compta | Plan comptable | 21 | specialized_pending | aucune | — |
 | compta | Écritures | 21 | specialized_pending | aucune | — |
 | compta | Journaux | 21 | specialized_pending | aucune | — |
 | compta | Lettrage | 21 | specialized_pending | aucune | — |
 | compta | Clôture | 21 | specialized_pending | aucune | — |
 | compta | États de synthèse | 21 | specialized_pending | aucune | — |
-| fiscal | TVA | 21 | preview_generic | list, create, transition | — |
-| fiscal | IS / IR | 21 | preview_generic | list, create, transition | — |
-| fiscal | Taxes locales | 21 | preview_generic | list, create, transition | — |
-| fiscal | Déclarations | 21 | preview_generic | list, create, transition | — |
-| fiscal | Contrôles fiscaux | 21 | preview_generic | list, create, transition | — |
-| fiscal | Échéancier fiscal | 21 | preview_generic | list, create, transition | — |
-| banque | Comptes bancaires | 21 | preview_generic | list, create, transition | — |
-| banque | Relevés | 21 | preview_generic | list, create, transition | — |
-| banque | Rapprochements | 21 | preview_generic | list, create, transition | — |
-| banque | Chèques & effets | 21 | preview_generic | list, create, transition | — |
-| banque | Virements | 21 | preview_generic | list, create, transition | — |
-| banque | Garanties bancaires | 21 | preview_generic | list, create, transition | — |
+| fiscal | TVA | 21 | preview_generic | list, create, update, transition | — |
+| fiscal | IS / IR | 21 | preview_generic | list, create, update, transition | — |
+| fiscal | Taxes locales | 21 | preview_generic | list, create, update, transition | — |
+| fiscal | Déclarations | 21 | preview_generic | list, create, update, transition | — |
+| fiscal | Contrôles fiscaux | 21 | preview_generic | list, create, update, transition | — |
+| fiscal | Échéancier fiscal | 21 | preview_generic | list, create, update, transition | — |
+| banque | Comptes bancaires | 21 | preview_generic | list, create, update, transition | — |
+| banque | Relevés | 21 | preview_generic | list, create, update, transition | — |
+| banque | Rapprochements | 21 | preview_generic | list, create, update, transition | — |
+| banque | Chèques & effets | 21 | preview_generic | list, create, update, transition | — |
+| banque | Virements | 21 | preview_generic | list, create, update, transition | — |
+| banque | Garanties bancaires | 21 | preview_generic | list, create, update, transition | — |
 | rh | Employés | 21 | specialized_pending | aucune | — |
 | rh | Recrutement | 21 | specialized_pending | aucune | — |
 | rh | Contrats | 26 | specialized_pending | aucune | — |
@@ -114,42 +115,42 @@ Générée depuis les seuls catalogues publics actuels. Aucun code privé ni cha
 | paie | Congés payés | 24 | specialized_pending | aucune | — |
 | paie | Avances personnel | 24 | specialized_pending | aucune | — |
 | paie | Déclarations sociales | 24 | specialized_pending | aucune | — |
-| locatif | Baux | 22 | preview_generic | list, create, transition | — |
-| locatif | Locataires | 22 | preview_generic | list, create, transition | — |
-| locatif | Loyers & charges | 22 | preview_generic | list, create, transition | — |
-| locatif | État des lieux | 22 | preview_generic | list, create, transition | — |
-| locatif | Impayés | 22 | preview_generic | list, create, transition | — |
-| locatif | Renouvellements | 22 | preview_generic | list, create, transition | — |
-| syndic | Copropriétaires | 21 | preview_generic | list, create, transition | — |
-| syndic | Budgets syndic | 21 | preview_generic | list, create, transition | — |
-| syndic | Appels de charges | 21 | preview_generic | list, create, transition | — |
-| syndic | Assemblées générales | 21 | preview_generic | list, create, transition | — |
-| syndic | Travaux copropriété | 21 | preview_generic | list, create, transition | — |
-| syndic | Incidents | 21 | preview_generic | list, create, transition | — |
-| sav | Tickets SAV | 22 | preview_generic | list, create, transition | — |
-| sav | Interventions | 22 | preview_generic | list, create, transition | — |
-| sav | Garanties | 22 | preview_generic | list, create, transition | — |
-| sav | Contrats maintenance | 31 | preview_generic | list, create, transition | — |
-| sav | Pièces détachées | 22 | preview_generic | list, create, transition | — |
-| sav | Satisfaction client | 27 | preview_generic | list, create, transition | — |
-| qualite | Contrôles qualité | 21 | preview_generic | list, create, transition | — |
-| qualite | Non-conformités | 21 | preview_generic | list, create, transition | — |
-| qualite | Audits | 21 | preview_generic | list, create, transition | — |
-| qualite | Accidents & incidents | 21 | preview_generic | list, create, transition | — |
-| qualite | Permis de travail | 21 | preview_generic | list, create, transition | — |
-| qualite | Environnement | 21 | preview_generic | list, create, transition | — |
+| locatif | Baux | 22 | preview_generic | list, create, update, transition | — |
+| locatif | Locataires | 22 | preview_generic | list, create, update, transition | — |
+| locatif | Loyers & charges | 22 | preview_generic | list, create, update, transition | — |
+| locatif | État des lieux | 22 | preview_generic | list, create, update, transition | — |
+| locatif | Impayés | 22 | preview_generic | list, create, update, transition | — |
+| locatif | Renouvellements | 22 | preview_generic | list, create, update, transition | — |
+| syndic | Copropriétaires | 21 | preview_generic | list, create, update, transition | — |
+| syndic | Budgets syndic | 21 | preview_generic | list, create, update, transition | — |
+| syndic | Appels de charges | 21 | preview_generic | list, create, update, transition | — |
+| syndic | Assemblées générales | 21 | preview_generic | list, create, update, transition | — |
+| syndic | Travaux copropriété | 21 | preview_generic | list, create, update, transition | — |
+| syndic | Incidents | 21 | preview_generic | list, create, update, transition | — |
+| sav | Tickets SAV | 22 | preview_generic | list, create, update, transition | — |
+| sav | Interventions | 22 | preview_generic | list, create, update, transition | — |
+| sav | Garanties | 22 | preview_generic | list, create, update, transition | — |
+| sav | Contrats maintenance | 31 | preview_generic | list, create, update, transition | — |
+| sav | Pièces détachées | 22 | preview_generic | list, create, update, transition | — |
+| sav | Satisfaction client | 27 | preview_generic | list, create, update, transition | — |
+| qualite | Contrôles qualité | 21 | preview_generic | list, create, update, transition | — |
+| qualite | Non-conformités | 21 | preview_generic | list, create, update, transition | — |
+| qualite | Audits | 21 | preview_generic | list, create, update, transition | — |
+| qualite | Accidents & incidents | 21 | preview_generic | list, create, update, transition | — |
+| qualite | Permis de travail | 21 | preview_generic | list, create, update, transition | — |
+| qualite | Environnement | 21 | preview_generic | list, create, update, transition | — |
 | ged | Documents | 21 | specialized_pending | aucune | — |
 | ged | Scan OCR | 21 | specialized_pending | aucune | — |
 | ged | Validation OCR | 21 | specialized_pending | aucune | — |
 | ged | Classement GED | 21 | specialized_pending | aucune | — |
 | ged | Versions | 21 | specialized_pending | aucune | — |
 | ged | Signatures | 21 | specialized_pending | aucune | — |
-| bi | Ratios financiers | 21 | preview_generic | list, create, transition | — |
-| bi | Analyse des postes | 21 | preview_generic | list, create, transition | — |
-| bi | Budgets vs réel | 21 | preview_generic | list, create, transition | — |
-| bi | Rentabilité projet | 21 | preview_generic | list, create, transition | — |
-| bi | Trésorerie 13 semaines | 21 | preview_generic | list, create, transition | — |
-| bi | Exports | 21 | preview_generic | list, create, transition | — |
+| bi | Ratios financiers | 21 | preview_generic | list, create, update, transition | — |
+| bi | Analyse des postes | 21 | preview_generic | list, create, update, transition | — |
+| bi | Budgets vs réel | 21 | preview_generic | list, create, update, transition | — |
+| bi | Rentabilité projet | 21 | preview_generic | list, create, update, transition | — |
+| bi | Trésorerie 13 semaines | 21 | preview_generic | list, create, update, transition | — |
+| bi | Exports | 21 | preview_generic | list, create, update, transition | — |
 | admin | Utilisateurs | 20 | specialized_pending | aucune | — |
 | admin | Rôles & permissions | 20 | specialized_pending | aucune | — |
 | admin | Sociétés / dossiers | 20 | specialized_pending | aucune | — |
@@ -180,18 +181,18 @@ Générée depuis les seuls catalogues publics actuels. Aucun code privé ni cha
 | saas | Support | 21 | specialized_pending | aucune | — |
 | saas | Consommation | 21 | specialized_pending | aucune | — |
 | saas | Supervision | 21 | specialized_pending | aucune | — |
-| immo-actifs | Actifs | 21 | preview_generic | list, create, transition | — |
-| immo-actifs | Amortissements | 21 | preview_generic | list, create, transition | — |
-| immo-actifs | Inventaire physique | 21 | preview_generic | list, create, transition | — |
-| immo-actifs | Cessions | 21 | preview_generic | list, create, transition | — |
-| immo-actifs | Assurances actifs | 21 | preview_generic | list, create, transition | — |
-| immo-actifs | Maintenance patrimoine | 21 | preview_generic | list, create, transition | — |
-| controle | Centres de coût | 21 | preview_generic | list, create, transition | — |
-| controle | Budgets analytiques | 21 | preview_generic | list, create, transition | — |
-| controle | Écarts | 21 | preview_generic | list, create, transition | — |
-| controle | Rentabilité programme | 21 | preview_generic | list, create, transition | — |
-| controle | KPI 192 | 21 | preview_generic | list, create, transition | — |
-| controle | Scénarios | 21 | preview_generic | list, create, transition | — |
+| immo-actifs | Actifs | 21 | preview_generic | list, create, update, transition | — |
+| immo-actifs | Amortissements | 21 | preview_generic | list, create, update, transition | — |
+| immo-actifs | Inventaire physique | 21 | preview_generic | list, create, update, transition | — |
+| immo-actifs | Cessions | 21 | preview_generic | list, create, update, transition | — |
+| immo-actifs | Assurances actifs | 21 | preview_generic | list, create, update, transition | — |
+| immo-actifs | Maintenance patrimoine | 21 | preview_generic | list, create, update, transition | — |
+| controle | Centres de coût | 21 | preview_generic | list, create, update, transition | — |
+| controle | Budgets analytiques | 21 | preview_generic | list, create, update, transition | — |
+| controle | Écarts | 21 | preview_generic | list, create, update, transition | — |
+| controle | Rentabilité programme | 21 | preview_generic | list, create, update, transition | — |
+| controle | KPI 192 | 21 | preview_generic | list, create, update, transition | — |
+| controle | Scénarios | 21 | preview_generic | list, create, update, transition | — |
 
 ## Brouillons historiques (115)
 Ordinal = ordre du catalogue public existant ; aucune recopie des intitulés/identifiants privés historiques.

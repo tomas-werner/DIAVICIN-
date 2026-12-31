@@ -1,0 +1,10 @@
+# ERP-01D-C — Édition de brouillons natifs Preview
+Code et migration préparés, tests locaux; aucune base distante, aucune donnée réelle, production NO-GO.
+
+## Effectué
+- PATCH /api/records (action RBAC update, ABAC société/tenant, produit Business, méthodes et origine contrôlées). Relecture FOR UPDATE dans la transaction, version optimiste et état Brouillon/Rejeté seulement. Édition exclusivement par créateur (même admin/reviewer ne peut pas modifier la pièce d'un autre acteur puis l'approuver). Identité module/formulaire/lot/auteur/statut serveur non modifiables ; référence d'origine exacte et champs descriptifs du lot de réservation immuables. Données selon contrat natif, TTC recalculé en centimes et incohérence rejetée. Pas de suppression. Journal record.update dans même transaction.
+- db/erp01d-preview-update.sql, après schema+rls+erp01b-preview : élargit uniquement les colonnes d'édition, audit autorisant record.update, trigger vérifiant statut/auteur/contexte/version/référence/lot en défense en profondeur. NON EXÉCUTÉ. Les 119 contrats natifs génériques indiquent update préparé ; 54 spécialisés restent refusés, 115 historiques restent brouillons locaux.
+- Tests ciblés erp01-update, erp01-form-contracts, routeguard239 : 3/3 ; versions obsolètes, acteur distinct, statut, champ inconnu, immutabilité, audit, permission et SQL préparé. Pas de preuve PostgreSQL réelle ni HTTP Preview.
+
+## Restant
+Installer pg + lock (ENOTCACHED), cible Preview fictive approuvée, appliquer migration et prouver PATCH sur base/HTTP, RLS/rollback/audit et concurrence version. Dans la recette SQL ajouter une modification par créateur, échec par autre acteur et sur statut validé, nouvelle connexion de lecture, échec d'une mise à jour concurrente de version obsolète, audit inclus. Pas de bascule de l'interface actuelle vers durable sans recette Preview et état explicite : local est démonstration ; pas de fallback silencieux en cas d'échec. Les modules spécialisés (notamment compta, paie, RH, admin, GED) nécessitent modèles, permissions et circuits dédiés. Droits historiques DIAVIFIN suspendus. FREE uniquement, Postman arrêté.

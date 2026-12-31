@@ -10,6 +10,7 @@ export const ROUTES={
   'POST /api/auth/logout':{action:'read',product:'business'},
   'GET /api/records':{action:'read',product:'business'},
   'POST /api/records':{action:'create',product:'business'},
+  'PATCH /api/records':{action:'update',product:'business'},
   'DELETE /api/records':{action:'delete',product:'business'},
   'POST /api/cloudinary/sign':{action:'create',product:'business'},
 };

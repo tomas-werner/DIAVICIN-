@@ -8,7 +8,7 @@ export function recordContract(module,form){
  if(typeof module!=='string'||typeof form!=='string'||!knownForm(module,form)||!Object.hasOwn(FORM_SHAPES,module)||!Object.hasOwn(FORM_SHAPES[module],form))return null;
  const fields=FIELD_SHAPES[FORM_SHAPES[module][form]];
  const specialized=SPECIALIZED.has(module);
- return {module,form,mode:specialized?'specialized_pending':'preview_generic',fields,actions:specialized?[]:['list','create','transition'],lotClaim:needsLotClaim(module,form),updatePrepared:false,deleteAllowed:false};
+ return {module,form,mode:specialized?'specialized_pending':'preview_generic',fields,actions:specialized?[]:['list','create','update','transition'],lotClaim:needsLotClaim(module,form),updatePrepared:!specialized,deleteAllowed:false};
 }
 export const allowedForm=(module,form)=>recordContract(module,form)?.mode==='preview_generic';
 const reserved=k=>k.startsWith('_')||['Statut','__proto__','constructor','prototype'].includes(k);

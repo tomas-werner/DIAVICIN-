@@ -361,3 +361,7 @@ Plan : inventorier les 288 écrans publics, séparer modes et droits, contrôler
 
 ## ERP-01D-B — Recette PostgreSQL Preview (31/12/2026)
 Effectué : vérification renforcée des droits effectifs (rôle direct/hérité, RLS effective, privilèges excessifs), harness 12 preuves, garde base jetable et dry-run sans connexion, tests simulés 2/2, suite 251/251. [Plan de preuve](ERP-01D-B-preuve-preview.md). Installation pg offline ENOTCACHED sortie 1 ; aucun lock, serveur ni connexion. Restant : environnement autorisé avec registre, cible DB fictive Yassine, exécution 12 preuves réelles, restore RPO/RTO, aucun déploiement. ERP-01D-A preuve commit cd2faaca9f97.
+
+
+## ERP-01D-C — Édition brouillons Preview (31/12/2026)
+Effectué : PATCH /api/records, relecture verrouillée, version optimiste, seul créateur Brouillon/Rejeté, référence/lot immuables, audit record.update transactionnel, migration trigger préparée ; 119 contrats update préparés, aucun durable prouvé, 54 spécialisés et 115 historiques hors API. Ciblés 3/3, suite 252/252. [Rapport](ERP-01D-C-edition-preview.md). Restant DB/migration/HTTP UI et spécialisée, preuve réelle, seuils et droits métier. ERP-01D-B commit a7f83353070d. Prochain : ERP-02A finance CGNC, période et journal contrôlé, puis ERP-02B. NO-GO.

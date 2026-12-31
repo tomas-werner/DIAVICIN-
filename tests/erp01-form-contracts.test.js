@@ -4,7 +4,7 @@ import {nativeContracts,sourceText} from '../tools/generate-native-contracts.mjs
 import {formCoverage,markdown} from '../tools/form-coverage.mjs';
 import {recordContract,validateNativeFields,allowedForm,needsLotClaim} from '../api/_lib/record-contract.js';
 const {summary,native,historic}=formCoverage();
-assert.deepEqual(summary,{native:173,nativeFields:3826,generic:119,specialized:54,claims:5,historic:115,historicFields:1645,total:288,updateDurable:0,deleteDurable:0,recetteSignee:0});
+assert.deepEqual(summary,{native:173,nativeFields:3826,generic:119,specialized:54,claims:5,historic:115,historicFields:1645,total:288,updatePrepared:119,updateDurable:0,deleteDurable:0,recetteSignee:0});
 assert.equal(new Set(native.map(x=>x.module+'|'+x.form)).size,173);
 assert.equal(new Set(historic.map(x=>x.id)).size,115);
 assert.equal(historic.reduce((n,x)=>n+x.required,0),447);assert.equal(historic.reduce((n,x)=>n+x.readonly,0),470);

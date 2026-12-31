@@ -79,6 +79,30 @@ export async function createRecord(client,user,input={}){
   await appendAudit(client,user,'record.create',rec.id);
   return {record:rec};
 }
+export async function updateRecord(client,user,input={}){
+  if(!validUuid(input.id)||!Number.isSafeInteger(input.version)||input.version<1)bad('edition_invalide');
+  if(['module','form','lotId','status','createdBy'].some(k=>Object.hasOwn(input,k)))bad('identite_fiche_immuable',403);
+  await lockTenant(client,user);
+  const locked=await client.query("select id,module,form,status,created_by,row_version,data from public.records where company_id=$1 and id=$2 for update",[user.companyId,input.id]);
+  const record=locked.rows[0];
+  if(!record||!allowedForm(record.module,record.form))bad('fiche_introuvable',404);
+  if(Number(record.row_version)!==input.version)bad('version_obsolete',409);
+  const decision=decideAccess({...user,email:user.userId},'update',{companyId:user.companyId,product:'business',status:record.status,createdBy:record.created_by},{requireCompanyId:true});
+  if(!decision.allowed)bad(decision.reason,403);
+  if(!['Brouillon','Rejeté'].includes(record.status))bad('edition_statut_refusee',409);
+  // Seul le créateur peut modifier le brouillon : l'approbateur ne peut pas fabriquer sa propre pièce.
+  if(record.created_by!==user.userId)bad('editeur_non_createur',403);
+  const data=validateData(record.module,record.form,input.data);
+  if(data['Référence']!==record.data?.['Référence'])bad('reference_immuable',409);
+  if(needsLotClaim(record.module,record.form)){
+    for(const key of ['Lot','Lot / unité','Référence lot','Titre foncier'])if((data[key]??null)!==(record.data?.[key]??null))bad('lot_canonique_immuable',409);
+  }
+  const amounts=money(data);
+  const result=await client.query("update public.records set data=$3::jsonb,amount_ht=$4,vat_rate=$5,amount_ttc=$6,row_version=row_version+1 where company_id=$1 and id=$2 and row_version=$7 returning id,status,row_version,updated_at",[user.companyId,input.id,JSON.stringify(data),amounts.amountHt,amounts.vatRate,amounts.amountTtc,input.version]);
+  if(!result.rows.length)bad('version_obsolete',409);
+  await appendAudit(client,user,'record.update',input.id);
+  return {record:result.rows[0]};
+}
 export async function transitionRecord(client,user,input={}){
   if(!validUuid(input.id)||!Number.isSafeInteger(input.version)||input.version<1||!Object.hasOwn(TRANSITIONS,input.transition))bad('transition_invalide');
   await lockTenant(client,user);

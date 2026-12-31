@@ -39,7 +39,7 @@ process.env.DIAVICIN_USERS_JSON=JSON.stringify([{email:'editor@exemple.local',ro
 const token=signSession({email:'editor@exemple.local',name:'Editor',role:'editor',company:'Test'});
 let status=0,body=null;
 const res={setHeader(){},status(s){status=s;return this},json(b){body=b;return this}};
-records({method:'POST',headers:{cookie:'diavicin_session='+encodeURIComponent(token)},body:{action:'transition',transition:'approve',record:{status:'En attente validation',createdBy:'autre@exemple.local'}}},res);
+await records({method:'POST',headers:{cookie:'diavicin_session='+encodeURIComponent(token)},body:{action:'transition',transition:'approve',record:{status:'En attente validation',createdBy:'autre@exemple.local'}}},res);
 assert.equal(status,403);assert.equal(body.error,'permission_refusee');
 // Santé alignée + portes : configuré ne vaut pas prouvé, NO-GO maintenu.
 let h=null;health({},{setHeader(){},status(){return this},json(b){h=b;return this}});

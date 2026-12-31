@@ -400,3 +400,6 @@ Contrats locaux : bail/mandat, indexation explicitement approuvée, périodes/lo
 
 ### ERP-06A — 192 KPI et snapshots
 Contrat synchronisé sur dictionnaire public validé 192/15/21, sources/formulaires approuvés par variable, versions/tenant/période/périmètre, ND ≠ zéro, fraîcheur et seuils, aucune alerte automatique. Correction UI soustraction avec b=0 et substitution justifiée. Preuve : `tests/erp06a-kpi.test.js`, contrôle anti-dérive et suite 261/261. Restent mappings métier exacts des 192, extraction SQL/DB, historique, drill-down, preuve Preview. Voir `docs/ERP-06A-kpi-sources-snapshots.md`.
+
+### ERP-06B — BI et contrôle de gestion
+Contrat local restitution snapshots par périmètre, habilitations lecture/export/drill-down, comparaison même mapping, budget/réel/scénarios FP&A, marges et contrôles trois états/BFR/SPI/CPI. Preuve : `tests/erp06b-bi.test.js`, suite 262/262. Restent mappings et données autoritatives, intégration UI, consolidation/eliminations, SQL, recette UAT. Voir `docs/ERP-06B-bi-controle-gestion.md`.

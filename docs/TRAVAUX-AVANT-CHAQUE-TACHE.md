@@ -941,3 +941,8 @@ Prochain ERP-06A : moteur contrôlé des 192 KPI validés, dictionnaire connu, s
 Contrat synchronisé sur dictionnaire public validé 192/15/21, sources/formulaires approuvés par variable, versions/tenant/période/périmètre, ND ≠ zéro, fraîcheur et seuils, aucune alerte automatique. Correction UI soustraction avec b=0 et substitution justifiée. Preuve : `tests/erp06a-kpi.test.js`, contrôle anti-dérive et suite 261/261. Restent mappings métier exacts des 192, extraction SQL/DB, historique, drill-down, preuve Preview. Voir `docs/ERP-06A-kpi-sources-snapshots.md`.
 
 Prochain ERP-06B : restitutions BI contrôlées et comparables, budget/FP&A, rapprochement source, droits et export ; aucune valeur réelle ni publication externe.
+
+### ERP-06B — BI et contrôle de gestion
+Contrat local restitution snapshots par périmètre, habilitations lecture/export/drill-down, comparaison même mapping, budget/réel/scénarios FP&A, marges et contrôles trois états/BFR/SPI/CPI. Preuve : `tests/erp06b-bi.test.js`, suite 262/262. Restent mappings et données autoritatives, intégration UI, consolidation/eliminations, SQL, recette UAT. Voir `docs/ERP-06B-bi-controle-gestion.md`.
+
+Prochain ERP-07 : audit RH/paie DIAVICIN, droits spécialisés, confidentialité et règles datées approuvées ; ne pas activer de route généraliste ni calcul social réel sans décision experte.

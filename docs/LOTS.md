@@ -384,3 +384,6 @@ Contrat local multi-entrepôts distinct des lots immobiliers : FIFO/CMP explicit
 
 ### ERP-05A — référentiel immobilier
 Contrat local terrain/programme/bâtiment/niveau/unité, identités et versions tenant, proposition de transfert atomique revendication réservation → VEFA sans libération. SQL fermé par défaut préparé (6 tables et version revendication), non exécuté. Preuve : `tests/erp05a-real-estate.test.js`, suite 258/258. Restent validation métier/notaire, migration, route spécialisée transactionnelle, audit, concurrence Preview. Voir `docs/ERP-05A-immobilier-canonique.md`.
+
+### ERP-05B — VEFA/séquestre et chantier
+Contrats locaux : dossier/pièces, avenants, échéancier, appels/paiements, séquestre et remboursements rapprochés, marché/situations/retenues/PV/réserves. Aucun acte, taux ou écriture automatique. Preuve : `tests/erp05b-vefa.test.js`, suite 259/259. Restent règles approuvées notaire/expert, GED/DB/banque/posting, acte/livraison/SAV, concurrence et Preview. Voir `docs/ERP-05B-vefa-et-chantier.md`.

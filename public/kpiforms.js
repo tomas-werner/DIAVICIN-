@@ -26,14 +26,14 @@ function compute(k,values){
  const v=values||{},a=num(v.a),b=num(v.b);let result=null,reason='';
  if(a===null)reason='variable principale manquante';
  else if(k.denominateur&&b===null)reason='dénominateur manquant';
- else if(k.denominateur&&b===0)reason='dénominateur nul';
+ else if(['percent','percentAbs','ratio','average'].includes(k.typeCalcul)&&b===0)reason='dénominateur nul';
  else if(k.typeCalcul==='percent')result=a/b*100;
  else if(k.typeCalcul==='percentAbs')result=a/Math.abs(b)*100;
  else if(k.typeCalcul==='ratio'||k.typeCalcul==='average')result=a/b;
  else if(k.typeCalcul==='difference')result=a-b;
  else if(k.typeCalcul==='maxZeroDifference')result=Math.max(a-b,0);
  else result=a;
- const substitution=k.denominateur?fmt(a,'')+' / '+fmt(b,'')+(k.typeCalcul.startsWith('percent')?' × 100':''):fmt(a,'');
+ const substitution=k.typeCalcul==='difference'?fmt(a,'')+' − '+fmt(b,''):k.typeCalcul==='maxZeroDifference'?'MAX('+fmt(a,'')+' − '+fmt(b,'')+' ; 0)':k.denominateur?fmt(a,'')+' / '+(k.typeCalcul==='percentAbs'?'|'+fmt(b,'')+'|':fmt(b,''))+(k.typeCalcul.startsWith('percent')?' × 100':''):fmt(a,'');
  return{code:k.code,domaine:k.domaine,nom:k.nom,periode:v.periode||'',formule:k.formule,substitution,result,resultLabel:result===null?'nd':fmt(result,k.unite),unite:k.unite,justification:result===null?'nd : '+reason+'. '+k.justification:k.justification+' Substitution : '+substitution+' = '+fmt(result,k.unite)+'.',source:v.source||k.source,statut:k.statut,nd:result===null,reason};
 }
 function build(measures){

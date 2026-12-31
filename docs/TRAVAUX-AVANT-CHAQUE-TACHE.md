@@ -936,3 +936,8 @@ Prochain ERP-05C : contrats locatif/syndic/patrimoine et SAV, répartition véri
 Contrats locaux : bail/mandat, indexation explicitement approuvée, périodes/loyers/charges/paiements, résolution AG et répartition exacte, tickets patrimoine/SAV/HSE avec preuves. Preuve : `tests/erp05c-property-services.test.js`, suite 260/260. Restent périmètre pilote, règles locales, prorata/régularisation/mandats, intégration et preuve Preview. Voir `docs/ERP-05C-locatif-syndic-patrimoine.md`.
 
 Prochain ERP-06A : moteur contrôlé des 192 KPI validés, dictionnaire connu, sources et dimensions/version, ND ≠ zéro, preuves et alertes proposées.
+
+### ERP-06A — 192 KPI et snapshots
+Contrat synchronisé sur dictionnaire public validé 192/15/21, sources/formulaires approuvés par variable, versions/tenant/période/périmètre, ND ≠ zéro, fraîcheur et seuils, aucune alerte automatique. Correction UI soustraction avec b=0 et substitution justifiée. Preuve : `tests/erp06a-kpi.test.js`, contrôle anti-dérive et suite 261/261. Restent mappings métier exacts des 192, extraction SQL/DB, historique, drill-down, preuve Preview. Voir `docs/ERP-06A-kpi-sources-snapshots.md`.
+
+Prochain ERP-06B : restitutions BI contrôlées et comparables, budget/FP&A, rapprochement source, droits et export ; aucune valeur réelle ni publication externe.

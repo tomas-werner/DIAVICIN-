@@ -379,3 +379,6 @@ Effectué : contrats proposition/empreinte, relecture source version/période ou
 
 ### ERP-02B — banque, fiscalité et trésorerie
 Contrats locaux originaux : import bancaire normalisé avec contrôle des soldes et doublons, rapprochement directionnel et allocations partielles, dossier fiscal avec règles datées approuvées, prévision 13 semaines avec distinction prévision/réalisé et résiduel. Aucune déclaration, écriture ni paiement automatique. Preuve : `tests/erp02b-finance.test.js`, suite 254/254. Sans connexion ni données réelles ; intégration transactionnelle, validation métier et preuve Preview restent ouvertes. Voir `docs/ERP-02B-banque-fiscalite-tresorerie.md`.
+
+### ERP-03A — chaînes commerciales et achats
+Contrat serveur local : devis/commande/livraison/facture/règlement et commande/réception/facture/règlement, source/version, tenant/tiers/devise, validation indépendante, allocations par ligne et paiements partiels. Aucun acte automatique. Preuve : `tests/erp03a-trade.test.js`, suite 255/255. Reste intégration, concurrence, référentiels, budget, avoirs, taxes et VEFA dédiés. Voir `docs/ERP-03A-chaines-commerciales-achats.md`.

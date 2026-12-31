@@ -396,3 +396,6 @@ Contrat synchronisé sur dictionnaire public validé 192/15/21, sources/formulai
 
 ### ERP-06B — BI et contrôle de gestion
 Contrat local restitution snapshots par périmètre, habilitations lecture/export/drill-down, comparaison même mapping, budget/réel/scénarios FP&A, marges et contrôles trois états/BFR/SPI/CPI. Preuve : `tests/erp06b-bi.test.js`, suite 262/262. Restent mappings et données autoritatives, intégration UI, consolidation/eliminations, SQL, recette UAT. Voir `docs/ERP-06B-bi-controle-gestion.md`.
+
+### ERP-07 — RH/paie DIAVICIN
+Audit des vues et refus route générique ; contrat habilitations spécialisées par salarié, sans override admin, rapprochement des composants paie approuvés et congés/calendrier validés. Preuve : `tests/erp07-hr.test.js`, suite 263/263. Restent rôles RH/DAF, règles CNSS/AMO/IR expertes, confidentialité durable, DB et Preview. Voir `docs/ERP-07-rh-paie-confidentialite.md`.

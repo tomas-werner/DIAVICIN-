@@ -387,3 +387,6 @@ Contrat local terrain/programme/bâtiment/niveau/unité, identités et versions 
 
 ### ERP-05B — VEFA/séquestre et chantier
 Contrats locaux : dossier/pièces, avenants, échéancier, appels/paiements, séquestre et remboursements rapprochés, marché/situations/retenues/PV/réserves. Aucun acte, taux ou écriture automatique. Preuve : `tests/erp05b-vefa.test.js`, suite 259/259. Restent règles approuvées notaire/expert, GED/DB/banque/posting, acte/livraison/SAV, concurrence et Preview. Voir `docs/ERP-05B-vefa-et-chantier.md`.
+
+### ERP-05C — locatif, syndic et patrimoine
+Contrats locaux : bail/mandat, indexation explicitement approuvée, périodes/loyers/charges/paiements, résolution AG et répartition exacte, tickets patrimoine/SAV/HSE avec preuves. Preuve : `tests/erp05c-property-services.test.js`, suite 260/260. Restent périmètre pilote, règles locales, prorata/régularisation/mandats, intégration et preuve Preview. Voir `docs/ERP-05C-locatif-syndic-patrimoine.md`.

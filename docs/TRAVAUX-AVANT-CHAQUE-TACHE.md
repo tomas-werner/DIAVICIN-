@@ -931,3 +931,8 @@ Prochain ERP-05B : contrats versionnés, appels et encaissements/séquestres, do
 Contrats locaux : dossier/pièces, avenants, échéancier, appels/paiements, séquestre et remboursements rapprochés, marché/situations/retenues/PV/réserves. Aucun acte, taux ou écriture automatique. Preuve : `tests/erp05b-vefa.test.js`, suite 259/259. Restent règles approuvées notaire/expert, GED/DB/banque/posting, acte/livraison/SAV, concurrence et Preview. Voir `docs/ERP-05B-vefa-et-chantier.md`.
 
 Prochain ERP-05C : contrats locatif/syndic/patrimoine et SAV, répartition vérifiable, preuves et validations, sans détermination de règles locales ni envoi automatique.
+
+### ERP-05C — locatif, syndic et patrimoine
+Contrats locaux : bail/mandat, indexation explicitement approuvée, périodes/loyers/charges/paiements, résolution AG et répartition exacte, tickets patrimoine/SAV/HSE avec preuves. Preuve : `tests/erp05c-property-services.test.js`, suite 260/260. Restent périmètre pilote, règles locales, prorata/régularisation/mandats, intégration et preuve Preview. Voir `docs/ERP-05C-locatif-syndic-patrimoine.md`.
+
+Prochain ERP-06A : moteur contrôlé des 192 KPI validés, dictionnaire connu, sources et dimensions/version, ND ≠ zéro, preuves et alertes proposées.

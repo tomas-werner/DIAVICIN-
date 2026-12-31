@@ -34,7 +34,7 @@ L'ordre respecte le plan quotidien du 31/12 et priorise les preuves P0. Les pré
 | 07 ERP-04 | En cours — contrat de stock préparé | Stocks physiques multi-entrepôts, transferts, inventaires, quantités, séries, CMP/FIFO approuvé, coûts/valorisation et rapprochement comptable ; séparés du stock immobilier | Méthode de valorisation, période, comptes approuvés |
 | 08 ERP-05A | En cours — référentiel/transfert préparés | Foncier/programme/bâtiment/niveau/lot canonique FK, prix/surface/statuts ; réservation/vente transaction atomique, transfert réservation→VEFA, approbation | Référentiel et arbitrages contractuels, test SQL concurrent |
 | 09 ERP-05B | En cours — contrats VEFA/travaux préparés | Dossier acquéreur/consentement, contrat versionné/avenant, échéancier, appels/allocations, impayés, séquestre/refund, acte notarié ; chantier/marché/situations/retenues, livraison/PV/SAV | Notaire/expert, signatures, GED, modèle métier |
-| 10 ERP-05C | Restant | Baux/loyers/indexation/charges/mandats ; syndic/tantièmes/AG/régularisation ; patrimoine/SAV/HSE/maintenance | Périmètre client pilote et règles locales confirmés |
+| 10 ERP-05C | En cours — contrats de base préparés | Baux/loyers/indexation/charges/mandats ; syndic/tantièmes/AG/régularisation ; patrimoine/SAV/HSE/maintenance | Périmètre client pilote et règles locales confirmés |
 | 11 ERP-06A | Restant | Snapshots KPI alimentés sources validées tenant/période, dictionnaire 192 versionné, formules 21 champs, traçabilité, N/A vs zéro, seuils et alertes non envoyées, tests de rapprochement | Mapper aux vraies FK et seuils approuvés ; stockage durable après DB |
 | 12 ERP-06B | Restant | Constructeur dashboard, filtres, comparaisons, drill-down, dimensions/snapshots/exports droits, budgets multi-axes, FP&A, coûts/marges, SPI/CPI, BFR, trois états et scénarios ; UAT BI | Calculs authentifiés + approbation métier |
 | 13 ERP-07 | Restant | RH : dossier/contrat/temps/congés ; paie : base, CNSS/AMO/IR, règles datées période/job, déclarations, journal comptable et confidentialité ; tests fictifs | Valider règles et droits expert, RH/paie DIAVIFIN à qualifier sans copie |
@@ -262,3 +262,6 @@ Contrat local terrain/programme/bâtiment/niveau/unité, identités et versions 
 
 ### ERP-05B — VEFA/séquestre et chantier
 Contrats locaux : dossier/pièces, avenants, échéancier, appels/paiements, séquestre et remboursements rapprochés, marché/situations/retenues/PV/réserves. Aucun acte, taux ou écriture automatique. Preuve : `tests/erp05b-vefa.test.js`, suite 259/259. Restent règles approuvées notaire/expert, GED/DB/banque/posting, acte/livraison/SAV, concurrence et Preview. Voir `docs/ERP-05B-vefa-et-chantier.md`.
+
+### ERP-05C — locatif, syndic et patrimoine
+Contrats locaux : bail/mandat, indexation explicitement approuvée, périodes/loyers/charges/paiements, résolution AG et répartition exacte, tickets patrimoine/SAV/HSE avec preuves. Preuve : `tests/erp05c-property-services.test.js`, suite 260/260. Restent périmètre pilote, règles locales, prorata/régularisation/mandats, intégration et preuve Preview. Voir `docs/ERP-05C-locatif-syndic-patrimoine.md`.

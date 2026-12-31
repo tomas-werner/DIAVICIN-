@@ -19,11 +19,22 @@ $('role').innerHTML=C.roles.map(r=>`<option>${esc(r)}</option>`).join('');
 $('statusFilter').innerHTML+='<option>'+C.statuses.map(esc).join('</option><option>')+'</option>';
 $('kModules').textContent=C.modules.length;$('kForms').textContent=C.modules.reduce((a,m)=>a+m.forms.length,0);$('kRoles').textContent=C.roles.length;
 fetch('/api/health').then(r=>r.json()).then(x=>$('health').textContent=x.ok?'Service OK':'Service à vérifier').catch(()=>$('health').textContent='Mode local');
-function nav(){const q=$('search').value.toLowerCase();const S=window.DIAVICIN_STRUCTURE;
- const btn=m=>{const c=S?.classify(m.id);return `<button data-id="${esc(m.id)}" class="${m.id===module.id?'active':''}" title="${esc(c?c.productName+' · '+c.layerName+' · '+c.codes.join(', '):'')}">${esc(m.icon)} ${esc(m.name)}${c?' <small>'+esc(c.codes.join(' · '))+'</small>':''}</button>`};
- $('nav').innerHTML=S?S.groupNav(C.modules,q).map(g=>`<div class="navgroup" role="group" aria-label="${esc(g.nav)}"><h4>${esc(g.nav)}</h4>${g.modules.map(btn).join('')}</div>`).join('')
+const openNavGroups=new Set();
+const mobileNav=window.matchMedia('(max-width:820px)');
+const navPanel=$('navPanel');
+function syncNavPanel(){if(navPanel)navPanel.open=!mobileNav.matches;}
+syncNavPanel();mobileNav.addEventListener('change',syncNavPanel);
+function nav(){const q=$('search').value.trim().toLowerCase();const S=window.DIAVICIN_STRUCTURE;
+ const btn=m=>{const c=S?.classify(m.id);const active=m.id===module.id;
+ return `<button type="button" data-id="${esc(m.id)}" class="${active?'active':''}" ${active?'aria-current="page"':''} title="${esc(c?c.productName+' · '+c.layerName+' · '+c.codes.join(', '):'')}"><span>${esc(m.icon)} ${esc(m.name)}</span>${c?' <small>'+esc(c.codes.join(' · '))+'</small>':''}</button>`;};
+ const groups=S?.groupNav(C.modules,q);
+ $('nav').innerHTML=groups?groups.map(g=>`<details class="navgroup" data-group="${esc(g.nav)}" ${q||openNavGroups.has(g.nav)||g.modules.some(m=>m.id===module.id)?'open':''}><summary><span>${esc(g.nav)}</span><small>${g.modules.length}</small></summary><div class="navitems">${g.modules.map(btn).join('')}</div></details>`).join('')||'<p class="hint">Aucun module trouvé.</p>'
  :C.modules.filter(m=>(m.name+' '+m.forms.join(' ')).toLowerCase().includes(q)).map(btn).join('');
- document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{module=C.modules.find(m=>m.id===b.dataset.id);form=module.forms[0];page=0;render()})}
+ $('nav').querySelectorAll('details.navgroup').forEach(d=>d.addEventListener('toggle',()=>{if(!$('search').value.trim()){if(d.open)openNavGroups.add(d.dataset.group);else openNavGroups.delete(d.dataset.group);}}));
+ $('nav').querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.id;module=C.modules.find(m=>m.id===id);form=module.forms[0];page=0;openNavGroups.clear();render();
+  if(mobileNav.matches){navPanel.open=false;$('moduleTitle').focus();}else $('nav').querySelector('button[aria-current="page"]')?.focus({preventScroll:true});
+ });}
 function inboxCount(){return allEntries().filter(e=>e.record.Statut==='En attente validation').length}
 function allEntries(){const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k?.startsWith('diavicin:'))continue;const parts=k.split(':'),mod=C.modules.find(m=>m.id===parts[1]),frm=parts.slice(2).join(':');if(!mod||!mod.forms.includes(frm))continue;try{const rows=JSON.parse(localStorage.getItem(k)||'[]');if(Array.isArray(rows))for(const record of rows)if(isRecord(record))out.push({module:mod.id,form:frm,record})}catch{}}return out}
 function renderKpi(){if(!window.DIAVICIN_KPI)return;const k=DIAVICIN_KPI.compute(allEntries());
@@ -36,7 +47,7 @@ function render(){renderKpi();nav();$('moduleTitle').textContent=module.icon+' '
 {const c=window.DIAVICIN_STRUCTURE?.classify(module.id);
 $('moduleMeta').textContent=module.forms.length+' formulaires · poste : '+$('role').value+' · boîte d’approbation : '+inboxCount()+' en attente'+(c?' · '+c.nav+' · '+c.productName+' · '+c.layerName+' · '+c.codes.join(', '):'');}
 $('formTitle').textContent=form;
-$('forms').innerHTML=module.forms.map(f=>`<button class="${f===form?'active':''}" data-f="${esc(f)}">${esc(f)}</button>`).join('');
+$('forms').innerHTML=module.forms.map(f=>`<button class="${f===form?'active':''}" aria-pressed="${f===form}" data-f="${esc(f)}">${esc(f)}</button>`).join('');
 document.querySelectorAll('#forms button').forEach(b=>b.onclick=()=>{form=b.dataset.f;page=0;render()});
 const rows=load(),q=$('filter').value.toLowerCase(),st=$('statusFilter').value;
 let shown=rows.map((r,i)=>[r,i]).filter(([r])=>(!st||r.Statut===st)&&JSON.stringify(r).toLowerCase().includes(q));
@@ -64,12 +75,17 @@ function doTransition(i,action){const rows=load(),r=rows[i];if(!r)return;
   save(rows);audit(action,r.Référence+' '+from+' → '+r.Statut+(reason?' ('+reason+')':''));render();}
 function openDialog(i=-1){editIndex=i;const r=i>=0?load()[i]:{};
   $('dlgTitle').textContent=form+(i>=0?' — modification':' — nouvelle saisie');
-  $('fields').innerHTML=fieldDefsFor().map(d=>{const f=d.name;const req=['Référence','Libellé'].includes(f);
+  const definitions=fieldDefsFor();
+  const control=d=>{const f=d.name;const req=['Référence','Libellé'].includes(f);
    const ctl=d.type==='select'?`<select name="${esc(f)}"><option value=""></option>${(d.options||[]).map(o=>`<option ${r[f]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`
     :d.type==='textarea'?`<textarea name="${esc(f)}">${esc(r[f])}</textarea>`
     :`<input name="${esc(f)}" value="${esc(r[f])}" type="${d.type}" ${d.type==='number'?'step="0.01"':''} ${req?'required':''}>`;
-   return `<label>${esc(f)}${req?' *':''}${ctl}</label>`}).join('');
-  $('dlg').showModal();}
+   return `<label class="${d.type==='textarea'?'wide-field':''}">${esc(f)}${req?' *':''}${ctl}</label>`;};
+  const blocks=window.DIAVICIN_UXP1.groupFields(definitions,window.DIAVICIN_FICHECOMMUNE.BLOCKS);
+  $('fields').innerHTML=blocks.map(b=>`<fieldset class="form-block" data-block="${esc(b.id)}"><legend>${esc(b.name)}</legend>${b.fields.length?'<div class="grid">'+b.fields.map(control).join('')+'</div>':'<p class="hint">Aucun champ spécifique à ce formulaire.</p>'}</fieldset>`).join('');
+  $('dlgSummary').textContent=blocks.length+' blocs · '+definitions.length+' champs · * obligatoires';
+  $('dlg').showModal();$('fields').scrollTop=0;
+  $('fields').querySelector('input[required]')?.focus({preventScroll:true});}
 const resetPageRender=()=>{page=0;render()};$('search').oninput=resetPageRender;$('filter').oninput=resetPageRender;$('statusFilter').onchange=resetPageRender;$('role').onchange=render;
 if($('pagePrev'))$('pagePrev').onclick=()=>{if(page>0){page--;render()}};if($('pageNext'))$('pageNext').onclick=()=>{page++;render()};
 $('newBtn').onclick=()=>openDialog(-1);
@@ -772,3 +788,16 @@ function renderVefaallocation(){if(!window.DIAVICIN_VEFAALLOCATION||!$(' vefaall
   $('vefaallocationNote').textContent="Allocation locale, déblocage serveur à prouver";
   $('vefaallocationView').innerHTML='<div class="kpis">'+'<div><b>'+esc(out.dossiers)+'</b><span>dossiers</span></div>'+'<div><b>'+esc(fmt(out.soldeCents))+'</b><span>solde restant</span></div>'+'<div><b>'+esc(fmt(out.impayeCents))+'</b><span>impayés appels</span></div>'+'<div><b>'+esc(fmt(out.sequestreCents))+'</b><span>séquestres saisis</span></div>'+'</div>'+'<p class="hint">'+esc(out.mention)+'</p>';}
 const _renderVefaallocationOrig=render;render=function(){_renderVefaallocationOrig();renderVefaallocation();};renderVefaallocation();
+
+
+// UX-P1 : adaptation des tableaux et accès aux rubriques secondaires.
+window.DIAVICIN_UXP1.watchTables(document.body);
+const workspaceCards=$('workspaceCards');
+function filterWorkspaceCards(){
+ const q=$('workspaceSearch').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+ let count=0;const cards=[...workspaceCards.querySelectorAll(':scope > section.card')];
+ for(const card of cards){const label=(card.getAttribute('aria-label')||'')+' '+(card.querySelector('h3')?.textContent||'');
+  card.hidden=!label.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q);if(!card.hidden)count++;}
+ $('workspaceCount').textContent=count+' / '+cards.length+' rubriques';
+}
+$('workspaceSearch').addEventListener('input',filterWorkspaceCards);filterWorkspaceCards();

@@ -916,3 +916,8 @@ Prochain ERP-03B : contrats de référentiels, demande/offres et contrôle d'eng
 Contrat local maître tiers/articles/tarifs approuvés et versionnés, demande/offres comparables/choix humain, politique datée, budget analytique disponible et engagements/consommation/libération. Preuve : `tests/erp03b-procurement.test.js`, suite 256/256. Reste intégration A/B, DB et verrou atomique, seuils et droits métier à confirmer, avoirs/VEFA spécialisés. Voir `docs/ERP-03B-referentiels-engagement.md`.
 
 Prochain ERP-04 : contrat stock physique distinct du stock immobilier, valorisation explicite FIFO/CMP à approuver, transferts et inventaires sans mouvement ni posting automatique.
+
+### ERP-04 — stocks physiques
+Contrat local multi-entrepôts distinct des lots immobiliers : FIFO/CMP explicite, couches, lots/séries, transfert conservatif, entrées/sorties/inventaire, contrôle des versions et de la période. Preuve : `tests/erp04-physical-stock.test.js`, suite 257/257. Reste politique de valorisation approuvée, comptes CGNC, concurrence DB, retours/coûts accessoires/précision fractionnaire et UI. Voir `docs/ERP-04-stock-physique.md`.
+
+Prochain ERP-05A : référentiel immobilier canonique, versions/états, revendication et transfert réservation→VEFA sans libération intermédiaire, préparation sans migration réelle.

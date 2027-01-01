@@ -460,3 +460,6 @@ Contrôle PostgreSQL par sujet, JTI, révocation/inactivité et rejeu MFA. [Preu
 
 ### INT-PORTAL01 — Six écrans portails
 Dossiers par sujet, demandes et consentements, API dédiée, RLS, aucun envoi. [Preuves](INT-PORTAL01-PREUVES.md). 33 partiels, 4 habilitations seules, 17 non raccordés.
+
+### INT-SAAS01 — Six écrans SaaS
+Registres de simulation typés, références composites, opérateur SaaS distinct, zéro facturation. [Preuves](INT-SAAS01-PREUVES.md). 39 partiels, 4 habilitations seules, 11 non raccordés.

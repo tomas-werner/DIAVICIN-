@@ -1,0 +1,5 @@
+# INT-SAAS01 — Six écrans SaaS
+Tables propres et formulaires dédiés : tenants fictifs, plans exclusivement à zéro centime, abonnements brouillons avec références composites, support brouillon, consommation déclarée de simulation et supervision simulée. API réservée à l'administrateur du produit SaaS et au tenant opérateur de sa session ; aucune lecture ou mutation inter-tenant, aucun véritable provisionnement/facturation ni métrique fournisseur. Session durable autorisée pour ce produit via option serveur explicite, toutes les routes Business conservent le défaut Business.
+Tests PostgreSQL embarqués : création/lecture des six types, références inter-tenant refusées, rôle/produit refusés, prix forcé zéro, contexte vide. DDL locale, aucune migration distante suite au refus précédent. Les contrats réels de licence, support, consommation fournisseur et supervision restent à valider ; aucune activation Preview. 39 partiels, 4 habilitations seules, 11 non raccordés, 13 P0 ouvertes.
+
+Chromium 320/390/1440 : création plan fictif au clavier, purge de session et axe zéro violation sur trois états ; réponse API simulée.

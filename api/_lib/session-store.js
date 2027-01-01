@@ -28,7 +28,7 @@ export async function revokeSession(c,u,p){
 }
 export const durableRequired=env=>Boolean(env.VERCEL_ENV&&env.VERCEL_ENV!=='development');
 export async function sessionTransaction(env,user,fn,db=withDb){
- if(env.VERCEL_ENV!=='preview'||!validUuid(user?.companyId)||!validUuid(user?.userId)||!['business','portal'].includes(user.product))return {ok:false,error:'session_preview_non_autorisee',status:503};
+ if(env.VERCEL_ENV!=='preview'||!validUuid(user?.companyId)||!validUuid(user?.userId)||!['business','portal','saas'].includes(user.product))return {ok:false,error:'session_preview_non_autorisee',status:503};
  return db(env,async c=>{
   const proof=await c.query("select count(*)::int as n from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname=any($1::text[]) and c.relrowsecurity and c.relforcerowsecurity and row_security_active(c.oid) and not pg_has_role((select oid from pg_roles where rolname=current_user),c.relowner,'MEMBER')",[['auth_sessions','auth_login_controls']]);
   if(proof.rows[0]?.n!==2)throw new DbError('rls_sessions_non_prouvee');

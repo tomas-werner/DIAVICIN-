@@ -2,7 +2,7 @@
 
 Source de vérité calculée : catalogue natif et contrats existants, matrice des 54 spécialisés, inventaire ordinal des 115 historiques. Ne pas éditer les lignes générées. Aucun nom, code ou clé historique reproduit. Les 288 entrées sont un inventaire, pas une garantie de 288 formulaires métier distincts. Aucun historique autorisé à écrire ; les décisions de fusion, archivage et migration nécessitent provenance et validation.
 
-- 119 contrats génériques Preview ; 54 spécialisés (33 consultations partielles, 4 habilitations seules, 17 non raccordés) ; 115 historiques en brouillon.
+- 119 contrats génériques Preview ; 54 spécialisés (39 consultations partielles, 4 habilitations seules, 11 non raccordés) ; 115 historiques en brouillon.
 - 0 recette métier complète attestée par ce registre.
 
 | ID | Origine | Module | Formulaire | Type | État | Champs | Décision / priorité |
@@ -162,12 +162,12 @@ Source de vérité calculée : catalogue natif et contrats existants, matrice de
 | native:portails\|Portail fournisseur | native | portails | Portail fournisseur | specialise | consultation_partielle | 25 | conserver |
 | native:portails\|Consentements | native | portails | Consentements | specialise | consultation_partielle | 21 | conserver |
 | native:portails\|Demandes externes | native | portails | Demandes externes | specialise | consultation_partielle | 21 | conserver |
-| native:saas\|Tenants | native | saas | Tenants | specialise | non_raccorde | 21 | conserver |
-| native:saas\|Plans & licences | native | saas | Plans & licences | specialise | non_raccorde | 21 | conserver |
-| native:saas\|Abonnements | native | saas | Abonnements | specialise | non_raccorde | 21 | conserver |
-| native:saas\|Support | native | saas | Support | specialise | non_raccorde | 21 | conserver |
-| native:saas\|Consommation | native | saas | Consommation | specialise | non_raccorde | 21 | conserver |
-| native:saas\|Supervision | native | saas | Supervision | specialise | non_raccorde | 21 | conserver |
+| native:saas\|Tenants | native | saas | Tenants | specialise | consultation_partielle | 21 | conserver |
+| native:saas\|Plans & licences | native | saas | Plans & licences | specialise | consultation_partielle | 21 | conserver |
+| native:saas\|Abonnements | native | saas | Abonnements | specialise | consultation_partielle | 21 | conserver |
+| native:saas\|Support | native | saas | Support | specialise | consultation_partielle | 21 | conserver |
+| native:saas\|Consommation | native | saas | Consommation | specialise | consultation_partielle | 21 | conserver |
+| native:saas\|Supervision | native | saas | Supervision | specialise | consultation_partielle | 21 | conserver |
 | native:immo-actifs\|Actifs | native | immo-actifs | Actifs | generique | contrat_crud_preview | 21 | conserver |
 | native:immo-actifs\|Amortissements | native | immo-actifs | Amortissements | generique | contrat_crud_preview | 21 | conserver |
 | native:immo-actifs\|Inventaire physique | native | immo-actifs | Inventaire physique | generique | contrat_crud_preview | 21 | conserver |

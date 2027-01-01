@@ -10,12 +10,12 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | admin | Paramètres | Consultation partielle |
 | admin | Journal d'audit | Consultation partielle |
 | admin | Sauvegardes | Non raccordé UI/API spécialisée |
-| saas | Tenants | Non raccordé UI/API spécialisée |
-| saas | Plans & licences | Non raccordé UI/API spécialisée |
-| saas | Abonnements | Non raccordé UI/API spécialisée |
-| saas | Support | Non raccordé UI/API spécialisée |
-| saas | Consommation | Non raccordé UI/API spécialisée |
-| saas | Supervision | Non raccordé UI/API spécialisée |
+| saas | Tenants | Consultation partielle |
+| saas | Plans & licences | Consultation partielle |
+| saas | Abonnements | Consultation partielle |
+| saas | Support | Consultation partielle |
+| saas | Consommation | Consultation partielle |
+| saas | Supervision | Consultation partielle |
 | portails | Portail acquéreur | Consultation partielle |
 | portails | Portail locataire | Consultation partielle |
 | portails | Portail copropriétaire | Consultation partielle |
@@ -59,8 +59,10 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | ged | Versions | Consultation partielle |
 | ged | Signatures | Non raccordé UI/API spécialisée |
 
-Total : 54 ; 33 consultations partielles, 4 habilitations seules, 17 non raccordés. Achevés avec preuve réelle : 0.
+Total : 54 ; 39 consultations partielles, 4 habilitations seules, 11 non raccordés. Achevés avec preuve réelle : 0.
 
 INT-SPECIAL01 : cinq consultations partielles incluent désormais un workflow durable de propositions typées (création, édition, soumission et revue distincte), sans effet métier ni activation distante.
 
 INT-PORTAL01 : six écrans possèdent des parcours de consultation ou saisie à périmètre sujet ; authentification, habilitation sur dossier canonique et parcours Preview restent à prouver.
+
+INT-SAAS01 : six écrans raccordés à des registres de simulation SaaS, aucun paiement, provisionnement ou relevé réel.

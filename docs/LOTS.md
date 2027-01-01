@@ -429,3 +429,6 @@ Chromium 1440/390/320 px, six états axe sans violation après deux corrections.
 
 ### INT-09A — Exceptions / OCR / RH
 Exceptions génériques par statut, file OCR à vérifier, habilitations employés/bulletins ciblées. 19 consultations partielles, 4 habilitations seules, 31 non raccordés. [Preuves](INT-09A-PREUVES.md). 13 P0 ouvertes.
+
+### INT-HIST-03 — Plan de migration sans écriture
+File ordinale 115 et contrôle de décisions/provenance/cible en dry-run, aucune décision supposée. [Preuves](INT-HIST-03-PLAN-DE-MIGRATION.md). 115 décisions à valider.

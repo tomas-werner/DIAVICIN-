@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {historicalReviewQueue,checkHistoricalPlan} from '../tools/historical-migration-plan.mjs';
+const q=historicalReviewQueue();assert.equal(q.length,115);assert.equal(q.reduce((n,r)=>n+r.fields,0),1645);assert.equal(new Set(q.map(r=>r.id)).size,115);
+const r=q.find(r=>!r.sourceGap);assert(r);
+const entry={id:r.id,decision:'fusion',target:'native:crm|Prospects',provenanceRef:'PREUVE-SOURCE-TEST',reviewRef:'PREUVE-REVUE-TEST'};
+const result=checkHistoricalPlan([entry]);assert(result.ok);assert.equal(result.remaining,114);assert.equal(result.writes,0);assert.equal(result.executionAuthorized,false);
+for(const invalid of [[entry,entry],[{...entry,target:'native:paie|Bulletins'}],[{...entry,reviewRef:entry.provenanceRef}],[{...entry,actualData:'INTERDIT'}],[{...entry,decision:'suppression'}],[{...entry,id:'DVF-999'}]])assert.equal(checkHistoricalPlan(invalid).ok,false);
+const blocked=q.find(r=>r.sourceGap);if(blocked)assert.equal(checkHistoricalPlan([{...entry,id:blocked.id}]).ok,false);
+assert.equal(checkHistoricalPlan([]).remaining,115);
+assert.equal(checkHistoricalPlan([{...entry,decision:'archiver_logiquement',target:null}]).writes,0);
+console.log('INT-HIST-03 : décisions ordinales, doublons, provenance, cibles et dry-run sans écriture OK');

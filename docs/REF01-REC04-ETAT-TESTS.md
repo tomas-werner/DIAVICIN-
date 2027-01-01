@@ -7,3 +7,9 @@ Ces commits consignent uniquement l'état vérifié de chaque lot. Ils ne valent
 - Tests ciblés passés : int03a-master-read, int03b-reference-aggregates, refadmin, currencycdc199, dedupe.
 - État : tests de lecture/agrégats/dédoublonnage verts; mutations versionnées, six parcours et fusion auditée PostgreSQL restent ouverts.
 - Commit checkpoint : documentation/to-do seulement; le lot reste partiel.
+
+## ADM01
+
+- Tests ciblés passés : int07a-admin-workflow, int07b-audit, accessreview, companyparams160, audittrailcdc163.
+- État : agrégats, audit et revue d'accès testés; révocation effective, approbation distincte et six parcours persistants restent ouverts.
+- Commit checkpoint : documentation/to-do seulement; le lot reste partiel.

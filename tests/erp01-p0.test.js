@@ -20,6 +20,8 @@ assert.equal(prepareControlledPosting({...input,source:{...source,companyId:cryp
 assert.equal(prepareControlledPosting({...input,period:{...period,status:'Clôturée'}}).ok,false);
 assert.equal(prepareControlledPosting({...input,accounts:[accounts[0]]}).ok,false);
 assert.equal(prepareControlledPosting({...input,expectedVersion:1}).ok,false);
+assert.equal(prepareControlledPosting({...input,source:{...source,version:0},expectedVersion:0}).ok,false);
+assert.equal(prepareControlledPosting({...input,accounts:[...accounts,{...accounts[0],active:false}]}).ok,false);
 assert.equal(prepareControlledPosting({...input,actor:{...actor,role:'editor'}}).ok,false);
 assert.equal(prepareControlledPosting({...input,lines:[{account:'4111',debitCents:1,creditCents:1},{account:'7111',debitCents:1,creditCents:1}]}).ok,false);
 assert.equal(prepareControlledPosting({...input,lines:[{account:'4111',debitCents:Number.MAX_SAFE_INTEGER+1,creditCents:0},lines[1]]}).ok,false);

@@ -1,10 +1,9 @@
 import crypto from 'node:crypto';
 import {authConfigured,configuredUsers,verifyPassword,signSession,sessionCookie,ROLES,requiresMfa,sameOriginMutation} from '../_lib/auth.js';
-import {verifyTotp} from '../_lib/mfa.js';
+import {verifyTotp,validTotpSecret} from '../_lib/mfa.js';
 // Limiteur local borné, pas une garantie distribuée. P0 reste ouvert.
 const attempts=new Map(),usedTotp=new Map(),WINDOW=15*60*1000,MAX=2048;
 const dummyHash='scrypt$'+'0'.repeat(32)+'$'+'0'.repeat(128);
-const validTotpSecret=s=>typeof s==='string'&&/^[A-Z2-7]{32,128}$/.test(s);
 export default function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   if(req.method!=='POST')return res.status(405).json({ok:false,error:'methode'});

@@ -29,9 +29,9 @@ export function preparePosting(input={}){
 export function prepareControlledPosting({actor,source,period,accounts,lines,expectedVersion}={}){
   const errors=[];
   if(!actor||!validUuid(actor.userId)||!validUuid(actor.companyId)||actor.product!=='business'||!can(actor.role,'approve'))errors.push('approbateur_refuse');
-  if(!source||!validUuid(source.id)||!validUuid(source.createdBy)||source.companyId!==actor?.companyId||source.status!=='Validé'||!Number.isSafeInteger(source.version)||source.version!==expectedVersion)errors.push('source_non_prouvee');
+  if(!source||!validUuid(source.id)||!validUuid(source.createdBy)||source.companyId!==actor?.companyId||source.status!=='Validé'||!Number.isSafeInteger(source.version)||source.version<1||source.version!==expectedVersion)errors.push('source_non_prouvee');
   if(!period||period.companyId!==actor?.companyId||period.status!=='Ouverte')errors.push('periode_non_prouvee');
-  if(!Array.isArray(accounts)||!Array.isArray(lines)||lines.some(l=>!l||!accounts.some(a=>a&&a.companyId===actor?.companyId&&a.code===l.account&&a.active===true&&a.postable===true)))errors.push('compte_non_autorise');
+  if(!Array.isArray(accounts)||!Array.isArray(lines)||lines.some(l=>!l||accounts.filter(a=>a&&a.companyId===actor?.companyId&&a.code===l.account).length!==1||!accounts.some(a=>a&&a.companyId===actor?.companyId&&a.code===l.account&&a.active===true&&a.postable===true)))errors.push('compte_non_autorise');
   const plan=preparePosting({companyId:actor?.companyId,period:period?.code,periodStatus:period?.status,documentRef:source?.id,createdBy:source?.createdBy,approver:actor?.userId,currency:'MAD',lines});
   errors.push(...plan.errors);
   const ok=errors.length===0;

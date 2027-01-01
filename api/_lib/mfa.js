@@ -2,7 +2,8 @@ import crypto from 'node:crypto';
 // MFA TOTP RFC 6238 DIAVICIN — prêt, activation après login admin + enrôlement téléphone.
 const B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 export function base32Encode(buf){let bits=0,val=0,out='';for(const b of buf){val=(val<<8)|b;bits+=8;while(bits>=5){out+=B32[(val>>>(bits-5))&31];bits-=5;}}if(bits>0)out+=B32[(val<<(5-bits))&31];return out;}
-export function base32Decode(s){let bits=0,val=0;const out=[];for(const c of String(s).toUpperCase().replace(/[^A-Z2-7]/g,'')){val=(val<<5)|B32.indexOf(c);bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8;}}return Buffer.from(out);}
+export function base32Decode(s){if(typeof s!=='string'||!s.length||s.length>128||!/^[A-Z2-7]+$/.test(s))throw Error('base32_invalide');let bits=0,val=0;const out=[];for(const c of s){val=(val<<5)|B32.indexOf(c);bits+=5;if(bits>=8){out.push((val>>>(bits-8))&255);bits-=8;}}const decoded=Buffer.from(out);if(base32Encode(decoded)!==s)throw Error('base32_non_canonique');return decoded;}
+export function validTotpSecret(s){try{return typeof s==='string'&&s.length>=32&&base32Decode(s).length>=20;}catch{return false;}}
 export function totp(secretBase32,now=Date.now(),step=30,digits=6){
   const counter=Math.floor(now/1000/step);const msg=Buffer.alloc(8);msg.writeBigUInt64BE(BigInt(counter));
   const h=crypto.createHmac('sha1',base32Decode(secretBase32)).update(msg).digest();
@@ -10,8 +11,8 @@ export function totp(secretBase32,now=Date.now(),step=30,digits=6){
   return String(code).padStart(digits,'0');
 }
 export function verifyTotp(secretBase32,code,now=Date.now(),window=1){
-  if(!/^\d{6}$/.test(String(code||'')))return false;
-  for(let w=-window;w<=window;w++){const want=totp(secretBase32,now+w*30000);
+  if(!validTotpSecret(secretBase32)||typeof code!=='string'||!/^\d{6}$/.test(code)||!Number.isSafeInteger(now)||now<0||!Number.isInteger(window)||window<0||window>1)return false;
+  for(let w=-window;w<=window;w++){if(now+w*30000<0)continue;const want=totp(secretBase32,now+w*30000);
     if(crypto.timingSafeEqual(Buffer.from(want),Buffer.from(String(code))))return true;}
   return false;
 }

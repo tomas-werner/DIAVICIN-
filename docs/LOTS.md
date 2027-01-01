@@ -432,3 +432,6 @@ Exceptions génériques par statut, file OCR à vérifier, habilitations employ�
 
 ### INT-HIST-03 — Plan de migration sans écriture
 File ordinale 115 et contrôle de décisions/provenance/cible en dry-run, aucune décision supposée. [Preuves](INT-HIST-03-PLAN-DE-MIGRATION.md). 115 décisions à valider.
+
+### INT-SEC-02 — MFA, CGNC et Cloudinary Free
+Limite GED 10 Mio, secret MFA Base32 canonique et fenêtre bornée, refus version source nulle et compte ambigu. [Preuves](INT-SEC-02-PREUVES.md). Aucune activation, 13 P0 ouvertes.

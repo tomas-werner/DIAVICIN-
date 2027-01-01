@@ -1,6 +1,6 @@
-# Matrice spécialisée — état après INT-02 à INT-08A (après INT-06B)
+# Matrice spécialisée — état après INT-OPS03
 
-Consultation partielle = code de lecture préparé, aucun parcours durable ou recette signée. Habilitations seules = pas de dossier métier. Les 54 restent à achever.
+Consultation partielle = lecture, saisie de préparation ou simulation raccordée en code ; aucun parcours métier complet prouvé en Preview. Habilitations seules = pas de dossier métier. Les 54 restent à achever.
 
 | Module | Formulaire | État |
 |---|---|---|

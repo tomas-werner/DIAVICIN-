@@ -392,3 +392,6 @@ INT-06A 11fdbfd2faee confirmé. Consultation agrégée des adhésions et de la s
 
 ### 8.23 INT-SQL-01 — preuve SQL locale
 INT-07A c30715e78cd1 confirmé. Onze scripts SQL exécutés sur PGlite avec pgcrypto, données synthétiques, rôle applicatif, création/modification, relecture et séparation des sociétés A/B, consultations INT-02 à INT-07. 281 suites locales et contrôle KPI réussis. Cette preuve embarquée ne valide ni PostgreSQL hébergé, ni la concurrence multiconnexion, ni les migrations ou sauvegardes de l'environnement cible. 13 portes P0 ouvertes, production NO-GO.
+
+### 8.24 INT-HIST-01 — qualification historique
+INT-SQL-01 6a8c31bf1a46 confirmé. Les 115 historiques sont inventoriés par ordinal et les 409 champs requis éditables contrôlés individuellement (présence). Matrice [INT-HISTORIQUES-115](INT-HISTORIQUES-115.md) de 1 645 champs, 8 indicateurs formulaire source manquant, 52 indicateurs champ source manquant, 38 requis en lecture seule, 361 listes/relations à vérifier. Aucune écriture serveur, validation métier et provenance encore nécessaires. 282 suites locales et contrôle KPI réussis. Production NO-GO.

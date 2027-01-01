@@ -1,0 +1,32 @@
+(function(){
+ const $=id=>document.getElementById(id);
+ const modes={
+ 'referentiels|Tiers':{domain:'master',view:'parties',title:'Tiers versionnés',fields:['code','label','kind','version','active','status'],labels:['Code','Libellé','Type','Version','Actif','Statut']},
+ 'referentiels|Articles & services':{domain:'master',view:'items',title:'Articles versionnés',fields:['code','label','unit','version','active','status'],labels:['Code','Libellé','Unité','Version','Actif','Statut']},
+ 'stock|Prix & grilles':{domain:'master',view:'tariffs',title:'Tarifs commerciaux et achats versionnés (hors grille VEFA)',fields:['party_code','party_version','item_code','item_version','direction','unit_net_cents','currency','valid_from','valid_to','status'],labels:['Tiers','Version tiers','Article','Version article','Sens','Prix net (centimes)','Devise','Début','Fin','Statut']}
+ };
+ let selected=null,user=null,offset=0,ticket=0,controller=null;
+ const identity=u=>['admin','reviewer'].includes(u?.role)?window.DIAVICIN_RECORDS_PREVIEW.sessionKey(u):null;
+ const say=s=>$('specializedReadStatus').textContent=s;
+ const clear=()=>{ticket++;controller?.abort();$('specializedReadRows').replaceChildren();$('specializedReadHead').replaceChildren();$('specializedReadPrev').disabled=true;$('specializedReadNext').disabled=true;};
+ const reset=()=>{clear();offset=0;$('specializedReadPanel').hidden=!selected;$('specializedReadTitle').textContent=selected?selected.title+' — Preview':'Consultation spécialisée — Preview';$('specializedReadLoad').disabled=!selected||!identity(user);say(!identity(user)?'Session autorisée requise.':'Consultation serveur sur demande.');};
+ window.addEventListener('diavicin:record-context',e=>{const key=e.detail.module+'|'+e.detail.form,v=Object.hasOwn(modes,key)?modes[key]:null;if(v!==selected){selected=v;reset();}});
+ window.addEventListener('diavicin:record-session',e=>{user=e.detail;reset();});
+ async function load(next){
+  const who=identity(user);if(!selected||!who)return;
+  clear();const seq=ticket,mode=selected,signal=(controller=new AbortController()).signal;$('specializedReadLoad').disabled=true;say('Consultation du serveur…');
+  const get=async path=>{const r=await fetch(path,{credentials:'same-origin',cache:'no-store',signal,headers:{'X-Diavicin-Expected-Identity':who}});const x=await r.json();if(!r.ok||x.ok!==true)throw Error('refus');return x;};
+  try{
+   if(identity((await get('/api/auth/me')).user)!==who||seq!==ticket)return;
+   const data=await get('/api/specialized-read?'+new URLSearchParams({domain:mode.domain,view:mode.view,offset:String(next)}));
+   if(seq!==ticket)return;
+   if(identity((await get('/api/auth/me')).user)!==who||seq!==ticket)return;
+   if(data.domain!==mode.domain||data.view!==mode.view||data.readOnly!==true||data.durable!==true||!Array.isArray(data.rows)||data.rows.length>50)throw Error('reponse');
+   const head=document.createElement('tr');for(const label of mode.labels){const th=document.createElement('th');th.textContent=label;head.append(th);}$('specializedReadHead').append(head);
+   for(const row of data.rows){const tr=document.createElement('tr');for(const field of mode.fields){const td=document.createElement('td');td.textContent=String(row[field]??'—');tr.append(td);}$('specializedReadRows').append(tr);}
+   offset=next;say(data.rows.length+' ligne(s) serveur.');$('specializedReadPrev').disabled=offset===0;$('specializedReadNext').disabled=data.rows.length!==50||offset>=100000;
+  }catch{if(seq===ticket){$('specializedReadRows').replaceChildren();$('specializedReadHead').replaceChildren();say('Consultation refusée ou indisponible. Aucun repli local.');}}
+  finally{if(seq===ticket)$('specializedReadLoad').disabled=!identity(user);}
+ }
+ $('specializedReadLoad').onclick=()=>load(0);$('specializedReadPrev').onclick=()=>load(Math.max(0,offset-50));$('specializedReadNext').onclick=()=>load(offset+50);reset();
+})();

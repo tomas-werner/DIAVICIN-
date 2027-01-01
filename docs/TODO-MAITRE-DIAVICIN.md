@@ -374,3 +374,6 @@ INT-01F 0d35f0fad3f5 confirmé. Quatre vues comptables spécialisées en lecture
 
 ### 8.17 INT-02B — balance de travail
 INT-02A e404ec2dd0d5 confirmé. Consultation par période, montants en centimes exacts, totaux globaux et distinction absence d'écritures. 5 vues comptables spécialisées partielles (sur 54), 275/275 suites locales et contrôle KPI réussis, pas de certification des états, lettrage/clôture/posting non activés. Règles expertes, preuve DB et recette restent. Production NO-GO.
+
+### 8.18 INT-03A — référentiels achats/ventes
+INT-02B 1b6d79437380 confirmé. Schéma versionné tiers/articles/tarifs et UI/API GET spécialisée, isolation et droit SELECT limité non activé, SQL non exécuté. Deux vues spécialisées référentiels partielles et consultation tarifs hors grille VEFA ; 7 vues spécialisées partielles au total, 276/276 suites locales et contrôle KPI réussis, les 54 restent à achever. Voir [INT-03](INT-03-integration-achats.md). Production NO-GO.

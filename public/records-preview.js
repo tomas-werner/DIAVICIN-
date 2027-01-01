@@ -6,8 +6,8 @@
  const sessionKey=u=>u?.product==='business'&&uuid(u.companyId)&&uuid(u.userId)&&u.permissions?.includes('read')?u.companyId+'|'+u.userId:null;
  class PreviewError extends Error{constructor(code,status=0){super(code);this.code=code;this.status=status;}}
  const safeCode=(value,fallback)=>typeof value==='string'&&/^[a-z0-9_]{1,80}$/.test(value)?value:fallback;
- async function request(fetcher,path,signal){
-  let r;try{r=await fetcher(path,{method:'GET',credentials:'same-origin',cache:'no-store',signal,headers:{Accept:'application/json'}});}catch{throw new PreviewError('reseau_indisponible');}
+ async function request(fetcher,path,signal,body,identity){
+  let r;try{r=await fetcher(path,{method:body===undefined?'GET':'POST',credentials:'same-origin',cache:'no-store',signal,headers:{Accept:'application/json',...(body===undefined?{}:{'Content-Type':'application/json'}),...(identity?{'X-Diavicin-Expected-Identity':identity}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}catch{throw new PreviewError('reseau_indisponible');}
   let x;try{x=await r.json();}catch{throw new PreviewError('reponse_invalide',r.status);}
   if(!r.ok||x?.ok!==true)throw new PreviewError(safeCode(x?.error,'requete_refusee'),r.status);
   return x;
@@ -18,11 +18,26 @@
   const before=await request(fetcher,'/api/auth/me',signal),identity=sessionKey(before.user);
   if(!identity||identity!==context.identity)throw new PreviewError('session_non_autorisee',401);
   const query=new URLSearchParams({module,form,offset:String(offset),limit:'50'});
-  const data=await request(fetcher,'/api/records?'+query,signal);
+  const data=await request(fetcher,'/api/records?'+query,signal,undefined,identity);
   if(data.durable!==true||!Array.isArray(data.records)||data.records.length>50||data.records.some(r=>!r||r.module!==module||r.form!==form||!uuid(r.id)||!Number.isSafeInteger(Number(r.row_version))||Number(r.row_version)<1||typeof r.status!=='string'||!r.data||typeof r.data!=='object'||Array.isArray(r.data)))throw new PreviewError('reponse_durable_invalide');
   const after=await request(fetcher,'/api/auth/me',signal);
   if(sessionKey(after.user)!==identity)throw new PreviewError('session_modifiee',401);
   return data.records;
  }
- root.DIAVICIN_RECORDS_PREVIEW=Object.freeze({eligible,sessionKey,list,PreviewError});
+ const claim=new Set(['stock|Options & réservations','crm|Réservations','ventes|Contrats de réservation','ventes|VEFA & jalons','actes|Actes de vente']);
+ const canCreate=(catalog,module,form)=>eligible(catalog,module,form)&&!claim.has(module+'|'+form);
+ async function create(fetcher,catalog,context,fields,values,signal){
+  const {module,form,identity}=context;
+  if(!canCreate(catalog,module,form))throw new PreviewError('creation_non_raccordee');
+  const data=Object.create(null),allowed=new Set(fields.map(f=>f.name).filter(k=>k!=='Statut'&&!k.startsWith('_')));
+  for(const [k,v] of Object.entries(values)){if(!allowed.has(k)||typeof v!=='string')throw new PreviewError('champ_hors_contrat');if(v!=='')data[k]=v;}
+  if(!data['Référence']?.trim()||!data['Libellé']?.trim())throw new PreviewError('champs_requis');
+  const before=await request(fetcher,'/api/auth/me',signal);
+  if(!identity||sessionKey(before.user)!==identity||!before.user.permissions.includes('create'))throw new PreviewError('session_non_autorisee',403);
+  const x=await request(fetcher,'/api/records',signal,{module,form,data},identity);
+  // Une réponse incertaine après POST ne doit jamais provoquer une relance automatique.
+  if(x.durable!==true||!uuid(x.record?.id)||x.record.status!=='Brouillon'||Number(x.record.row_version)!==1)throw new PreviewError('ecriture_a_verifier');
+  return x.record;
+ }
+ root.DIAVICIN_RECORDS_PREVIEW=Object.freeze({eligible,sessionKey,list,canCreate,create,PreviewError});
 })(window);

@@ -47,7 +47,7 @@ function render(){renderKpi();nav();$('moduleTitle').textContent=module.icon+' '
 {const c=window.DIAVICIN_STRUCTURE?.classify(module.id);
 $('moduleMeta').textContent=module.forms.length+' formulaires · poste : '+$('role').value+' · boîte d’approbation : '+inboxCount()+' en attente'+(c?' · '+c.nav+' · '+c.productName+' · '+c.layerName+' · '+c.codes.join(', '):'');}
 $('formTitle').textContent=form;
-window.dispatchEvent(new CustomEvent('diavicin:record-context',{detail:{module:module.id,form}}));
+window.dispatchEvent(new CustomEvent('diavicin:record-context',{detail:{module:module.id,form,fields:fieldDefsFor()}}));
 $('forms').innerHTML=module.forms.map(f=>`<button class="${f===form?'active':''}" aria-pressed="${f===form}" data-f="${esc(f)}">${esc(f)}</button>`).join('');
 document.querySelectorAll('#forms button').forEach(b=>b.onclick=()=>{form=b.dataset.f;page=0;render()});
 const rows=load(),q=$('filter').value.toLowerCase(),st=$('statusFilter').value;

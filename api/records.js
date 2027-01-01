@@ -3,12 +3,17 @@ import {TRANSITIONS} from './_lib/workflow.js';
 import {guardRoute} from './_lib/route-guard.js';
 import {withDb} from './_lib/db.js';
 import {listRecords,createRecord,transitionRecord,updateRecord} from './_lib/record-store.js';
+// Précondition de contexte UI : ne jamais opérer avec un cookie d'une autre session.
+export function expectedIdentityMatches(user,expected){
+  return expected===undefined||typeof expected==='string'&&expected===user.companyId+'|'+user.userId;
+}
 // Écritures exclusivement PostgreSQL Preview après configuration et preuve P0 séparée.
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   if(!['GET','POST','PATCH','DELETE'].includes(req.method))return res.status(405).json({ok:false,error:'methode'});
   const perm=req.method==='GET'?'read':req.method==='DELETE'?'delete':req.method==='PATCH'?'update':'create';
   const user=requirePerm(req,res,perm);if(!user)return;
+  if(!expectedIdentityMatches(user,req.headers?.['x-diavicin-expected-identity']))return res.status(403).json({ok:false,error:'session_modifiee'});
   const route=guardRoute(user,req.method,'/api/records',{company:req.body?.company,companyId:req.body?.companyId,product:req.body?.product});
   if(!route.allowed||user.product!=='business')return res.status(403).json({ok:false,error:route.allowed?'produit_refuse':route.reason});
   if(req.method==='DELETE')return res.status(405).json({ok:false,error:'suppression_physique_interdite'});

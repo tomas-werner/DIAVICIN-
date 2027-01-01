@@ -353,3 +353,6 @@ Demande Yassine : extraction dès fichier choisi et données associées aux cham
 
 ### 8.10 INT-01A — lecture UI/API
 Main OCR-01 7f2c0d5e08bc confirmé ; Preview READY et HTTP 200 observés (pas de recette navigateur signée). Lecture explicite des 119 contrats génériques via API Preview, séparation des brouillons locaux, 54 spécialisés et 115 historiques exclus. 268/268 suites locales et contrôle KPI réussis. Voir [INT-01](INT-01-integration.md). Restent écritures UI, migrations et preuves PostgreSQL réelles, recette navigateur ; production NO-GO, 13 P0 ouvertes.
+
+### 8.11 INT-01B — création de brouillons serveur
+INT-01A 6f1b8fc3bb78 confirmé. UI de création explicite pour 114 formulaires génériques, contrôle d'identité au serveur, aucun repli ni retry automatique. 269/269 suites locales et contrôle KPI réussis, tests ciblés rejoués après garde identité. Les 5 formulaires avec réservation canonique restent en lecture ; 54 spécialisés et 115 historiques non raccordés. Restent édition, transitions, lot canonique et preuves PostgreSQL/recette ; production NO-GO.

@@ -7,3 +7,6 @@
 
 ## Restant
 B : création/édition et transitions explicites depuis l'espace serveur, contrôle des champs/version/permissions, lot canonique, relecture après écriture; tests synthétiques. C : preuve PostgreSQL réelle isolée et migrations; raccordements spécialisés et historiques après qualification. Aucune suppression physique, aucun import automatique. Tests navigateur et preuves P0 indispensables avant GO.
+
+## B — Création depuis le formulaire serveur
+114 créations génériques sans revendication de lot, champs typés du formulaire courant, référence/libellé requis, statut fixé par le serveur. Les 5 demandes de réservation restent en lecture seule jusqu'au sélecteur canonique. POST après contrôle session/permission, précondition d'identité côté API pour les nouvelles requêtes UI, aucune répétition automatique après erreur, relecture après succès. Pas de transfert local. Tests synthétiques ; pas de connexion DB réelle. Restent édition, transitions, sélecteur de lot, recette navigateur et PostgreSQL.

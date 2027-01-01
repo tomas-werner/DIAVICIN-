@@ -398,3 +398,6 @@ INT-SQL-01 6a8c31bf1a46 confirmé. Les 115 historiques sont inventoriés par ord
 
 ### 8.25 INT-07B — journal d'audit agrégé
 INT-HIST-01 142e6119b8fb confirmé. Consultation agrégée par action du journal générique, administrateur Business, tenant de session et droits append-only contrôlés. Flag dédié inactif. Tests SQL embarqués A/B et refus des droits excessifs. 283 suites locales et contrôle KPI réussis. Matrice spécialisée : 12 consultations partielles, 2 habilitations seules, 40 non raccordés, 0 parcours complet. Chaîne d'audit, preuve PostgreSQL distante et 13 P0 restent. Production NO-GO.
+
+### INT-02C — Lettrage, reprise Finance (01/01/2027)
+Consultation partielle des lignes comptables postées d'une période. Matrice 54 : 13 consultations partielles, 2 habilitations seules, 39 non raccordés ; 0 preuve métier complète. Lettrage durable, données auxiliaires et allocations non prouvés. P0 : 13 ouvertes ; production NO-GO.

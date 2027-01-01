@@ -31,7 +31,7 @@ try{
  const auditB=await run(b,c=>specializedRead(c,b,{domain:'audit',view:'actions'}));
  assert(auditA.ok);assert(auditB.ok);assert.deepEqual(auditA.result.rows,[{action:'record.create',event_count:1},{action:'record.update',event_count:1}]);assert.deepEqual(auditB.result.rows,[]);
  for(const view of financeViews()){
-  const x=await run(a,c=>financeRead(c,a,{view,...(view==='balance'?{period:'TEST'}:{})}));assert(x.ok,view+' '+x.error);
+  const x=await run(a,c=>financeRead(c,a,{view,...(['balance','lettering'].includes(view)?{period:'TEST'}:{})}));assert(x.ok,view+' '+x.error);
  }
  for(const domain of ['master','property','bi','hr','admin','workflow'])for(const view of Object.keys(domainConfig(domain).views)){
   const x=await run(a,c=>specializedRead(c,a,{domain,view}));assert(x.ok,view+' '+x.error);

@@ -12,5 +12,5 @@ f=fake(1,[{module:'crm',form:'Prospects',pending_count:3,data:{secret:'NON EXPOS
 await assert.rejects(specializedRead(fake(1,[{module:'rh',form:'Employés',pending_count:1}]),u,{domain:'workflow',view:'approvals'}),/file_workflow_incoherente/);
 const matrix=fs.readFileSync(new URL('../docs/INT-SPECIALISES-54.md',import.meta.url),'utf8');
 for(const m of specializedModules())for(const form of RECORD_FORMS[m])assert(matrix.includes('| '+m+' | '+form+' |'));
-assert.equal(matrix.split(' | Consultation partielle |').length-1,12);assert.equal(matrix.split(' | Habilitations seules |').length-1,2);assert.equal(matrix.split(' | Non raccordé UI/API spécialisée |').length-1,40);
+const counts=['Consultation partielle','Habilitations seules','Non raccordé UI/API spécialisée'].map(s=>matrix.split(' | '+s+' |').length-1);assert.equal(counts.reduce((a,b)=>a+b,0),54);assert(matrix.includes(counts[0]+' consultations partielles, '+counts[1]+' habilitations seules, '+counts[2]+' non raccordés'));
 console.log('INT-07A rôle, tenant et file générique : agrégats, séparation produits, aucun acte admin OK');

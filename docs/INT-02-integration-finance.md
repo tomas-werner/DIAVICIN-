@@ -5,3 +5,8 @@ Restant : balance par période, lettrage et états de synthèse selon plan/mappi
 
 ## B — Balance de travail par période
 L'écran États de synthèse présente uniquement une balance de travail des écritures postées pour un code de période existant. Agrégats exacts PostgreSQL en texte, totaux globaux indépendants de la pagination, absence d'écritures distincte de zéro, contrôle équilibre et tenant. Aucun état de synthèse réglementaire, aucun lettrage, aucun calcul fiscal ni mutation. Les mappings CGNC et les règles de présentation restent à valider ; SQL et recette réelle non exécutés.
+
+## C — Préparation du lettrage sur lignes postées
+Raccordement de Lettrage à la consultation GET par période exacte, tenant et rôle Business admin/reviewer, FORCE RLS et refus des droits excessifs, pagination 50. Centimes textuels exacts ; distinction contrepassation ; aucun identifiant personnel, aucun rapprochement automatique. Le schéma actuel ne prouve ni le compte auxiliaire tiers ni les allocations : état ND explicite. Restant : référentiel auxiliaire approuvé, propositions manuelles, allocations persistées avec contrôle concurrence, validations et recette réelle. Aucun changement de privilèges SQL ni activation.
+
+Suite locale : 284/284 suites et contrôle KPI réussis. Scan ciblé : 0 signal.

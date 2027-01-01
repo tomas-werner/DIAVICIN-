@@ -951,3 +951,6 @@ Prochain ERP-07 : audit RH/paie DIAVICIN, droits spécialisés, confidentialité
 Audit des vues et refus route générique ; contrat habilitations spécialisées par salarié, sans override admin, rapprochement des composants paie approuvés et congés/calendrier validés. Preuve : `tests/erp07-hr.test.js`, suite 263/263. Restent rôles RH/DAF, règles CNSS/AMO/IR expertes, confidentialité durable, DB et Preview. Voir `docs/ERP-07-rh-paie-confidentialite.md`.
 
 Prochain ERP-08A/COL-02 : retest OpenAlex au plus une fois si éligible, Crossref métadonnées publiques, qualification FREE et licences ; aucune clé ni contournement de quota.
+
+### INT-02C — Finance / Lettrage
+Travaux : exploiter la lecture tenant des lignes du ledger par période et les droits déjà disponibles ; afficher centimes exacts et statut ND, sans proposer d'allocation par simple égalité de montants. Tester refus rôle/périmètre/période et droits excessifs, SQL embarqué, test UI statique et non-régression. Restant : modèle auxiliaire, allocations, validation humaine et preuve distante.

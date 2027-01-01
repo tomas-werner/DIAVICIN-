@@ -406,3 +406,6 @@ Contrat local restitution snapshots par périmètre, habilitations lecture/expor
 
 ### ERP-07 — RH/paie DIAVICIN
 Audit des vues et refus route générique ; contrat habilitations spécialisées par salarié, sans override admin, rapprochement des composants paie approuvés et congés/calendrier validés. Preuve : `tests/erp07-hr.test.js`, suite 263/263. Restent rôles RH/DAF, règles CNSS/AMO/IR expertes, confidentialité durable, DB et Preview. Voir `docs/ERP-07-rh-paie-confidentialite.md`.
+
+### INT-02C — Finance / Lettrage
+Consultation partielle par période des lignes postées, tenant, droits lecture seule, montants exacts, état ND sans allocation ni rapprochement certifié. SQL embarqué et test ciblé réussis ; preuve serveur, auxiliaires et validation métier restent ouverts. Voir docs/INT-02-integration-finance.md.

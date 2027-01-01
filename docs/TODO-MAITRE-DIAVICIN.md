@@ -368,3 +368,6 @@ INT-01D 04e2076951d3 confirmé. Sélection explicite de lot validé non revendiq
 
 ### 8.15 INT-01F — édition des réservations
 INT-01E 9dba85cf48af confirmé. Édition 119/119 génériques, champs canoniques immuables côté client et serveur. 119 contrats raccordés en code avec contrôles synthétiques ; 273/273 suites locales et contrôle KPI réussis. Preuves DB, 54 spécialisés, 115 historiques, recette navigateur et P0 restent ouverts. Production NO-GO.
+
+### 8.16 INT-02A — consultation finance
+INT-01F 0d35f0fad3f5 confirmé. Quatre vues comptables spécialisées en lecture seule UI/API, contrôle RLS/permissions et migration SELECT préparée non exécutée. 274/274 suites locales et contrôle KPI réussis. Aucun posting ni clôture ni activation. 119 génériques intégrés ; 4 spécialisées en consultation partielle, 54 spécialisées restent à achever et 115 historiques à qualifier. Voir [INT-02](INT-02-integration-finance.md). Production NO-GO.

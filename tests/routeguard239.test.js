@@ -5,7 +5,7 @@ a.equal(guardRoute(editor,'POST','/api/cloudinary/sign',{company:'A'}).allowed,t
 a.equal(guardRoute(editor,'POST','/api/cloudinary/sign',{company:'B'}).reason,'societe_refusee');
 a.equal(guardRoute(editor,'PUT','/api/records').reason,'route_inconnue');
 a.equal(guardRoute({role:'viewer',product:'business'},'POST','/api/records').allowed,false);
-a.equal(Object.keys(ROUTES).length,10);
+a.equal(Object.keys(ROUTES).length,11);
 a.equal(guardRoute(editor,'PATCH','/api/records').allowed,true);
 a.equal(guardRoute({role:'viewer',product:'business'},'PATCH','/api/records').allowed,false);
 console.log('routeguard239 OK');

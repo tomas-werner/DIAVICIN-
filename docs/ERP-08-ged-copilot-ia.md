@@ -13,3 +13,6 @@ Tests fictifs : droits absents/admin sans grant, tenant différent, document ré
 
 ## Restant
 Cloudinary FREE/preset, vérification type intégrale (en-tête seulement ici), analyse antivirus réelle, intent/versions/quarantaine et audit transactionnels, rétention/restauration, OCR multipage réel, intégration UI/DB. Muse : politique et budget fournisseur vérifiés, modèle/version, évaluation fictive distincte pertinence du contexte/fidélité/pertinence réponse, revue injection, permissions et journal ; aucun modèle facturable ni outil mutation. Voir COL-02 pour les sources et quotas. 13 portes ouvertes, Production NO-GO. Postman arrêté.
+
+## INT-08A — Consultation des métadonnées GED
+Documents et Validation OCR : agrégats de rattachement et états OCR enregistrés, sans identifiants/document/contenu/bouton de validation. Migration SELECT par colonnes, flag dédié inactif, aucun appel Cloudinary ou IA. Preuve de fichier, version, scan, extraction et validation humaine toujours distincte et ND.

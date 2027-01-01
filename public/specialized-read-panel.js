@@ -2,6 +2,8 @@
  const $=id=>document.getElementById(id);
  const memberMode={domain:'admin',view:'members',title:'Membres et rôles — agrégats sans identités',fields:['label','member_count','permissions'],labels:['Rôle','Adhésions','Permissions déclarées']};
  const modes={
+ 'ged|Documents':{domain:'ged',view:'documents',title:'Registre GED — compteurs de rattachement sans fichier',fields:['attachment_state','document_count','review_status'],labels:['Rattachement','Documents','Contrôle']},
+ 'ged|Validation OCR':{domain:'ged',view:'ocr_review',title:'Statuts OCR enregistrés — aucune validation depuis cette vue',fields:['ocr_status','document_count','review_status'],labels:['Statut enregistré','Documents','Contrôle']},
  'admin|Utilisateurs':memberMode,
  'admin|Rôles & permissions':memberMode,
  'admin|Sociétés / dossiers':{domain:'admin',view:'company',title:'Société de la session (Business uniquement)',fields:['company_name','created_at'],labels:['Société','Création']},

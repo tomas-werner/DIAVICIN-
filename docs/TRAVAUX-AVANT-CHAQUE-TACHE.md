@@ -963,3 +963,6 @@ Travaux : compter les états canoniques par titre et programme, signaler revendi
 
 ### INT-06B — RH / Paie
 Travaux : scopes par action pour congés et préparation paie, sans données individuelles ; tester refus du produit portail, actions hors périmètre, doublons, dernière version révoquée, isolation tenant. Restant : dossiers canoniques et validation métier/confidentielle.
+
+### INT-08A — GED/OCR
+Travaux : agrégats de métadonnées sans fichiers, migration SELECT colonnes limitée, refus produit/rôle, RLS tenant A/B, aucun OCR validé automatiquement. Restant : stockage privé, scan, preuves documentaires et revue humaine.

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {specializedRead,domainConfig} from '../api/_lib/specialized-read.js';
+const id='11111111-1111-4111-8111-111111111111',u={companyId:id,userId:id,role:'reviewer',product:'business'};
+const fake=(rows,n=1,unsafe=false)=>({query:async(sql,p)=>{if(sql.includes('pg_class'))return{rows:[{n}]};if(sql.includes('bool_or'))return{rows:[{unsafe}]};assert.match(sql,/company_id=\$1/);assert.deepEqual(p,[id,50,0]);return{rows};}});
+const q=view=>({domain:'ged',view});
+assert.equal(domainConfig('ged').flag,'DIAVICIN_GED_READ_PREVIEW_ENABLED');
+const x=await specializedRead(fake([{ocr_status:'a_verifier',document_count:1,public_id:'NON EXPOSE'}]),u,q('ocr_review'));assert.deepEqual(x.rows,[{ocr_status:'a_verifier',document_count:1,review_status:'Métadonnées uniquement — preuve documentaire ND'}]);
+await assert.rejects(specializedRead(fake([{ocr_status:'bad',document_count:1}]),u,q('ocr_review')),/ged_agregat_incoherent/);
+await assert.rejects(specializedRead(fake([{attachment_state:'rattache',document_count:0}]),u,q('documents')),/ged_agregat_incoherent/);
+await assert.rejects(specializedRead(fake([],0),u,q('documents')),/rls_specialisee_non_prouvee/);
+await assert.rejects(specializedRead(fake([],1,true),u,q('documents')),/droits_specialises_excessifs/);
+await assert.rejects(specializedRead(fake([]),{...u,product:'portal'},q('documents')),/lecture_specialisee_refusee/);
+const sql=fs.readFileSync(new URL('../db/int08a-ged-read-preview.sql',import.meta.url),'utf8');assert.match(sql,/grant select\(company_id,record_id,ocr_status\)/);assert.doesNotMatch(sql,/grant\s+(insert|update|delete|all)/i);assert.doesNotMatch(sql,/public_id|sha256/);
+console.log('INT-08A GED : métadonnées agrégées, RLS, aucune validation ni accès fichier OK');

@@ -63,12 +63,16 @@ const auditActions=Object.freeze(['record.create','record.update','record.submit
 const auditViews=Object.freeze({
  actions:`select action,count(*)::int as event_count from public.audit_events where company_id=$1 group by action order by action limit $2 offset $3`
 });
+const gedViews=Object.freeze({
+ documents:`select case when record_id is null then 'non_rattache' else 'rattache' end as attachment_state,count(*)::int as document_count from public.documents where company_id=$1 group by attachment_state order by attachment_state limit $2 offset $3`,
+ ocr_review:`select ocr_status,count(*)::int as document_count from public.documents where company_id=$1 group by ocr_status order by ocr_status limit $2 offset $3`
+});
 const workflowViews=Object.freeze({
  approvals:`select r.module,r.form,count(*)::int as pending_count from public.records r
  where r.company_id=$1 and r.status='En attente validation' and exists(select 1 from jsonb_to_recordset($4::jsonb) as allowed(module text,form text) where allowed.module=r.module and allowed.form=r.form)
  group by r.module,r.form order by r.module,r.form limit $2 offset $3`
 });
-const domains=Object.freeze({master:{tables:['trade_parties','trade_items','trade_tariffs'],views:masterViews,flag:'DIAVICIN_MASTER_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},property:{tables:['imm_land','imm_program','imm_building','imm_level','imm_unit'],views:propertyViews,flag:'DIAVICIN_PROPERTY_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},bi:{tables:['bi_kpi_bindings'],views:biViews,flag:'DIAVICIN_BI_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},hr:{tables:['hr_access_grants'],views:hrViews,flag:'DIAVICIN_HR_SCOPE_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},admin:{tables:['companies','memberships'],views:adminViews,flag:'DIAVICIN_ADMIN_READ_PREVIEW_ENABLED',roles:['admin']},audit:{tables:['audit_events'],views:auditViews,flag:'DIAVICIN_ADMIN_AUDIT_READ_PREVIEW_ENABLED',roles:['admin'],appendOnlyBase:true},workflow:{tables:['records'],views:workflowViews,flag:'DIAVICIN_WORKFLOW_READ_PREVIEW_ENABLED',roles:['admin','reviewer'],existingMutableBase:true}});
+const domains=Object.freeze({ged:{tables:['documents'],views:gedViews,flag:'DIAVICIN_GED_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},master:{tables:['trade_parties','trade_items','trade_tariffs'],views:masterViews,flag:'DIAVICIN_MASTER_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},property:{tables:['imm_land','imm_program','imm_building','imm_level','imm_unit'],views:propertyViews,flag:'DIAVICIN_PROPERTY_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},bi:{tables:['bi_kpi_bindings'],views:biViews,flag:'DIAVICIN_BI_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},hr:{tables:['hr_access_grants'],views:hrViews,flag:'DIAVICIN_HR_SCOPE_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},admin:{tables:['companies','memberships'],views:adminViews,flag:'DIAVICIN_ADMIN_READ_PREVIEW_ENABLED',roles:['admin']},audit:{tables:['audit_events'],views:auditViews,flag:'DIAVICIN_ADMIN_AUDIT_READ_PREVIEW_ENABLED',roles:['admin'],appendOnlyBase:true},workflow:{tables:['records'],views:workflowViews,flag:'DIAVICIN_WORKFLOW_READ_PREVIEW_ENABLED',roles:['admin','reviewer'],existingMutableBase:true}});
 export function domainConfig(domain){return typeof domain==='string'&&Object.hasOwn(domains,domain)?domains[domain]:null;}
 export function specializedReader(user,domain){const d=domainConfig(domain);return Boolean(d&&user?.product==='business'&&d.roles.includes(user.role)&&can(user.role,'read')&&validUuid(user.companyId)&&validUuid(user.userId));}
 export async function specializedRead(client,user,query={}){
@@ -89,6 +93,11 @@ export async function specializedRead(client,user,query={}){
  if(domain==='admin'&&view==='members')params.push(Object.keys(ROLES));
  if(domain==='workflow')params.push(JSON.stringify(Object.entries(RECORD_FORMS).flatMap(([module,forms])=>forms.filter(form=>allowedForm(module,form)).map(form=>({module,form})))));
  const result=await client.query(d.views[view],params);
+ if(domain==='ged'){
+  const key=view==='documents'?'attachment_state':'ocr_status',states=view==='documents'?['rattache','non_rattache']:['a_verifier','approuve','rejete'];
+  if(result.rows.length>states.length||new Set(result.rows.map(r=>r[key])).size!==result.rows.length||result.rows.some(r=>!states.includes(r[key])||!Number.isSafeInteger(r.document_count)||r.document_count<1))throw new DbError('ged_agregat_incoherent');
+  return {domain,view,offset,readOnly:true,rows:result.rows.map(r=>({[key]:r[key],document_count:r.document_count,review_status:'Métadonnées uniquement — preuve documentaire ND'}))};
+ }
  if(domain==='property'&&view==='availability'){
   if(result.rows.length>50||result.rows.some(r=>typeof r.title_ref!=='string'||!r.title_ref.trim()||typeof r.program_code!=='string'||!r.program_code.trim()||!['draft','available','reserved','vefa','sold','unavailable'].includes(r.availability)||!Number.isSafeInteger(r.unit_count)||r.unit_count<1||![r.claims_present,r.sources_to_review].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=r.unit_count)))throw new DbError('disponibilites_incoherentes');
   return {domain,view,offset,readOnly:true,rows:result.rows.map(({title_ref,program_code,availability,unit_count,claims_present,sources_to_review})=>({title_ref,program_code,availability,unit_count,claims_present,sources_to_review,decision_status:'ND — disponibilité opérationnelle non prouvée'}))};

@@ -410,3 +410,6 @@ Consultation complémentaire Disponibilités avec agrégats et anomalies de sour
 
 ### INT-06B — RH/Paie (01/01/2027)
 Habilitations propres Congés & absences et Éléments de paie ; 15 consultations partielles, 4 habilitations seules, 35 non raccordés, 0 preuve métier complète. 13 P0 ouvertes.
+
+### INT-08A — GED (01/01/2027)
+Deux consultations agrégées de métadonnées uniquement ; 17 consultations partielles, 4 habilitations seules, 33 non raccordés, 0 preuve métier complète. Cloudinary non sollicité, migration distante non exécutée, 13 P0 ouvertes.

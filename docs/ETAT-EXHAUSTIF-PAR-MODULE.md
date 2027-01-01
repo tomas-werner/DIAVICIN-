@@ -418,3 +418,6 @@ Lecture spécialisée complémentaire d'un formulaire générique, par titre/pro
 
 ### INT-06B — RH/Paie
 Deux contrôles d'habilitations propres par action, aucune donnée de dossier ni paie. Compteurs de la matrice spécialisés : 15 consultations partielles, 4 habilitations seules, 35 non raccordés. Voir docs/INT-06-integration-rh.md.
+
+### INT-08A — GED/OCR
+Deux consultations de métadonnées ; migration de lecture préparée, test SQL embarqué A/B avec fixtures. Aucune lecture de fichier ni validation humaine attestée. Voir docs/ERP-08-ged-copilot-ia.md.

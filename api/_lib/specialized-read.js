@@ -33,7 +33,14 @@ const biViews=Object.freeze({
  select codes.code,coalesce(counts.scope_count,0) as scope_count,coalesce(counts.approved_current,0) as approved_current,coalesce(counts.stale_dictionary,0) as stale_dictionary
  from codes left join counts on counts.kpi_code=codes.code order by codes.ordinality limit $2 offset $3`
 });
-const domains=Object.freeze({master:{tables:['trade_parties','trade_items','trade_tariffs'],views:masterViews,flag:'DIAVICIN_MASTER_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},property:{tables:['imm_land','imm_program','imm_building','imm_level','imm_unit'],views:propertyViews,flag:'DIAVICIN_PROPERTY_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},bi:{tables:['bi_kpi_bindings'],views:biViews,flag:'DIAVICIN_BI_READ_PREVIEW_ENABLED',roles:['admin','reviewer']}});
+const hrActions=Object.freeze({employee_read:'read',leave_review:'approve',payroll_prepare:'create',payroll_approve:'approve',payroll_read:'read',payroll_export:'export',payroll_aggregate:'read'});
+const hrViews=Object.freeze({
+ scope:`with latest as (select distinct on(action,employee_id) action,employee_id,version,status,active,valid_from,valid_to from public.hr_access_grants
+ where company_id=$1 and subject_id=$4 order by action,employee_id,version desc),
+ counts as (select action,count(*) filter(where status='Validé' and active and current_date between valid_from and valid_to)::int as active_count from latest group by action)
+ select a.action,coalesce(c.active_count,0) as active_count from unnest($5::text[]) as a(action) left join counts c on c.action=a.action order by a.action limit $2 offset $3`
+});
+const domains=Object.freeze({master:{tables:['trade_parties','trade_items','trade_tariffs'],views:masterViews,flag:'DIAVICIN_MASTER_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},property:{tables:['imm_land','imm_program','imm_building','imm_level','imm_unit'],views:propertyViews,flag:'DIAVICIN_PROPERTY_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},bi:{tables:['bi_kpi_bindings'],views:biViews,flag:'DIAVICIN_BI_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},hr:{tables:['hr_access_grants'],views:hrViews,flag:'DIAVICIN_HR_SCOPE_READ_PREVIEW_ENABLED',roles:['admin','reviewer']}});
 export function domainConfig(domain){return typeof domain==='string'&&Object.hasOwn(domains,domain)?domains[domain]:null;}
 export function specializedReader(user,domain){const d=domainConfig(domain);return Boolean(d&&user?.product==='business'&&d.roles.includes(user.role)&&can(user.role,'read')&&validUuid(user.companyId)&&validUuid(user.userId));}
 export async function specializedRead(client,user,query={}){
@@ -46,7 +53,12 @@ export async function specializedRead(client,user,query={}){
  if(rights.rows[0]?.unsafe!==false)throw new DbError('droits_specialises_excessifs');
  const params=[user.companyId,50,offset];
  if(domain==='bi')params.push(KPI_CONTRACT_ROWS.map(r=>r[0]),KPI_DICTIONARY_VERSION,KPI_DICTIONARY_SHA256);
+ if(domain==='hr')params.push(user.userId,Object.keys(hrActions).filter(a=>can(user.role,hrActions[a])));
  const result=await client.query(d.views[view],params);
+ if(domain==='hr'){
+  if(result.rows.some(r=>!Object.hasOwn(hrActions,r.action)||!can(user.role,hrActions[r.action])||!Number.isSafeInteger(r.active_count)||r.active_count<0))throw new DbError('habilitation_incoherente');
+  return {domain,view,offset,readOnly:true,rows:result.rows.map(r=>({action:r.action,active_count:r.active_count,status:'Vérification dédiée nécessaire'}))};
+ }
  if(domain==='bi'){
   const definitions=new Map(KPI_CONTRACT_ROWS.map(r=>[r[0],r]));
   if(result.rows.some(r=>!definitions.has(r.code)||![r.scope_count,r.approved_current,r.stale_dictionary].every(n=>Number.isSafeInteger(n)&&n>=0)||r.approved_current+r.stale_dictionary>r.scope_count))throw new DbError('mapping_incoherent');

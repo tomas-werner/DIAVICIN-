@@ -383,3 +383,6 @@ INT-03A 0ad287b703df confirmé. Quatre vues de lecture du graphe ERP-05A, statut
 
 ### 8.20 INT-05A — registre mappings KPI
 INT-04A b87c0e7af4bb confirmé. Registre versionné et consultation de couverture des 192 codes conservés, statut de mapping distinct de valeur ND, aucune mesure fabriquée. 278/278 suites locales et contrôle KPI réussis. SELECT limité non activé ; 192 mappings métier, extraction, snapshots, habilitations scope et recette restent à prouver. Voir [INT-05](INT-05-integration-bi.md). Production NO-GO.
+
+### 8.21 INT-06A — habilitations RH
+INT-05A 4bf4a15aa418 confirmé. Registre versionné et consultation de ses propres compteurs d'habilitation RH/paie, RLS sujet+tenant, zéro dossier ou bulletin exposé. Migration non exécutée, 279/279 suites locales et contrôle KPI réussis, contrôle par salarié/audit et règles RH/paie restent, aucun formulaire RH spécialisé achevé. Voir [INT-06](INT-06-integration-rh.md). Production NO-GO.

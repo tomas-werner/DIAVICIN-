@@ -430,3 +430,6 @@ Migration 12/12 sur branche fictive, isolation tenant et concurrence SQL prouvé
 
 ### INT-SEC-FIN-OCR
 Durcissement du rôle, chaîne audit et rollback distants, journal équilibré/refus déséquilibre/immutabilité, moteur OCR réel local sur 3 fixtures. Preuves limitées et aucun GO. Voir docs/INT-SEC-FIN-OCR-PREUVES.md.
+
+### INT-REC-01 — Recette locale et P0
+Chromium 1440/390/320 px, six états axe sans violation après deux corrections. Script de déploiement limité à Preview. Revue des 13 P0 dans [les preuves](INT-REC-01-PREUVES-NAVIGATEUR.md) ; 13 ouvertes, validation Preview et humaine requise.

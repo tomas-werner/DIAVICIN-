@@ -33,7 +33,7 @@ main,.workspace-grid{overflow-wrap:anywhere}
 .navgroup[open] summary::before{transform:rotate(90deg)}
 .navgroup summary small{margin-left:auto;color:#53636e;font-weight:600}
 .navitems{padding:0 0 6px 12px}
-#nav button[data-id]{display:flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:normal;overflow-wrap:anywhere}
+#nav button[data-id]{color:#17202a;display:flex;flex-direction:column;align-items:flex-start;gap:3px;white-space:normal;overflow-wrap:anywhere}
 #nav button small{color:#53636e;opacity:1;font-size:.73rem}
 #nav button[aria-current="page"]{box-shadow:inset 3px 0 #087f73}
 .chips button{max-width:100%;white-space:normal;text-align:left}

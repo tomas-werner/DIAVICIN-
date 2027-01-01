@@ -2,6 +2,7 @@
 Prérequis gratuits : Python Playwright + Chromium installé. Aucun appel réseau distant.
 Usage : python tools/ux-p1-browser-audit.py [dossier-captures]
 CHROMIUM_EXECUTABLE facultatif si navigateur système ; sinon navigateur Playwright.
+DIAVICIN_AXE_PATH facultatif : chemin local axe.min.js, aucun appel distant.
 """
 import functools
 import http.server
@@ -66,6 +67,10 @@ try:
             assert m["exampleContrast"] >= 4.5 and m["borderContrast"] >= 3, m
             assert m["documentWidth"] <= width and m["tableWidth"] <= m["tableWrapper"] + 1, m
             assert m["tableMinWidth"] == "0px" and m["primaryBeforeSecondary"], m
+            axe_path = os.environ.get("DIAVICIN_AXE_PATH")
+            if axe_path:
+                page.add_script_tag(path=axe_path)
+                m["axePage"] = page.evaluate("""async () => (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))""")
             page.screenshot(path=str(output / (name + ".png")))
             if width <= 820:
                 page.locator("#navPanel > summary").click()
@@ -85,11 +90,15 @@ try:
                       dialogWidth:d.getBoundingClientRect().width};
             }""")
             assert m["dialog"]["saveVisible"], m
+            if axe_path:
+                m["axeDialog"] = page.evaluate("""async () => (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))""")
             page.screenshot(path=str(output / (name + "-dialog.png")))
             page.locator('#entryForm button[value="cancel"]').click()
             assert not page.locator("#dlg").is_visible()
             assert page.locator("#rows tr.example").count() == 1
             assert not errors, errors
+            if axe_path:
+                assert not m["axePage"] and not m["axeDialog"], m
             print(json.dumps(m,ensure_ascii=False))
             page.close()
         browser.close()

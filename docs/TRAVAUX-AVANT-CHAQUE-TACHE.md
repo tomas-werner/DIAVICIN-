@@ -975,3 +975,6 @@ Travaux : cible dédiée FREE, branche vierge, exécuter les migrations versionn
 
 ### INT-SEC-FIN-OCR
 Travaux : aligner le contrôle de rôle runtime sur la migration, protéger la précision de la chaîne, prouver commit/rollback audit SQL et ledger équilibré/immutabilité sur branche fictive, moteur OCR local. Restant authentification/MFA, ancrage, politiques métier et GED réelle.
+
+### INT-REC-01 — Recette locale et P0
+Chromium 1440/390/320 px, six états axe sans violation après deux corrections. Script de déploiement limité à Preview. Revue des 13 P0 dans [les preuves](INT-REC-01-PREUVES-NAVIGATEUR.md) ; 13 ouvertes, validation Preview et humaine requise.

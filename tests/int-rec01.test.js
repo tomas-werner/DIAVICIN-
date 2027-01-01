@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {spawnSync} from 'node:child_process';
+const html=fs.readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+const css=fs.readFileSync(new URL('../public/style.css',import.meta.url),'utf8');
+assert.match(html,/<select id="statusFilter" aria-label="Filtrer par statut">/);
+assert.match(css,/#nav button\[data-id\]\{color:#17202a;/);
+const script=fs.readFileSync(new URL('../tools/deploy-vercel.mjs',import.meta.url),'utf8');
+assert.match(script,/target:'preview'/);
+assert.doesNotMatch(script,/target:\s*['"]production['"]/);
+assert.match(script,/DIAVICIN_DEPLOY_PREVIEW/);
+const result=spawnSync(process.execPath,[new URL('../tools/deploy-vercel.mjs',import.meta.url).pathname],{env:{...process.env,DIAVICIN_DEPLOY_PREVIEW:'0'},encoding:'utf8'});
+assert.notEqual(result.status,0);assert.match(result.stderr,/Preview uniquement/);
+console.log('INT-REC-01 : nom accessible, contraste navigation, déploiement Preview fail-closed OK');

@@ -422,3 +422,6 @@ Voir [preuve PostgreSQL](INT-DB-01-PREUVE-POSTGRESQL.md). Neon FREE dédié, 12 
 
 ### INT-SEC-FIN-OCR — Preuves ciblées
 [Preuves](INT-SEC-FIN-OCR-PREUVES.md) : refus rôle réplication, chaîne et rollback audit distants, écriture équilibrée puis refus différé/immutabilité SQL, trois documents OCR fictifs reconnus. Pas d'auth/MFA distante, de posting métier, de Cloudinary ni de preuve finale. 13 P0 ouvertes.
+
+### INT-REC-01 — Recette locale et P0
+Chromium 1440/390/320 px, six états axe sans violation après deux corrections. Script de déploiement limité à Preview. Revue des 13 P0 dans [les preuves](INT-REC-01-PREUVES-NAVIGATEUR.md) ; 13 ouvertes, validation Preview et humaine requise.

@@ -274,3 +274,61 @@ Contrat local restitution snapshots par périmètre, habilitations lecture/expor
 
 ### ERP-07 — RH/paie DIAVICIN
 Audit des vues et refus route générique ; contrat habilitations spécialisées par salarié, sans override admin, rapprochement des composants paie approuvés et congés/calendrier validés. Preuve : `tests/erp07-hr.test.js`, suite 263/263. Restent rôles RH/DAF, règles CNSS/AMO/IR expertes, confidentialité durable, DB et Preview. Voir `docs/ERP-07-rh-paie-confidentialite.md`.
+
+
+## 8. Plan directeur consolidé — 01/01/2027
+Cette section complète et ne remplace pas les sections historiques. Dernière référence connue ERP-07, 96da26123233, version 4.5.0, 263/263 contrôles rapportés (non réexécutés pour cette mise à jour documentaire). Corpus : registre maître, package.json, référentiel projet v2 du 31/12/2026 et échanges DIAVICIN accessibles. Historique intégral des conversations non garanti.
+
+### 8.1 Décisions et principes
+- Usage interne non commercial, FREE strict, pas de nouvelle dépense ni abonnement. Prioriser utilité, exactitude métier, ergonomie et intégration plutôt que certification commerciale. Respecter les licences applicables et conserver protections minimales des données, sauvegardes, droits et intégrité. Aucun GO réel implicite.
+- Conserver brainstorm, 3 produits, 3 couches, 10 entrées, 9 blocs, fiche 13 rubriques, IMM-01..15/CORE-01..14, 29 modules, 173 formulaires natifs + 115 historiques, 35 postes, 192 KPI à 21 champs. Ne pas supprimer les fonctions historiques sans justification.
+- Autonomie sur décisions réversibles ; une seule question bloquante à la fois. Ne pas inventer taux marocains CGNC/TVA/IS/IR/CNSS/AMO ni règles VEFA. Muse prépare, humain valide ; aucune écriture, paie, paiement ou déclaration automatique.
+- Connecteurs ciblés pour limiter le contexte : GitHub (diffs, fichiers, issues), Context7 (docs), OpenAlex/Crossref (DOI), Firecrawl (si gratuité confirmée), Vercel/Supabase/Sentry si accessibles et pertinents. Pas de secret dans chat. Postman arrêté.
+
+### 8.2 Architecture recommandée (cible progressive, pas état réalisé)
+Stack observée : JavaScript ESM, Node, public/, api/, tests/, tools/, docs/, pg ^8.16.0. Préserver ce socle ; pas de migration Next.js/TypeScript ni microservices sans bénéfice mesuré. Monolithe modulaire, trois espaces Business ERP / Administration SaaS / Portails externes, contrats métier partagés, une source de vérité PostgreSQL (Neon envisagé), identité Supabase ou existante à confirmer, Cloudinary pour documents privés, Vercel FREE pour Preview. Ne pas dupliquer les bases métier. Les rôles réels des fournisseurs doivent être vérifiés.
+Structure cible indicative, à introduire par extraction progressive :
+```
+public/                 # interfaces, navigation, composants, design tokens
+  business/             # ERP interne (cible)
+  administration/       # administration (cible)
+  portals/              # espaces externes (cible)
+  shared/               # UI et composants communs (cible)
+api/                    # routes HTTP et composition serveur
+  _lib/                 # conserver les contrats existants
+  modules/              # cible : immobilier, finance, achats, stock, RH, BI, GED
+  integrations/         # cible : DB, identité, stockage, recherche, IA
+database/               # cible : migrations versionnées, fixtures fictives
+tests/                  # unitaires, contrats, intégration, concurrence, E2E
+tools/                  # générateurs et harness de preuve
+docs/                   # registre maître, ADR, recettes, sources et journal
+```
+Flux : UI → API → cas d'utilisation → règles métier → transactions PostgreSQL ; adaptateurs externes derrière contrats. Chaque table a un propriétaire métier ; FK, versions, idempotence, centimes exacts, audit et contraintes transactionnelles. Reporting transversal en lecture, snapshots datés ; aucune mutation par le moteur BI. Jobs/outbox avec reprise bornée si besoin réel. Module registry et flags distincts des permissions. IA optionnelle avec fournisseurs configurables, limites de coût, validation de sortie, citations et abstention ; RAG seulement après GED et contrôle d'accès. Pas de déplacement massif de fichiers.
+
+### 8.3 Recherche et benchmark par lot
+Candidats à examiner, non homologués ni installés : Odoo (https://github.com/odoo/odoo), ERPNext (https://github.com/frappe/erpnext), Dolibarr (https://github.com/Dolibarr/dolibarr), Frappe HR (https://github.com/frappe/hrms), OpenProject (https://github.com/opf/openproject), Metabase (https://github.com/metabase/metabase), Superset (https://github.com/apache/superset), Paperless-ngx (https://github.com/paperless-ngx/paperless-ngx), Docling (https://github.com/docling-project/docling), TanStack Table, Playwright, AI SDK, LiteLLM, Langfuse, Promptfoo. Examiner code pertinent, issues, PR, tests, versions, coût et compatibilité ; ne pas copier aveuglément.
+Reddit : r/ERP, r/Odoo, r/ExperiencedDevs, r/webdev, r/PostgreSQL, r/Supabase, r/Accounting, r/Construction, r/PropertyManagement, r/LocalLLaMA, r/selfhosted. Extraire problèmes, solutions, limites et contre-exemples ; distinguer témoignages et preuves. Couvrir les fils pertinents, pas promettre une exhaustivité mondiale.
+Science : Parnas DOI 10.1145/361598.361623 ; revue monolithe modulaire DOI 10.3390/fi17110496 ; RAG arXiv:2405.07437 (prépublication à qualifier). Rechercher revues et études originales EVM/SPI/CPI, coûts/délais chantier, trésorerie 13 semaines, BFR, rentabilité immobilière, stocks, prévision, aide multicritère, UX ERP et OCR. Pour chaque méthode : DOI, type de publication, formule, unités, hypothèses, limites, exemple fictif et test. Ne pas présenter ces références initiales comme nouvelles lectures.
+Sites : docs PostgreSQL, Neon, Supabase, Cloudinary, Vercel, Crossref, OpenAlex ; sources marocaines officielles DGI, CNSS, ANCFCC, textes VEFA et CGNC à vérifier selon date et juridiction. Chaque recherche doit produire une décision et un test ou un motif de rejet, avec URL/date et niveau de preuve.
+
+### 8.4 To-do exécutable et feuille de route
+Les détails par module et historique restent dans les sections 1–7. Ordre ajusté pour réduire l'écart entre contrats et usage réel ; travaux indépendants en parallèle logique lorsque DB/Preview bloqués.
+- [x] ROAD-02 : consolider directives, architecture et roadmap dans ce registre (documentation uniquement).
+- [ ] COL-02 / ERP-08A : tester Crossref public, reprise OpenAlex après quota, alternatives bibliographiques autorisées, cache/dédoublonnage DOI, retry borné et registre des sources ; aucune facturation.
+- [ ] ERP-08B / M21 : GED versionnée, empreinte, MIME, OCR multi-pages, revue humaine, classement, recherche, restauration ; intégration Cloudinary sur fixtures.
+- [ ] INT-01 / ERP-01D : DB isolée, driver/lockfile, migrations, 12 preuves réelles, droits, concurrence et restauration ; connecter les 119 contrats génériques préparés, spécialiser les 54 autres et qualifier les 115 historiques. Pas de données réelles.
+- [ ] INT-02 / ERP-02 / M11–14 : journal CGNC, contrepassation, clôture, fiscalité datée, banque/lettrage, trésorerie et séquestres ; rapprochements exacts et validation expert.
+- [ ] INT-03 / ERP-03–04 / M09–10, M24 : tiers/articles/tarifs, ventes/achats, 3-way match, budget/engagement, stock physique FIFO/CMP approuvé, inventaire et concurrence.
+- [ ] INT-04 / ERP-05 / M02–08, M17–20, M28 : foncier, faisabilité, programme/bâtiment/étage/lot, anti-double vente, CRM, VEFA/actes, chantier/Gantt/courbe S, marchés/retenues, livraison/SAV, baux/syndic/patrimoine/HSE ; parcours intégrés et pièces GED.
+- [ ] INT-05 / ERP-06 / M01, M22, M29 : mapper les 192 KPI aux sources, snapshots, ND distinct de zéro, drill-down, budgets/scénarios, marges, EVM, BFR et trois états ; réconciliation et UAT.
+- [ ] INT-06 / ERP-07 / M15–16 : dossiers, congés, temps, paie, règles CNSS/AMO/IR datées approuvées, confidentialité et rapprochement comptable.
+- [ ] INT-07 / M23, M25–27 : administration, rôles, workflows, portails et séparation des trois produits ; usage interne, facturation SaaS non prioritaire.
+- [ ] UX-02 : vérifier UX-P1 sur 1440/390/320, contrastes, clavier, dialogues longs, tableaux mobiles, états vide/erreur/chargement, filtres, recherche et navigation. Réduire doubles saisies ; ne pas changer les règles métier pour le design.
+- [ ] ERP-09A : recette signable 288 formulaires, 10+18 UAT+6 SEC+12 NFR, PR-001..010, tests des parcours transversaux, preuve Preview FREE et lien testable.
+- [ ] ERP-09B : migrations et mappings 162/20, pilote 19/ORO 15 distincts, sauvegardes/restauration, jobs, observabilité, performance, documentation et formation selon besoins.
+- [ ] ERP-09C : clôture des 13 P0 sur preuves réelles et décisions humaines ; GO/NO-GO explicite avant données réelles.
+- [ ] ERP-10 : extensions sectorielles uniquement après pilote et besoin confirmé ; IA avancée, BIM/GIS et automatisations facultatives après socle.
+Jalons : A collecte/GED ; B persistance et premier parcours immobilier complet ; C finance/achats/stock ; D immobilier/services/RH ; E BI et UX ; F recette et pilote. Pas de dates inventées : chaque jalon dépend de preuves et des accès disponibles.
+
+### 8.5 Critères de sortie et suivi
+Avant chaque lot : vérifier main, fichiers concernés, plan et sources ; après : fichiers modifiés, tests réellement exécutés et résultats, commit SHA, push main vérifié, Preview FREE et URL si disponible, reste et blocage. Mettre à jour ce registre sans supprimer l'historique. Ne pas confondre contrat local, intégration, recette et production. Bloqueurs connus : accès Preview Vercel personnel, DB isolée et secrets saisis hors chat, règles métier expertes, OpenAlex 429, navigateur de recette. Les 263/263 sont historiques ; ROAD-02 ne prétend pas avoir exécuté les tests ni déployé. 

@@ -5,3 +5,6 @@ node_modules/
 *.log
 
 tools/.deploy-state.json
+
+# Assets OCR générés depuis package-lock.json à la construction.
+public/vendor/ocr/

@@ -5,11 +5,11 @@ const isRecord=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));
 const load=()=>{try{const v=JSON.parse(localStorage.getItem(key())||'[]');return Array.isArray(v)?v.filter(isRecord):[]}catch{return[]}},save=v=>localStorage.setItem(key(),JSON.stringify(v));
 const audit=(action,detail)=>{const k='diavicin:audit';let a=[];try{const v=JSON.parse(localStorage.getItem(k)||'[]');if(Array.isArray(v))a=v.filter(isRecord)}catch{}a.unshift({action,detail,module:module.id,form,by:window.DIAVICIN_USER?.email||'local',at:new Date().toISOString()});localStorage.setItem(k,JSON.stringify(a.slice(0,500)))};
 const SPECIFIC=[[/lot|résidence|bâtiment|disponibilit/i,['Programme','Bâtiment','Étage','Typologie','Surface m²','Titre foncier','Prix m²']],[/prospect|client|acquéreur|crm/i,['Téléphone','E-mail','Source','Budget déclaré','Consentement']],[/contrat|vefa|acte|notair/i,['Acquéreur','Lot','Notaire','Date signature','Jalon VEFA %']],[/appel de fonds|encaissement|paiement|séquestre/i,['Échéance n°','Mode de paiement','Banque','Référence instrument','Séquestre']],[/chantier|situation|réserve|réception/i,['Marché','Entreprise','Avancement %','Retenue garantie %']],[/achat|commande|fournisseur/i,['Fournisseur','Centre de coût','Budget disponible','Délai livraison']],[/employé|contrat|congé|paie|bulletin/i,['Matricule','Poste','Date embauche','Salaire brut']],[/bail|locataire|loyer/i,['Bien','Locataire','Loyer mensuel','Dépôt garantie']],[/copropri|syndic|assemblée/i,['Copropriété','Tantièmes','Clé de répartition']],[/ticket|sav|intervention/i,['Priorité SAV','Garantie','Intervenant','Délai SLA']],[/document|ocr|ged|signature/i,['Type document','SHA-256','Confiance OCR %','Validation humaine']]];
-const fieldDefsFor=()=>{const defs=new Map();
+const fieldDefsFor=(targetModule=module,targetForm=form)=>{const defs=new Map();
  const add=(name,type,options)=>{if(!defs.has(name))defs.set(name,{name,type:type||'text',options})};
  for(const f of C.fields)add(f,f==='Statut'?'select':f==='Priorité'?'select':f==='Devise'?'select':f==='Notes'?'textarea':(f.includes('Date')||f==='Échéance')?'date':/Montant|TVA/.test(f)?'number':'text',f==='Statut'?C.statuses:f==='Priorité'?['Critique','Haute','Normale','Basse']:f==='Devise'?['MAD','EUR','USD']:undefined);
- for(const [n,t,o] of (window.DIAVICIN_FORMDEFS?.[module.id]||[]))add(n,t,o);
- for(const f of SPECIFIC.filter(([re])=>re.test(form+' '+module.name)).flatMap(([,f])=>f))add(f,/Montant|Surface|Prix|Budget|Salaire|Loyer|Dépôt|Avancement|Retenue|Jalon|Confiance/.test(f)?'number':f==='E-mail'?'email':'text');
+ for(const [n,t,o] of (window.DIAVICIN_FORMDEFS?.[targetModule.id]||[]))add(n,t,o);
+ for(const f of SPECIFIC.filter(([re])=>re.test(targetForm+' '+targetModule.name)).flatMap(([,f])=>f))add(f,/Montant|Surface|Prix|Budget|Salaire|Loyer|Dépôt|Avancement|Retenue|Jalon|Confiance/.test(f)?'number':f==='E-mail'?'email':'text');
  return [...defs.values()]};
 const fieldsFor=()=>fieldDefsFor().map(d=>d.name);
 const TRANSITIONS={submit:['Brouillon','Rejeté'],approve:['En attente validation'],reject:['En attente validation'],return:['En attente validation','Rejeté'],close:['Validé'],cancel:['Brouillon','En cours','En attente validation','Validé']};
@@ -118,22 +118,99 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();
 $('logoutBtn').onclick=async()=>{await fetch('/api/auth/logout',{method:'POST'});refreshSession();};
 refreshSession();
 
-// --- OCR DIAVICIN (lot 5) ---
-let ocrExtracted=null;
-$('ocrFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
-  let sha='nd';try{const buf=await f.arrayBuffer();const h=await crypto.subtle.digest('SHA-256',buf);sha=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch{}
-  $('ocrMeta').textContent='Fichier : '+f.name+' · '+(f.size/1024).toFixed(1)+' Ko · SHA-256 : '+sha.slice(0,16)+'… · non envoyé au serveur';
-  if(f.type.startsWith('text/'))$('ocrText').value=await f.text();
-  audit('ocr_file',f.name);});
-$('ocrAnalyze').onclick=()=>{ocrExtracted=DIAVICIN_OCR.extract($('ocrText').value);
-  const rows=Object.entries(ocrExtracted.fields).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td><td>${ocrExtracted.confidence[k]} %</td></tr>`).join('');
-  $('ocrResult').innerHTML=(rows?`<div class="tablewrap"><table><thead><tr><th>Champ</th><th>Valeur extraite</th><th>Confiance</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="hint">Aucun champ détecté.</p>')
-   +`<p class="hint">Confiance globale : ${ocrExtracted.overall} %${ocrExtracted.critical.length?' · champs critiques à relire : '+esc(ocrExtracted.critical.join(', ')):''}${ocrExtracted.warnings.length?' · '+esc(ocrExtracted.warnings.join(' · ')):''}</p>`;
-  $('ocrApprove').disabled=!Object.keys(ocrExtracted.fields).length;audit('ocr_analyze',ocrExtracted.overall+'%');};
-$('ocrCancel').onclick=()=>{ocrExtracted=null;$('ocrText').value='';$('ocrFile').value='';$('ocrMeta').textContent='';$('ocrResult').innerHTML='';$('ocrApprove').disabled=true;audit('ocr_cancel','');};
-$('ocrApprove').onclick=()=>{if(!ocrExtracted)return;openDialog(-1);
-  for(const [k,v] of Object.entries(ocrExtracted.fields)){const el=document.querySelector(`#fields [name="${CSS.escape(k)}"]`);if(el)el.value=v;}
-  audit('ocr_approve_prefill',form);};
+// --- OCR DIAVICIN : lecture locale, destination explicite, revue avant écriture ---
+let ocrExtracted=null,ocrSuggestion=null,ocrGeneration=0,ocrController=null,ocrPinned=false,ocrBusy=false;
+const ocrTarget=()=>{
+ const m=C.modules.find(x=>x.id===$('ocrModule').value);
+ const f=$('ocrForm').value;
+ return m&&m.forms.includes(f)?{m,f}:null;
+};
+function ocrSelectTarget(m,f){
+ $('ocrModule').value=m.id;
+ $('ocrForm').innerHTML=m.forms.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+ $('ocrForm').value=m.forms.includes(f)?f:m.forms[0];
+}
+$('ocrModule').innerHTML=C.modules.map(m=>'<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>').join('');
+ocrSelectTarget(module,form);
+function ocrShowMapping(){
+ const target=ocrTarget();$('ocrApprove').disabled=true;
+ if(!ocrExtracted||!target){$('ocrResult').innerHTML='';return;}
+ const result=DIAVICIN_OCR.mapFields(ocrExtracted,fieldDefsFor(target.m,target.f));
+ const rows=result.mapped.map(x=>'<tr><td>'+esc(x.source)+'</td><td>'+esc(x.target)+'</td><td>'+esc(x.value)+'</td><td>'+esc(x.confidence??'—')+'</td></tr>').join('');
+ const skipped=result.unmapped.map(x=>'<li>'+esc(x.source)+' — '+esc(x.reason)+'</li>').join('');
+ $('ocrResult').innerHTML=(rows?'<div class="tablewrap"><table><thead><tr><th>Reconnu</th><th>Champ dédié</th><th>Valeur proposée</th><th>Indice</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="hint">Aucune correspondance exploitable.</p>')
+ +(skipped?'<p class="hint">Non transférés :</p><ul>'+skipped+'</ul>':'')
+ +(ocrExtracted.warnings.length?'<p class="hint">'+esc(ocrExtracted.warnings.join(' · '))+'</p>':'')
+ +'<p class="hint">'+result.mapped.length+' champ(s) à vérifier dans '+esc(target.m.name)+' / '+esc(target.f)+'. Indices indicatifs, pas une validation.</p>';
+ $('ocrApprove').disabled=!result.mapped.length||ocrBusy;
+}
+function ocrAnalyse(text){
+ ocrExtracted=DIAVICIN_OCR.extract(text);for(const k of Object.keys(ocrExtracted.fields))ocrExtracted.fields[k]=DIAVICIN_OCR.redactCin(ocrExtracted.fields[k]);ocrSuggestion=DIAVICIN_OCR.suggestTarget(text,C);
+ $('ocrText').value=DIAVICIN_OCR.redactCin(text);
+ // Seulement depuis l'espace GED : proposer une destination plus spécifique, modifiable.
+ const target=ocrTarget();
+ if(!ocrPinned&&target?.m.id==='ged'&&ocrSuggestion){
+  const found=C.modules.find(m=>m.id===ocrSuggestion.moduleId);
+  if(found)ocrSelectTarget(found,ocrSuggestion.form);
+ }
+ $('ocrSuggestion').textContent=ocrSuggestion?'Destination proposée : '+(C.modules.find(m=>m.id===ocrSuggestion.moduleId)?.name||'')+' / '+ocrSuggestion.form+' (à confirmer)':'';
+ $('ocrUseSuggestion').disabled=!ocrSuggestion;
+ ocrShowMapping();
+}
+function ocrReset(){
+ ocrGeneration++;ocrController?.abort();ocrController=null;ocrBusy=false;
+ ocrExtracted=null;ocrSuggestion=null;$('ocrText').value='';$('ocrFile').value='';
+ $('ocrMeta').textContent='';$('ocrResult').innerHTML='';$('ocrSuggestion').textContent='';
+ $('ocrUseSuggestion').disabled=true;$('ocrApprove').disabled=true;$('ocrFile').disabled=false;$('ocrAnalyze').disabled=false;
+}
+$('ocrModule').onchange=()=>{ocrPinned=true;const m=C.modules.find(x=>x.id===$('ocrModule').value);if(m)ocrSelectTarget(m,m.forms[0]);ocrShowMapping();};
+$('ocrForm').onchange=()=>{ocrPinned=true;ocrShowMapping();};
+$('ocrUseCurrent').onclick=()=>{ocrPinned=true;ocrSelectTarget(module,form);ocrShowMapping();};
+$('ocrUseSuggestion').onclick=()=>{if(!ocrSuggestion)return;const m=C.modules.find(x=>x.id===ocrSuggestion.moduleId);if(m){ocrPinned=true;ocrSelectTarget(m,ocrSuggestion.form);ocrShowMapping();}};
+$('ocrText').oninput=()=>{ocrExtracted=null;ocrSuggestion=null;$('ocrUseSuggestion').disabled=true;$('ocrSuggestion').textContent='';ocrShowMapping();};
+$('ocrFile').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ ocrReset();const run=ocrGeneration;const controller=new AbortController();ocrController=controller;ocrBusy=true;
+ $('ocrFile').disabled=true;$('ocrAnalyze').disabled=true;
+ if(!ocrPinned)ocrSelectTarget(module,form);
+ $('ocrMeta').textContent='Lecture locale en cours…';
+ const timer=setTimeout(()=>controller.abort(),120000);
+ const aborted=new Promise((_,reject)=>controller.signal.addEventListener('abort',()=>reject(Object.assign(new Error('annule'),{code:'annule'})),{once:true}));
+ try{
+  const result=await Promise.race([DIAVICIN_OCR_FILE.scan(f,{language:$('ocrLanguage').value,forceOcr:$('ocrForce').checked,signal:controller.signal,progress:p=>{
+   if(run!==ocrGeneration)return;
+   $('ocrMeta').textContent=p.stage==='pdf'?'Lecture page '+p.page+'/'+p.pages+'…':'OCR local en cours…';
+  }}),aborted]);
+  if(run!==ocrGeneration)return;
+  $('ocrMeta').textContent=result.method+' · '+result.pages+' page(s) · aucun envoi du fichier';
+  ocrAnalyse(result.text);
+ }catch(e){
+  if(run===ocrGeneration){
+   const messages={taille_fichier:'Fichier vide ou supérieur à 15 Mo.',format_refuse:'Format non pris en charge : PDF, JPG, PNG, WebP ou TXT.',trop_de_pages:'PDF supérieur à 10 pages : fractionnez-le.',image_trop_grande:'Image trop grande.',annule:'Lecture interrompue ; réessayez avec un document plus court.',assets_ocr_absents:'Moteur OCR indisponible sur cette version : construction des assets requise.'};
+   $('ocrMeta').textContent=messages[e?.code]||'Lecture impossible. Vérifiez le format ou collez le texte reconnu.';
+  }
+ }finally{
+  clearTimeout(timer);
+  if(run===ocrGeneration){ocrBusy=false;ocrController=null;$('ocrFile').disabled=false;$('ocrAnalyze').disabled=false;ocrShowMapping();}
+ }
+});
+$('ocrAnalyze').onclick=()=>{if(ocrBusy)return;if(!ocrPinned)ocrSelectTarget(module,form);ocrAnalyse($('ocrText').value);};
+$('ocrCancel').onclick=()=>{ocrReset();ocrPinned=false;ocrSelectTarget(module,form);};
+$('ocrApprove').onclick=()=>{
+ if(!ocrExtracted||ocrBusy)return;
+ const target=ocrTarget();if(!target)return;
+ const result=DIAVICIN_OCR.mapFields(ocrExtracted,fieldDefsFor(target.m,target.f));
+ if(!result.mapped.length)return;
+ if(window.DIAVICIN_USER&&!window.DIAVICIN_USER.permissions?.includes('create')){alert('Permission de création refusée.');return;}
+ if($('dlg').open)return;
+ module=target.m;form=target.f;page=0;render();openDialog(-1);
+ const controls=Array.from($('fields').querySelectorAll('[name]'));
+ for(const item of result.mapped){const el=controls.find(c=>c.name===item.target);if(el)el.value=item.value;}
+ const status=controls.find(c=>c.name==='Statut');if(status)status.value='Brouillon';
+ $('dlgSummary').textContent=result.mapped.length+' champ(s) prérempli(s) par OCR · Vérifiez et complétez avant enregistrement du brouillon.';
+ // Ni sauvegarde ni audit du contenu reconnu. La soumission manuelle reste nécessaire.
+ ocrReset();ocrPinned=false;ocrSelectTarget(module,form);
+};
 
 fetch('/api/gates').then(r=>r.json()).then(x=>$('gatesBadge').textContent='Pré-production NO-GO · '+x.ouvertes+' portes ouvertes').catch(()=>$('gatesBadge').textContent='Pré-production NO-GO');
 

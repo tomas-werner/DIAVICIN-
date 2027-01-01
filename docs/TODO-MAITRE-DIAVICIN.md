@@ -347,3 +347,6 @@ COL-02 publié sur main 6d84b06ccae3. GED/OCR et Copilot préparés sous contrat
 
 ### 8.8 ERP-09A/B/C — état courant
 ERP-08 publié sur main a3e934c94793. Plan de recette : 288 formulaires, 2 304 contrôles écran, 46 scénarios, 10 PR, 0 signé. Correction affichage 13 P0 et refus auto-GO même liste vide ; preuve de sauvegarde fictive et dry-run DB ; 266/266 suites + contrôle KPI. Chromium binaire absent ; lockfile pg généré et npm ci/import réussis, aucune connexion PostgreSQL ni Preview. Voir [ERP-09](ERP-09-recette-exploitation-p0.md). ERP-10 différé après pilote, aucun code sectoriel démarré. Prochaine priorité INT-01 (intégration DB/UI) et preuves externes dès accès sécurisé. Production NO-GO.
+
+### 8.9 OCR-01 — scan et préremplissage métier
+Demande Yassine : extraction dès fichier choisi et données associées aux champs dédiés. Lecture locale JPG/PNG/WebP/PDF/TXT (Tesseract/PDF.js), choix cible, alias typés, absence de transfert si références multiples, fiche en Brouillon, aucun enregistrement automatique. Moteurs testés sur image/PDF scanné fictifs, build local et 267/267 suites + contrôle KPI. Restent Preview/navigateur, documents complexes/AR, GED serveur et validation. Voir [OCR-01](OCR-01-scan-pre-remplissage.md). Production NO-GO ; aucune porte fermée.

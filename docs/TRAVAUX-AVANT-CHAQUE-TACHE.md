@@ -972,3 +972,6 @@ Travaux : réconcilier les contrats natifs et matrice spécialisée avec les 115
 
 ### INT-DB-01 — PostgreSQL/RLS
 Travaux : cible dédiée FREE, branche vierge, exécuter les migrations versionnées ; vérifier rôle et FORCE, A/B lecture et refus écriture croisée, unicité concurrente et récupération à un point antérieur. Aucune configuration runtime secrète.
+
+### INT-SEC-FIN-OCR
+Travaux : aligner le contrôle de rôle runtime sur la migration, protéger la précision de la chaîne, prouver commit/rollback audit SQL et ledger équilibré/immutabilité sur branche fictive, moteur OCR local. Restant authentification/MFA, ancrage, politiques métier et GED réelle.

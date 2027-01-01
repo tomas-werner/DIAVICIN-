@@ -14,9 +14,9 @@ assert(needsLotClaim('stock','Options & réservations')&&needsLotClaim('crm','R�
 assert.match(buildInsertRecord({}).text,/on conflict\(company_id,idempotency_key\)/);
 const preview={DATABASE_URL:'fixture-not-a-connection',VERCEL_ENV:'preview',DIAVICIN_DB_PREVIEW_ENABLED:'1'};
 let connects=0;
-function fake({role='diavicin_app',member=true,forced=8,claim=true,failAudit=false,record=null,privileged=false,unsafe=false}={}){
+function fake({role='diavicin_app',member=true,forced=8,claim=true,failAudit=false,record=null,privileged=false,replication=false,unsafe=false}={}){
  const calls=[];return {calls,connect:async()=>{connects++;return {end:async()=>calls.push(['end']),query:async(sql,params)=>{calls.push([sql,params]);const rows=
- sql.includes('rolbypassrls')?[{name:role,rolsuper:false,rolbypassrls:false,rolcreaterole:false,rolcreatedb:false,privileged_membership:privileged}]:
+ sql.includes('rolbypassrls')?[{name:role,rolsuper:false,rolbypassrls:false,rolcreaterole:false,rolcreatedb:false,rolreplication:replication,privileged_membership:privileged}]:
  sql.includes('relforcerowsecurity')?[{n:forced}]:sql.includes('has_any_column_privilege')?[{unsafe}]:sql.includes('join public.app_users')?(member?[{role:user.role}]:[]):
  sql.startsWith('insert into public.records')?[{id,status:'Brouillon',row_version:1}]:
  sql.includes("form='Lots / unités'")?[{id:lotId}]:
@@ -30,7 +30,7 @@ assert.equal((await withDb({},()=>{}, {user,connect:fake().connect})).error,'bas
 assert.equal((await withDb({...preview,VERCEL_ENV:'production'},()=>{}, {user,connect:fake().connect})).error,'base_preview_non_autorisee');
 assert.equal((await withDb(preview,()=>{}, {user:{...user,companyId:null},connect:fake().connect})).status,403);
 assert.equal(connects,0);
-for(const [setup,error] of [[{role:'postgres'},'role_base_non_autorise'],[{forced:7},'rls_non_configuree'],[{privileged:true},'role_base_non_autorise'],[{unsafe:true},'droits_base_excessifs'],[{member:false},'adhesion_tenant_refusee']]){
+for(const [setup,error] of [[{role:'postgres'},'role_base_non_autorise'],[{forced:7},'rls_non_configuree'],[{privileged:true},'role_base_non_autorise'],[{replication:true},'role_base_non_autorise'],[{unsafe:true},'droits_base_excessifs'],[{member:false},'adhesion_tenant_refusee']]){
  const f=fake(setup),r=await withDb(preview,()=>{assert.fail('callback interdit')},{user,connect:f.connect});assert.equal(r.error,error);assert(f.calls.some(([s])=>s==='rollback'));assert(!f.calls.some(([s])=>s==='commit'));
 }
 let f=fake(),r=await withDb(preview,client=>createRecord(client,user,fixture),{user,connect:f.connect});
@@ -51,7 +51,7 @@ f=fake({record:{id,module:'ventes',form:'Contrats de réservation',status:'En at
 r=await withDb(preview,client=>transitionRecord(client,reviewer,{id,version:1,transition:'approve'}),{user:reviewer,connect:f.connect});assert(r.ok);assert.equal(r.result.record.status,'Validé');
 f=fake();r=await withDb(preview,client=>listRecords(client,user,{}),{user,connect:f.connect});assert(r.ok);assert(f.calls.some(([s,p])=>s.includes('not (module=any')&&p[6].includes('paie')));
 const first=chainEntry(null,{tenantId:user.companyId,actor:user.userId,action:'create',at:'2026-01-01',detail:'test'});
-assert(!verifyChain([{...first,seq:7}]).ok);assert(!verifyChain([first],{seq:2,hash:first.hash}).ok);
+assert(!verifyChain([{...first,seq:7}]).ok);assert(!chainEntry({...first,seq:Number.MAX_SAFE_INTEGER},first).ok);assert(!verifyChain([first],{seq:2,hash:first.hash}).ok);
 assert(!chainEntry(first,{tenantId:crypto.randomUUID(),actor:user.userId,action:'approve',at:'2026-01-01'}).ok);
 const sql=fs.readFileSync(new URL('../db/erp01b-preview.sql',import.meta.url),'utf8');
 assert.match(sql,/primary key\(company_id,lot_id\)/);assert.match(sql,/foreign key\(lot_id,company_id\)/);

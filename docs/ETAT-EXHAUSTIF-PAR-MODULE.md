@@ -427,3 +427,6 @@ Registre généré à partir des sources existantes : 173 natifs et 115 historiq
 
 ### INT-DB-01 — PostgreSQL distant
 Migration 12/12 sur branche fictive, isolation tenant et concurrence SQL prouvées, récupération PITR sur branche séparée ; voir docs/INT-DB-01-PREUVE-POSTGRESQL.md. Preview et preuve complète des portes restent ouvertes.
+
+### INT-SEC-FIN-OCR
+Durcissement du rôle, chaîne audit et rollback distants, journal équilibré/refus déséquilibre/immutabilité, moteur OCR réel local sur 3 fixtures. Preuves limitées et aucun GO. Voir docs/INT-SEC-FIN-OCR-PREUVES.md.

@@ -419,3 +419,6 @@ Deux consultations agrégées de métadonnées uniquement ; 17 consultations par
 
 ### INT-DB-01 — PostgreSQL distant
 Voir [preuve PostgreSQL](INT-DB-01-PREUVE-POSTGRESQL.md). Neon FREE dédié, 12 migrations sur branche isolée, 25 tables FORCE, A/B sans fuite, concurrence unique et restauration point-in-time. Aucun secret ni production. Les 13 P0 restent ouvertes jusqu'à preuve complète.
+
+### INT-SEC-FIN-OCR — Preuves ciblées
+[Preuves](INT-SEC-FIN-OCR-PREUVES.md) : refus rôle réplication, chaîne et rollback audit distants, écriture équilibrée puis refus différé/immutabilité SQL, trois documents OCR fictifs reconnus. Pas d'auth/MFA distante, de posting métier, de Cloudinary ni de preuve finale. 13 P0 ouvertes.

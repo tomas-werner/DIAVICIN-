@@ -459,3 +459,6 @@ Registres de simulation typés, références composites, opérateur SaaS distinc
 
 ### INT-HR02 — Douze dossiers RH/Paie
 Consultation synthétique sous habilitation par salarié, révocation effective, aucun calcul certifié. [Preuves](INT-HR02-PREUVES.md). 51 partiels, 0 habilitations seules, 3 non raccordés.
+
+### INT-OPS03 — Sauvegarde et GED
+Restauration fixture AES-GCM, manifestes et intentions GED sous périmètre. [Preuves](INT-OPS03-PREUVES.md). 54 partiels, 0 non raccordés, 0 habilitations seules, 13 P0 ouvertes.

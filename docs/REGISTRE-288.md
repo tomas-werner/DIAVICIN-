@@ -2,7 +2,7 @@
 
 Source de vérité calculée : catalogue natif et contrats existants, matrice des 54 spécialisés, inventaire ordinal des 115 historiques. Ne pas éditer les lignes générées. Aucun nom, code ou clé historique reproduit. Les 288 entrées sont un inventaire, pas une garantie de 288 formulaires métier distincts. Aucun historique autorisé à écrire ; les décisions de fusion, archivage et migration nécessitent provenance et validation.
 
-- 119 contrats génériques Preview ; 54 spécialisés (51 consultations partielles, 0 habilitations seules, 3 non raccordés) ; 115 historiques en brouillon.
+- 119 contrats génériques Preview ; 54 spécialisés (54 consultations partielles, 0 habilitations seules, 0 non raccordés) ; 115 historiques en brouillon.
 - 0 recette métier complète attestée par ce registre.
 
 | ID | Origine | Module | Formulaire | Type | État | Champs | Décision / priorité |
@@ -129,9 +129,9 @@ Source de vérité calculée : catalogue natif et contrats existants, matrice de
 | native:ged\|Documents | native | ged | Documents | specialise | consultation_partielle | 21 | conserver |
 | native:ged\|Scan OCR | native | ged | Scan OCR | specialise | consultation_partielle | 21 | conserver |
 | native:ged\|Validation OCR | native | ged | Validation OCR | specialise | consultation_partielle | 21 | conserver |
-| native:ged\|Classement GED | native | ged | Classement GED | specialise | non_raccorde | 21 | conserver |
+| native:ged\|Classement GED | native | ged | Classement GED | specialise | consultation_partielle | 21 | conserver |
 | native:ged\|Versions | native | ged | Versions | specialise | consultation_partielle | 21 | conserver |
-| native:ged\|Signatures | native | ged | Signatures | specialise | non_raccorde | 21 | conserver |
+| native:ged\|Signatures | native | ged | Signatures | specialise | consultation_partielle | 21 | conserver |
 | native:bi\|Ratios financiers | native | bi | Ratios financiers | generique | contrat_crud_preview | 21 | conserver |
 | native:bi\|Analyse des postes | native | bi | Analyse des postes | generique | contrat_crud_preview | 21 | conserver |
 | native:bi\|Budgets vs réel | native | bi | Budgets vs réel | generique | contrat_crud_preview | 21 | conserver |
@@ -143,7 +143,7 @@ Source de vérité calculée : catalogue natif et contrats existants, matrice de
 | native:admin\|Sociétés / dossiers | native | admin | Sociétés / dossiers | specialise | consultation_partielle | 20 | conserver |
 | native:admin\|Paramètres | native | admin | Paramètres | specialise | consultation_partielle | 20 | conserver |
 | native:admin\|Journal d'audit | native | admin | Journal d'audit | specialise | consultation_partielle | 20 | conserver |
-| native:admin\|Sauvegardes | native | admin | Sauvegardes | specialise | non_raccorde | 20 | conserver |
+| native:admin\|Sauvegardes | native | admin | Sauvegardes | specialise | consultation_partielle | 20 | conserver |
 | native:referentiels\|Tiers | native | referentiels | Tiers | specialise | consultation_partielle | 20 | conserver |
 | native:referentiels\|Sociétés & établissements | native | referentiels | Sociétés & établissements | specialise | consultation_partielle | 20 | conserver |
 | native:referentiels\|Articles & services | native | referentiels | Articles & services | specialise | consultation_partielle | 20 | conserver |

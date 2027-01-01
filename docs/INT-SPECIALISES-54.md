@@ -9,7 +9,7 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | admin | Sociétés / dossiers | Consultation partielle |
 | admin | Paramètres | Consultation partielle |
 | admin | Journal d'audit | Consultation partielle |
-| admin | Sauvegardes | Non raccordé UI/API spécialisée |
+| admin | Sauvegardes | Consultation partielle |
 | saas | Tenants | Consultation partielle |
 | saas | Plans & licences | Consultation partielle |
 | saas | Abonnements | Consultation partielle |
@@ -55,11 +55,11 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | ged | Documents | Consultation partielle |
 | ged | Scan OCR | Consultation partielle |
 | ged | Validation OCR | Consultation partielle |
-| ged | Classement GED | Non raccordé UI/API spécialisée |
+| ged | Classement GED | Consultation partielle |
 | ged | Versions | Consultation partielle |
-| ged | Signatures | Non raccordé UI/API spécialisée |
+| ged | Signatures | Consultation partielle |
 
-Total : 54 ; 51 consultations partielles, 0 habilitations seules, 3 non raccordés. Achevés avec preuve réelle : 0.
+Total : 54 ; 54 consultations partielles, 0 habilitations seules, 0 non raccordés. Achevés avec preuve réelle : 0.
 
 INT-SPECIAL01 : cinq consultations partielles incluent désormais un workflow durable de propositions typées (création, édition, soumission et revue distincte), sans effet métier ni activation distante.
 
@@ -68,3 +68,5 @@ INT-PORTAL01 : six écrans possèdent des parcours de consultation ou saisie à 
 INT-SAAS01 : six écrans raccordés à des registres de simulation SaaS, aucun paiement, provisionnement ou relevé réel.
 
 INT-HR02 : 12 dossiers synthétiques consultables sous habilitations propres et RLS ; aucun salarié réel, calcul de paie, déclaration ou écriture métier.
+
+INT-OPS03 : les trois derniers écrans possèdent un raccordement de préparation (manifeste de preuve local, intentions GED sous périmètre). Aucun écran spécialisé entièrement prouvé.

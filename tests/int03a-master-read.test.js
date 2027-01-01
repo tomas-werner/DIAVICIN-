@@ -4,7 +4,7 @@ import {specializedReader,specializedRead,domainConfig} from '../api/_lib/specia
 const id='11111111-1111-4111-8111-111111111111',u={companyId:id,userId:id,product:'business',role:'reviewer'};
 assert(specializedReader(u,'master'));assert(!specializedReader({...u,role:'editor'},'master'));assert(!domainConfig('__proto__'));
 function fake({n=3,unsafe=false}={}){const calls=[];return{calls,query:async(sql,params)=>{calls.push([sql,params]);return{rows:sql.includes('pg_class')?[{n}]:sql.includes('bool_or')?[{unsafe}]:[]};}};}
-for(const view of ['parties','items','tariffs']){const f=fake();const x=await specializedRead(f,u,{domain:'master',view,offset:'50'});assert(x.readOnly);assert.deepEqual(f.calls[2][1],[id,50,50]);assert.match(f.calls[2][0],/where company_id=\$1/);assert.match(f.calls[2][0],/distinct on\(id\)/);}
+for(const view of ['parties','items','tariffs','units','currencies']){const f=fake();const x=await specializedRead(f,u,{domain:'master',view,offset:'50'});assert(x.readOnly);assert.deepEqual(f.calls[2][1],[id,50,50]);assert.match(f.calls[2][0],/where company_id=\$1/);assert.match(f.calls[2][0],/distinct on\(id\)/);}
 await assert.rejects(specializedRead(fake({n:2}),u,{domain:'master',view:'items'}),/rls_specialisee_non_prouvee/);
 await assert.rejects(specializedRead(fake({unsafe:true}),u,{domain:'master',view:'items'}),/droits_specialises_excessifs/);
 await assert.rejects(specializedRead(fake(),u,{domain:'master',view:'constructor'}),/vue_specialisee_invalide/);

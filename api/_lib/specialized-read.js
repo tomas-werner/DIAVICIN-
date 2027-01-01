@@ -4,6 +4,8 @@ import {RECORD_FORMS} from './record-catalog.js';
 import {allowedForm} from './record-contract.js';
 import {KPI_CONTRACT_ROWS,KPI_DICTIONARY_VERSION,KPI_DICTIONARY_SHA256} from './kpi-contract-data.js';
 const masterViews=Object.freeze({
+ units:`select unit,count(*)::int as item_count from (select distinct on(id) id,unit,active,status from public.trade_items where company_id=$1 order by id,version desc) latest where active and status='Validé' group by unit order by unit limit $2 offset $3`,
+ currencies:`select currency,count(*)::int as tariff_count from (select distinct on(id) id,currency,active,status,valid_from,valid_to from public.trade_tariffs where company_id=$1 order by id,version desc) latest where active and status='Validé' and current_date between valid_from and valid_to group by currency order by currency limit $2 offset $3`,
  parties:`select id,version,code,label,kind,active,status from (select distinct on(id) id,version,code,label,kind,active,status from public.trade_parties where company_id=$1 order by id,version desc) latest order by code,id limit $2 offset $3`,
  items:`select id,version,code,label,unit,active,status from (select distinct on(id) id,version,code,label,unit,active,status from public.trade_items where company_id=$1 order by id,version desc) latest order by code,id limit $2 offset $3`,
  tariffs:`select t.id,t.version,p.code as party_code,p.version as party_version,i.code as item_code,i.version as item_version,t.direction,t.currency,t.unit_net_cents::text,t.valid_from::text,t.valid_to::text,t.active,t.status
@@ -77,6 +79,11 @@ export async function specializedRead(client,user,query={}){
  if(domain==='admin'&&view==='members')params.push(Object.keys(ROLES));
  if(domain==='workflow')params.push(JSON.stringify(Object.entries(RECORD_FORMS).flatMap(([module,forms])=>forms.filter(form=>allowedForm(module,form)).map(form=>({module,form})))));
  const result=await client.query(d.views[view],params);
+ if(domain==='master'&&['units','currencies'].includes(view)){
+  const units=view==='units',key=units?'unit':'currency',count=units?'item_count':'tariff_count';
+  if(result.rows.length>50||result.rows.some(r=>typeof r[key]!=='string'||!r[key].trim()||r[key].length>120||!units&&r[key]!=='MAD'||!Number.isSafeInteger(r[count])||r[count]<1))throw new DbError('referentiel_agrege_incoherent');
+  return {domain,view,offset,readOnly:true,rows:result.rows.map(r=>({[key]:r[key],[count]:r[count],scope_status:units?'Unités observées — nomenclature non certifiée':'Devises observées — taxes et change ND'}))};
+ }
  if(domain==='admin'&&view==='members'){
   if(result.rows.some(r=>!Object.hasOwn(ROLES,r.role)||!Number.isSafeInteger(r.member_count)||r.member_count<0))throw new DbError('roles_incoherents');
   return {domain,view,offset,readOnly:true,rows:result.rows.map(r=>({role:r.role,label:ROLES[r.role].label,member_count:r.member_count,permissions:ROLES[r.role].perms.join(', ')}))};

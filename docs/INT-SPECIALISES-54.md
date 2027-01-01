@@ -1,4 +1,4 @@
-# Matrice spécialisée — état après INT-02 à INT-02C (après INT-07 B)
+# Matrice spécialisée — état après INT-02 à INT-03B (après INT-02C)
 
 Consultation partielle = code de lecture préparé, aucun parcours durable ou recette signée. Habilitations seules = pas de dossier métier. Les 54 restent à achever.
 
@@ -37,9 +37,9 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | referentiels | Tiers | Consultation partielle |
 | referentiels | Sociétés & établissements | Non raccordé UI/API spécialisée |
 | referentiels | Articles & services | Consultation partielle |
-| referentiels | Taxes & devises | Non raccordé UI/API spécialisée |
+| referentiels | Taxes & devises | Consultation partielle |
 | referentiels | Banques | Non raccordé UI/API spécialisée |
-| referentiels | Unités & nomenclatures | Non raccordé UI/API spécialisée |
+| referentiels | Unités & nomenclatures | Consultation partielle |
 | rh | Employés | Habilitations seules |
 | rh | Recrutement | Non raccordé UI/API spécialisée |
 | rh | Contrats | Non raccordé UI/API spécialisée |
@@ -59,4 +59,4 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | ged | Versions | Non raccordé UI/API spécialisée |
 | ged | Signatures | Non raccordé UI/API spécialisée |
 
-Total : 54 ; 13 consultations partielles, 2 habilitations seules, 39 non raccordés. Achevés avec preuve réelle : 0.
+Total : 54 ; 15 consultations partielles, 2 habilitations seules, 37 non raccordés. Achevés avec preuve réelle : 0.

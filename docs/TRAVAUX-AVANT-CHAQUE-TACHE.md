@@ -954,3 +954,6 @@ Prochain ERP-08A/COL-02 : retest OpenAlex au plus une fois si éligible, Crossre
 
 ### INT-02C — Finance / Lettrage
 Travaux : exploiter la lecture tenant des lignes du ledger par période et les droits déjà disponibles ; afficher centimes exacts et statut ND, sans proposer d'allocation par simple égalité de montants. Tester refus rôle/périmètre/période et droits excessifs, SQL embarqué, test UI statique et non-régression. Restant : modèle auxiliaire, allocations, validation humaine et preuve distante.
+
+### INT-03B — Commercial / référentiels
+Travaux : unités et devises observées dans articles/tarifs versionnés ; tester la dernière version, séparation A/B, droits excessifs, refus produit externe et absence de taux inventés. Restant : nomenclatures, taxes et change approuvés, portails isolés.

@@ -401,3 +401,6 @@ INT-HIST-01 142e6119b8fb confirmé. Consultation agrégée par action du journal
 
 ### INT-02C — Lettrage, reprise Finance (01/01/2027)
 Consultation partielle des lignes comptables postées d'une période. Matrice 54 : 13 consultations partielles, 2 habilitations seules, 39 non raccordés ; 0 preuve métier complète. Lettrage durable, données auxiliaires et allocations non prouvés. P0 : 13 ouvertes ; production NO-GO.
+
+### INT-03B — Référentiels commerciaux (01/01/2027)
+Unités et devises observées dans les versions autoritatives actives ; 15 consultations partielles, 2 habilitations seules, 37 non raccordés, 0 preuve métier complète. Aucune certification fiscale, activation ou mutation. 13 P0 ouvertes.

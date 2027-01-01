@@ -402,3 +402,6 @@ Audit des vues et refus route générique ; contrat habilitations spécialisées
 
 ### INT-02C — Finance / Lettrage
 Consultation partielle par période des lignes postées, tenant, droits lecture seule, montants exacts, état ND sans allocation ni rapprochement certifié. SQL embarqué et test ciblé réussis ; preuve serveur, auxiliaires et validation métier restent ouverts. Voir docs/INT-02-integration-finance.md.
+
+### INT-03B — Référentiels commerciaux
+Consultations partielles unités et devises à partir des dernières versions validées ; test SQL A/B positif et test unitaire. Ni nomenclature certifiée ni taux fiscal/change. Voir docs/INT-03-integration-achats.md.

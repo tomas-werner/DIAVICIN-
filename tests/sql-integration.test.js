@@ -18,6 +18,12 @@ try{
   await db.query("insert into memberships values($1,$2,'admin')",[u.companyId,u.userId]);
   await db.query("insert into finance_periods values($1,'TEST','2026-01-01','2026-12-31','Ouverte')",[u.companyId]);
  }
+ for(const [i,u] of users.entries()){
+  const item=id(10+i),approver=id(20+i);
+  await db.query("insert into app_users(id,email,display_name,role) values($1,$2,'TEST','reviewer')",[approver,'reviewer'+i+'@example.invalid']);
+  await db.query("insert into memberships values($1,$2,'reviewer')",[u.companyId,approver]);
+  for(const version of [1,2])await db.query("insert into trade_items(company_id,id,version,code,label,unit,active,status,author_id,approver_id) values($1,$2,$3,'TEST','TEST',$4,true,'Validé',$5,$6)",[u.companyId,item,version,version===1?'ANCIEN':i===0?'TEST-A':'TEST-B',u.userId,approver]);
+ }
  await db.exec('set role diavicin_app');
  const client={query:async(...args)=>{try{return await db.query(...args)}catch(e){console.error(e.message);throw e}},end:async()=>{}};
  const run=(user,fn)=>withDb({DATABASE_URL:'fixture',VERCEL_ENV:'preview',DIAVICIN_DB_PREVIEW_ENABLED:'1'},fn,{user,connect:async()=>client});
@@ -30,6 +36,9 @@ try{
  const auditA=await run(a,c=>specializedRead(c,a,{domain:'audit',view:'actions'}));
  const auditB=await run(b,c=>specializedRead(c,b,{domain:'audit',view:'actions'}));
  assert(auditA.ok);assert(auditB.ok);assert.deepEqual(auditA.result.rows,[{action:'record.create',event_count:1},{action:'record.update',event_count:1}]);assert.deepEqual(auditB.result.rows,[]);
+ const unitsA=await run(a,c=>specializedRead(c,a,{domain:'master',view:'units'}));
+ const unitsB=await run(b,c=>specializedRead(c,b,{domain:'master',view:'units'}));
+ assert(unitsA.ok);assert(unitsB.ok);assert.equal(unitsA.result.rows.length,1);assert.equal(unitsB.result.rows.length,1);assert.equal(unitsA.result.rows[0].unit,'TEST-A');assert.equal(unitsB.result.rows[0].unit,'TEST-B');assert.equal(unitsA.result.rows[0].item_count,1);
  for(const view of financeViews()){
   const x=await run(a,c=>financeRead(c,a,{view,...(['balance','lettering'].includes(view)?{period:'TEST'}:{})}));assert(x.ok,view+' '+x.error);
  }

@@ -5,6 +5,7 @@
  'admin|Utilisateurs':memberMode,
  'admin|Rôles & permissions':memberMode,
  'admin|Sociétés / dossiers':{domain:'admin',view:'company',title:'Société de la session (Business uniquement)',fields:['company_name','created_at'],labels:['Société','Création']},
+ "admin|Journal d'audit":{domain:'audit',view:'actions',title:'Journal générique — compteurs par action, intégrité non certifiée',fields:['action','event_count'],labels:['Action','Événements']},
  'workflow|Boîte d’approbation':{domain:'workflow',view:'approvals',title:'File générique en attente — consultation, pas d’approbation',fields:['module','form','pending_count'],labels:['Module','Formulaire','En attente']},
  "workflow|Boîte d'approbation":{domain:'workflow',view:'approvals',title:'File générique en attente — consultation, pas d’approbation',fields:['module','form','pending_count'],labels:['Module','Formulaire','En attente']},
 
@@ -20,7 +21,7 @@
  'stock|Prix & grilles':{domain:'master',view:'tariffs',title:'Tarifs commerciaux et achats versionnés (hors grille VEFA)',fields:['party_code','party_version','item_code','item_version','direction','unit_net_cents','currency','valid_from','valid_to','status'],labels:['Tiers','Version tiers','Article','Version article','Sens','Prix net (centimes)','Devise','Début','Fin','Statut']}
  };
  let selected=null,user=null,offset=0,ticket=0,controller=null;
- const identity=u=>(selected?.domain==='admin'?u?.role==='admin':['admin','reviewer'].includes(u?.role))?window.DIAVICIN_RECORDS_PREVIEW.sessionKey(u):null;
+ const identity=u=>(['admin','audit'].includes(selected?.domain)?u?.role==='admin':['admin','reviewer'].includes(u?.role))?window.DIAVICIN_RECORDS_PREVIEW.sessionKey(u):null;
  const say=s=>$('specializedReadStatus').textContent=s;
  const clear=()=>{ticket++;controller?.abort();$('specializedReadRows').replaceChildren();$('specializedReadHead').replaceChildren();$('specializedReadPrev').disabled=true;$('specializedReadNext').disabled=true;};
  const reset=()=>{clear();offset=0;$('specializedReadPanel').hidden=!selected;$('specializedReadTitle').textContent=selected?selected.title+' — Preview':'Consultation spécialisée — Preview';$('specializedReadLoad').disabled=!selected||!identity(user);say(!identity(user)?'Session autorisée requise.':'Consultation serveur sur demande.');};

@@ -27,6 +27,9 @@ try{
  assert.equal((await run(a,c=>listRecords(c,a,scope))).result.records[0].data.Libellé,'Modifié');
  assert.equal((await run(b,c=>listRecords(c,b,scope))).result.records.length,0);
  assert.equal((await db.query('select * from records')).rows.length,0);
+ const auditA=await run(a,c=>specializedRead(c,a,{domain:'audit',view:'actions'}));
+ const auditB=await run(b,c=>specializedRead(c,b,{domain:'audit',view:'actions'}));
+ assert(auditA.ok);assert(auditB.ok);assert.deepEqual(auditA.result.rows,[{action:'record.create',event_count:1},{action:'record.update',event_count:1}]);assert.deepEqual(auditB.result.rows,[]);
  for(const view of financeViews()){
   const x=await run(a,c=>financeRead(c,a,{view,...(view==='balance'?{period:'TEST'}:{})}));assert(x.ok,view+' '+x.error);
  }

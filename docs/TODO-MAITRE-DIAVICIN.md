@@ -395,3 +395,6 @@ INT-07A c30715e78cd1 confirmé. Onze scripts SQL exécutés sur PGlite avec pgcr
 
 ### 8.24 INT-HIST-01 — qualification historique
 INT-SQL-01 6a8c31bf1a46 confirmé. Les 115 historiques sont inventoriés par ordinal et les 409 champs requis éditables contrôlés individuellement (présence). Matrice [INT-HISTORIQUES-115](INT-HISTORIQUES-115.md) de 1 645 champs, 8 indicateurs formulaire source manquant, 52 indicateurs champ source manquant, 38 requis en lecture seule, 361 listes/relations à vérifier. Aucune écriture serveur, validation métier et provenance encore nécessaires. 282 suites locales et contrôle KPI réussis. Production NO-GO.
+
+### 8.25 INT-07B — journal d'audit agrégé
+INT-HIST-01 142e6119b8fb confirmé. Consultation agrégée par action du journal générique, administrateur Business, tenant de session et droits append-only contrôlés. Flag dédié inactif. Tests SQL embarqués A/B et refus des droits excessifs. 283 suites locales et contrôle KPI réussis. Matrice spécialisée : 12 consultations partielles, 2 habilitations seules, 40 non raccordés, 0 parcours complet. Chaîne d'audit, preuve PostgreSQL distante et 13 P0 restent. Production NO-GO.

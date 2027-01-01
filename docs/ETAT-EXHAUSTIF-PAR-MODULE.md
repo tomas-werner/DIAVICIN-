@@ -442,3 +442,6 @@ File ordinale 115 et contrôle de décisions/provenance/cible en dry-run, aucune
 
 ### INT-SEC-02 — MFA, CGNC et Cloudinary Free
 Limite GED 10 Mio, secret MFA Base32 canonique et fenêtre bornée, refus version source nulle et compte ambigu. [Preuves](INT-SEC-02-PREUVES.md). Aucune activation, 13 P0 ouvertes.
+
+### INT-REC-02 — Recette spécialisée locale
+Deux panneaux à trois largeurs, clavier, purge de contexte/session et axe sans violation. [Preuves](INT-REC-02-PREUVES.md). API simulées, 13 P0 ouvertes.

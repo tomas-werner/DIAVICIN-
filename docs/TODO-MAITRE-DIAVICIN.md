@@ -386,3 +386,6 @@ INT-04A b87c0e7af4bb confirmé. Registre versionné et consultation de couvertur
 
 ### 8.21 INT-06A — habilitations RH
 INT-05A 4bf4a15aa418 confirmé. Registre versionné et consultation de ses propres compteurs d'habilitation RH/paie, RLS sujet+tenant, zéro dossier ou bulletin exposé. Migration non exécutée, 279/279 suites locales et contrôle KPI réussis, contrôle par salarié/audit et règles RH/paie restent, aucun formulaire RH spécialisé achevé. Voir [INT-06](INT-06-integration-rh.md). Production NO-GO.
+
+### 8.22 INT-07A — administration/workflow
+INT-06A 11fdbfd2faee confirmé. Consultation agrégée des adhésions et de la société Business admin uniquement, file d'approbation générique sans mutation ; SaaS/Portail distincts et non ouverts. Voir [INT-07](INT-07-integration-admin.md) et [matrice 54](INT-SPECIALISES-54.md) : 11 consultations partielles, 2 habilitations seules, 41 non raccordés, 0 parcours spécialisé achevé. 280/280 suites locales et contrôle KPI réussis. Preuves DB, recette et 13 P0 restent. Production NO-GO.

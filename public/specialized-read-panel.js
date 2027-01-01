@@ -1,6 +1,13 @@
 (function(){
  const $=id=>document.getElementById(id);
+ const memberMode={domain:'admin',view:'members',title:'Membres et rôles — agrégats sans identités',fields:['label','member_count','permissions'],labels:['Rôle','Adhésions','Permissions déclarées']};
  const modes={
+ 'admin|Utilisateurs':memberMode,
+ 'admin|Rôles & permissions':memberMode,
+ 'admin|Sociétés / dossiers':{domain:'admin',view:'company',title:'Société de la session (Business uniquement)',fields:['company_name','created_at'],labels:['Société','Création']},
+ 'workflow|Boîte d’approbation':{domain:'workflow',view:'approvals',title:'File générique en attente — consultation, pas d’approbation',fields:['module','form','pending_count'],labels:['Module','Formulaire','En attente']},
+ "workflow|Boîte d'approbation":{domain:'workflow',view:'approvals',title:'File générique en attente — consultation, pas d’approbation',fields:['module','form','pending_count'],labels:['Module','Formulaire','En attente']},
+
  'rh|Employés':{domain:'hr',view:'scope',title:'Mes habilitations RH — aucun dossier salarié',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
  'paie|Bulletins':{domain:'hr',view:'scope',title:'Mes habilitations paie — aucun bulletin',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
  'controle|KPI 192':{domain:'bi',view:'mappings',title:'Couverture des 192 mappings KPI (aucune mesure)',fields:['code','unit','scope_count','approved_current','stale_dictionary','measure_status'],labels:['KPI','Unité','Périmètres enregistrés','Mappings approuvés et datés','Dictionnaire ancien','Mesure']},
@@ -13,7 +20,7 @@
  'stock|Prix & grilles':{domain:'master',view:'tariffs',title:'Tarifs commerciaux et achats versionnés (hors grille VEFA)',fields:['party_code','party_version','item_code','item_version','direction','unit_net_cents','currency','valid_from','valid_to','status'],labels:['Tiers','Version tiers','Article','Version article','Sens','Prix net (centimes)','Devise','Début','Fin','Statut']}
  };
  let selected=null,user=null,offset=0,ticket=0,controller=null;
- const identity=u=>['admin','reviewer'].includes(u?.role)?window.DIAVICIN_RECORDS_PREVIEW.sessionKey(u):null;
+ const identity=u=>(selected?.domain==='admin'?u?.role==='admin':['admin','reviewer'].includes(u?.role))?window.DIAVICIN_RECORDS_PREVIEW.sessionKey(u):null;
  const say=s=>$('specializedReadStatus').textContent=s;
  const clear=()=>{ticket++;controller?.abort();$('specializedReadRows').replaceChildren();$('specializedReadHead').replaceChildren();$('specializedReadPrev').disabled=true;$('specializedReadNext').disabled=true;};
  const reset=()=>{clear();offset=0;$('specializedReadPanel').hidden=!selected;$('specializedReadTitle').textContent=selected?selected.title+' — Preview':'Consultation spécialisée — Preview';$('specializedReadLoad').disabled=!selected||!identity(user);say(!identity(user)?'Session autorisée requise.':'Consultation serveur sur demande.');};

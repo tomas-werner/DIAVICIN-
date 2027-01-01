@@ -56,7 +56,7 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | ged | Scan OCR | Consultation partielle |
 | ged | Validation OCR | Consultation partielle |
 | ged | Classement GED | Non raccordé UI/API spécialisée |
-| ged | Versions | Non raccordé UI/API spécialisée |
+| ged | Versions | Consultation partielle |
 | ged | Signatures | Non raccordé UI/API spécialisée |
 
-Total : 54 ; 19 consultations partielles, 4 habilitations seules, 31 non raccordés. Achevés avec preuve réelle : 0.
+Total : 54 ; 20 consultations partielles, 4 habilitations seules, 30 non raccordés. Achevés avec preuve réelle : 0.

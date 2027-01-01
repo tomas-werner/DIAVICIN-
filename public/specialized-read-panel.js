@@ -2,6 +2,7 @@
  const $=id=>document.getElementById(id);
  const memberMode={domain:'admin',view:'members',title:'Membres et rôles — agrégats sans identités',fields:['label','member_count','permissions'],labels:['Rôle','Adhésions','Permissions déclarées']};
  const modes={
+ 'ged|Versions':{domain:'ged_versions',view:'versions',title:'Versions GED — empreintes enregistrées, aucun accès fichier',fields:['version','document_count','review_status'],labels:['Version','Documents','Contrôle']},
  'workflow|Exceptions':{domain:'workflow',view:'exceptions',title:'Dossiers génériques rejetés ou annulés — aucune résolution automatique',fields:['module','form','status','pending_count'],labels:['Module','Formulaire','Statut','Dossiers']},
  'ged|Scan OCR':{domain:'ged',view:'scan_queue',title:'Documents à vérifier par rattachement — aucun scan déclenché',fields:['attachment_state','document_count','review_status'],labels:['Rattachement','À vérifier','Contrôle']},
  'ged|Documents':{domain:'ged',view:'documents',title:'Registre GED — compteurs de rattachement sans fichier',fields:['attachment_state','document_count','review_status'],labels:['Rattachement','Documents','Contrôle']},

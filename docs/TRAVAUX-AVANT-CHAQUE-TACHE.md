@@ -990,3 +990,6 @@ Limite GED 10 Mio, secret MFA Base32 canonique et fenêtre bornée, refus versio
 
 ### INT-REC-02 — Recette spécialisée locale
 Deux panneaux à trois largeurs, clavier, purge de contexte/session et axe sans violation. [Preuves](INT-REC-02-PREUVES.md). API simulées, 13 P0 ouvertes.
+
+### INT-09B — Versions GED
+13e migration Neon additive, 26 tables FORCE RLS, versionnage empreintes isolé A/B. [Preuves](INT-09B-PREUVES.md). 20 consultations partielles, 4 habilitations seules, 30 non raccordés ; 13 P0 ouvertes.

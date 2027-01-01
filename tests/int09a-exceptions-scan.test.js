@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {specializedRead} from '../api/_lib/specialized-read.js';
+const id='11111111-1111-4111-8111-111111111111';
+const user={companyId:id,userId:id,product:'business',role:'reviewer'};
+const mock=(rows,unsafe=false)=>({query:async(sql,params)=>{
+ if(sql.includes('pg_class'))return{rows:[{n:1}]};
+ if(sql.includes('bool_or'))return{rows:[{unsafe}]};
+ assert.match(sql,/company_id=\$1/);assert.equal(params[0],id);return{rows};
+}});
+const get=(domain,view,rows,actor=user)=>specializedRead(mock(rows),actor,{domain,view});
+const row={module:'crm',form:'Prospects',status:'Rejeté',pending_count:2,data:'NON EXPOSE'};
+assert.deepEqual((await get('workflow','exceptions',[row])).rows,[{module:'crm',form:'Prospects',status:'Rejeté',pending_count:2}]);
+await assert.rejects(get('workflow','exceptions',[{...row,status:'Validé'}]),/file_workflow_incoherente/);
+await assert.rejects(get('workflow','exceptions',[{...row,module:'paie',form:'Bulletins'}]),/file_workflow_incoherente/);
+assert.deepEqual((await get('ged','scan_queue',[{attachment_state:'rattache',document_count:3,public_id:'NON EXPOSE'}])).rows,[{attachment_state:'rattache',document_count:3,review_status:'Métadonnées uniquement — preuve documentaire ND'}]);
+await assert.rejects(get('ged','scan_queue',[{attachment_state:'bad',document_count:1}]),/ged_agregat_incoherent/);
+await assert.rejects(get('ged','scan_queue',[],{...user,product:'portal'}),/lecture_specialisee_refusee/);
+await assert.rejects(get('hr','employee_scope',[{action:'payroll_read',active_count:1}]),/habilitation_incoherente/);
+await assert.rejects(get('hr','payroll_read_scope',[{action:'employee_read',active_count:1}]),/habilitation_incoherente/);
+const panel=fs.readFileSync(new URL('../public/specialized-read-panel.js',import.meta.url),'utf8');
+for(const view of ['exceptions','scan_queue','employee_scope','payroll_read_scope'])assert(panel.includes("view:'"+view+"'"));
+console.log('INT-09A exception et file OCR sans écriture, périmètres RH ciblés OK');

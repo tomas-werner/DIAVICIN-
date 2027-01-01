@@ -51,8 +51,8 @@ const hrScopeQuery=`with latest as (select distinct on(action,employee_id) actio
  where company_id=$1 and subject_id=$4 order by action,employee_id,version desc),
  counts as (select action,count(*) filter(where status='Validé' and active and current_date between valid_from and valid_to)::int as active_count from latest group by action)
  select a.action,coalesce(c.active_count,0) as active_count from unnest($5::text[]) as a(action) left join counts c on c.action=a.action order by a.action limit $2 offset $3`;
-const hrViews=Object.freeze({scope:hrScopeQuery,leave_scope:hrScopeQuery,payroll_prepare_scope:hrScopeQuery});
-const hrViewActions={scope:Object.keys(hrActions),leave_scope:['leave_review'],payroll_prepare_scope:['payroll_prepare','payroll_approve']};
+const hrViews=Object.freeze({scope:hrScopeQuery,leave_scope:hrScopeQuery,payroll_prepare_scope:hrScopeQuery,employee_scope:hrScopeQuery,payroll_read_scope:hrScopeQuery});
+const hrViewActions={scope:Object.keys(hrActions),leave_scope:['leave_review'],payroll_prepare_scope:['payroll_prepare','payroll_approve'],employee_scope:['employee_read'],payroll_read_scope:['payroll_read','payroll_export']};
 const hrAllowed=(role,view)=>hrViewActions[view].filter(a=>can(role,hrActions[a]));
 const adminViews=Object.freeze({
  members:`with totals as (select role,count(*)::int as member_count from public.memberships where company_id=$1 group by role)
@@ -64,10 +64,12 @@ const auditViews=Object.freeze({
  actions:`select action,count(*)::int as event_count from public.audit_events where company_id=$1 group by action order by action limit $2 offset $3`
 });
 const gedViews=Object.freeze({
+ scan_queue:`select case when record_id is null then 'non_rattache' else 'rattache' end as attachment_state,count(*)::int as document_count from public.documents where company_id=$1 and ocr_status='a_verifier' group by attachment_state order by attachment_state limit $2 offset $3`,
  documents:`select case when record_id is null then 'non_rattache' else 'rattache' end as attachment_state,count(*)::int as document_count from public.documents where company_id=$1 group by attachment_state order by attachment_state limit $2 offset $3`,
  ocr_review:`select ocr_status,count(*)::int as document_count from public.documents where company_id=$1 group by ocr_status order by ocr_status limit $2 offset $3`
 });
 const workflowViews=Object.freeze({
+ exceptions:`select r.module,r.form,r.status,count(*)::int as pending_count from public.records r where r.company_id=$1 and r.status in ('Rejeté','Annulé') and exists(select 1 from jsonb_to_recordset($4::jsonb) as allowed(module text,form text) where allowed.module=r.module and allowed.form=r.form) group by r.module,r.form,r.status order by r.module,r.form,r.status limit $2 offset $3`,
  approvals:`select r.module,r.form,count(*)::int as pending_count from public.records r
  where r.company_id=$1 and r.status='En attente validation' and exists(select 1 from jsonb_to_recordset($4::jsonb) as allowed(module text,form text) where allowed.module=r.module and allowed.form=r.form)
  group by r.module,r.form order by r.module,r.form limit $2 offset $3`
@@ -94,7 +96,7 @@ export async function specializedRead(client,user,query={}){
  if(domain==='workflow')params.push(JSON.stringify(Object.entries(RECORD_FORMS).flatMap(([module,forms])=>forms.filter(form=>allowedForm(module,form)).map(form=>({module,form})))));
  const result=await client.query(d.views[view],params);
  if(domain==='ged'){
-  const key=view==='documents'?'attachment_state':'ocr_status',states=view==='documents'?['rattache','non_rattache']:['a_verifier','approuve','rejete'];
+  const key=view!=='ocr_review'?'attachment_state':'ocr_status',states=view!=='ocr_review'?['rattache','non_rattache']:['a_verifier','approuve','rejete'];
   if(result.rows.length>states.length||new Set(result.rows.map(r=>r[key])).size!==result.rows.length||result.rows.some(r=>!states.includes(r[key])||!Number.isSafeInteger(r.document_count)||r.document_count<1))throw new DbError('ged_agregat_incoherent');
   return {domain,view,offset,readOnly:true,rows:result.rows.map(r=>({[key]:r[key],document_count:r.document_count,review_status:'Métadonnées uniquement — preuve documentaire ND'}))};
  }
@@ -116,8 +118,8 @@ export async function specializedRead(client,user,query={}){
   return {domain,view,offset,readOnly:true,rows:result.rows.map(r=>({action:r.action,event_count:r.event_count}))};
  }
  if(domain==='workflow'){
-  if(result.rows.some(r=>!allowedForm(r.module,r.form)||!Number.isSafeInteger(r.pending_count)||r.pending_count<1))throw new DbError('file_workflow_incoherente');
-  return {domain,view,offset,readOnly:true,rows:result.rows.map(r=>({module:r.module,form:r.form,pending_count:r.pending_count}))};
+  if(result.rows.some(r=>!allowedForm(r.module,r.form)||view==='exceptions'&&!['Rejeté','Annulé'].includes(r.status)||!Number.isSafeInteger(r.pending_count)||r.pending_count<1))throw new DbError('file_workflow_incoherente');
+  return {domain,view,offset,readOnly:true,rows:result.rows.map(r=>({module:r.module,form:r.form,...(view==='exceptions'?{status:r.status}:{}),pending_count:r.pending_count}))};
  }
  if(domain==='hr'){
   if(result.rows.length>50||new Set(result.rows.map(r=>r.action)).size!==result.rows.length||result.rows.some(r=>!hrAllowed(user.role,view).includes(r.action)||!Number.isSafeInteger(r.active_count)||r.active_count<0))throw new DbError('habilitation_incoherente');

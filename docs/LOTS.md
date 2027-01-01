@@ -426,3 +426,6 @@ Durcissement du rôle, chaîne audit et rollback distants, journal équilibré/r
 
 ### INT-REC-01 — Recette locale et P0
 Chromium 1440/390/320 px, six états axe sans violation après deux corrections. Script de déploiement limité à Preview. Revue des 13 P0 dans [les preuves](INT-REC-01-PREUVES-NAVIGATEUR.md) ; 13 ouvertes, validation Preview et humaine requise.
+
+### INT-09A — Exceptions / OCR / RH
+Exceptions génériques par statut, file OCR à vérifier, habilitations employés/bulletins ciblées. 19 consultations partielles, 4 habilitations seules, 31 non raccordés. [Preuves](INT-09A-PREUVES.md). 13 P0 ouvertes.

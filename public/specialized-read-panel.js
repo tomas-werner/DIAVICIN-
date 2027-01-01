@@ -2,6 +2,8 @@
  const $=id=>document.getElementById(id);
  const memberMode={domain:'admin',view:'members',title:'Membres et rôles — agrégats sans identités',fields:['label','member_count','permissions'],labels:['Rôle','Adhésions','Permissions déclarées']};
  const modes={
+ 'workflow|Exceptions':{domain:'workflow',view:'exceptions',title:'Dossiers génériques rejetés ou annulés — aucune résolution automatique',fields:['module','form','status','pending_count'],labels:['Module','Formulaire','Statut','Dossiers']},
+ 'ged|Scan OCR':{domain:'ged',view:'scan_queue',title:'Documents à vérifier par rattachement — aucun scan déclenché',fields:['attachment_state','document_count','review_status'],labels:['Rattachement','À vérifier','Contrôle']},
  'ged|Documents':{domain:'ged',view:'documents',title:'Registre GED — compteurs de rattachement sans fichier',fields:['attachment_state','document_count','review_status'],labels:['Rattachement','Documents','Contrôle']},
  'ged|Validation OCR':{domain:'ged',view:'ocr_review',title:'Statuts OCR enregistrés — aucune validation depuis cette vue',fields:['ocr_status','document_count','review_status'],labels:['Statut enregistré','Documents','Contrôle']},
  'admin|Utilisateurs':memberMode,
@@ -13,8 +15,8 @@
 
  'rh|Congés & absences':{domain:'hr',view:'leave_scope',title:'Mes habilitations de revue des congés — aucun salarié ni solde',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
  'paie|Éléments de paie':{domain:'hr',view:'payroll_prepare_scope',title:'Mes habilitations de préparation/approbation — aucun montant de paie',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
- 'rh|Employés':{domain:'hr',view:'scope',title:'Mes habilitations RH — aucun dossier salarié',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
- 'paie|Bulletins':{domain:'hr',view:'scope',title:'Mes habilitations paie — aucun bulletin',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
+ 'rh|Employés':{domain:'hr',view:'employee_scope',title:'Mes habilitations RH — aucun dossier salarié',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
+ 'paie|Bulletins':{domain:'hr',view:'payroll_read_scope',title:'Mes habilitations paie — aucun bulletin',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
  'controle|KPI 192':{domain:'bi',view:'mappings',title:'Couverture des 192 mappings KPI (aucune mesure)',fields:['code','unit','scope_count','approved_current','stale_dictionary','measure_status'],labels:['KPI','Unité','Périmètres enregistrés','Mappings approuvés et datés','Dictionnaire ancien','Mesure']},
  'referentiels|Unités & nomenclatures':{domain:'master',view:'units',title:'Unités observées sur articles actifs validés — pas de nomenclature certifiée',fields:['unit','item_count','scope_status'],labels:['Unité','Articles','Périmètre']},
  'referentiels|Taxes & devises':{domain:'master',view:'currencies',title:'Devises observées des tarifs validés et en vigueur — aucun taux fiscal ou de change',fields:['currency','tariff_count','scope_status'],labels:['Devise','Tarifs','Périmètre']},

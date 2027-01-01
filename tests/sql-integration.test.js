@@ -30,6 +30,7 @@ try{
   for(const version of [1,2])await db.query("insert into trade_items(company_id,id,version,code,label,unit,active,status,author_id,approver_id) values($1,$2,$3,'TEST','TEST',$4,true,'Validé',$5,$6)",[u.companyId,item,version,version===1?'ANCIEN':i===0?'TEST-A':'TEST-B',u.userId,approver]);
  }
  await db.query("insert into documents(company_id,ocr_status) values($1,'a_verifier'),($1,'a_verifier'),($2,'rejete')",[users[0].companyId,users[1].companyId]);
+ await db.query("insert into records(company_id,module,form,status) values($1,'crm','Réclamations','Rejeté'),($2,'crm','Réclamations','Annulé'),($1,'paie','Bulletins','Rejeté')",[users[0].companyId,users[1].companyId]);
  await db.exec('set role diavicin_app');
  const client={query:async(...args)=>{try{return await db.query(...args)}catch(e){console.error(e.message);throw e}},end:async()=>{}};
  const run=(user,fn)=>withDb({DATABASE_URL:'fixture',VERCEL_ENV:'preview',DIAVICIN_DB_PREVIEW_ENABLED:'1'},fn,{user,connect:async()=>client});
@@ -45,6 +46,12 @@ try{
  const gedA=await run(a,c=>specializedRead(c,a,{domain:'ged',view:'ocr_review'}));
  const gedB=await run(b,c=>specializedRead(c,b,{domain:'ged',view:'ocr_review'}));
  assert(gedA.ok);assert(gedB.ok);assert.equal(gedA.result.rows[0].document_count,2);assert.equal(gedA.result.rows[0].ocr_status,'a_verifier');assert.equal(gedB.result.rows[0].document_count,1);assert.equal(gedB.result.rows[0].ocr_status,'rejete');
+ const exA=await run(a,c=>specializedRead(c,a,{domain:'workflow',view:'exceptions'}));
+ const exB=await run(b,c=>specializedRead(c,b,{domain:'workflow',view:'exceptions'}));
+ assert(exA.ok);assert(exB.ok);assert.deepEqual(exA.result.rows,[{module:'crm',form:'Réclamations',status:'Rejeté',pending_count:1}]);assert.deepEqual(exB.result.rows,[{module:'crm',form:'Réclamations',status:'Annulé',pending_count:1}]);
+ const scanA=await run(a,c=>specializedRead(c,a,{domain:'ged',view:'scan_queue'}));
+ const scanB=await run(b,c=>specializedRead(c,b,{domain:'ged',view:'scan_queue'}));
+ assert(scanA.ok);assert(scanB.ok);assert.equal(scanA.result.rows[0].document_count,2);assert.deepEqual(scanB.result.rows,[]);
  const leaveA=await run(a,c=>specializedRead(c,a,{domain:'hr',view:'leave_scope'}));
  const leaveB=await run(b,c=>specializedRead(c,b,{domain:'hr',view:'leave_scope'}));
  assert(leaveA.ok);assert(leaveB.ok);assert.equal(leaveA.result.rows[0].active_count,1);assert.equal(leaveB.result.rows[0].active_count,0);

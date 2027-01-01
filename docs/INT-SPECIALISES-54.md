@@ -27,7 +27,7 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | workflow | Délégations | Non raccordé UI/API spécialisée |
 | workflow | Relances | Non raccordé UI/API spécialisée |
 | workflow | Notifications | Non raccordé UI/API spécialisée |
-| workflow | Exceptions | Non raccordé UI/API spécialisée |
+| workflow | Exceptions | Consultation partielle |
 | compta | Plan comptable | Consultation partielle |
 | compta | Écritures | Consultation partielle |
 | compta | Journaux | Consultation partielle |
@@ -53,10 +53,10 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | paie | Avances personnel | Non raccordé UI/API spécialisée |
 | paie | Déclarations sociales | Non raccordé UI/API spécialisée |
 | ged | Documents | Consultation partielle |
-| ged | Scan OCR | Non raccordé UI/API spécialisée |
+| ged | Scan OCR | Consultation partielle |
 | ged | Validation OCR | Consultation partielle |
 | ged | Classement GED | Non raccordé UI/API spécialisée |
 | ged | Versions | Non raccordé UI/API spécialisée |
 | ged | Signatures | Non raccordé UI/API spécialisée |
 
-Total : 54 ; 17 consultations partielles, 4 habilitations seules, 33 non raccordés. Achevés avec preuve réelle : 0.
+Total : 54 ; 19 consultations partielles, 4 habilitations seules, 31 non raccordés. Achevés avec preuve réelle : 0.

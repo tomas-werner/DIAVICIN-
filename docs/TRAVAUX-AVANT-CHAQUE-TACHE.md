@@ -957,3 +957,6 @@ Travaux : exploiter la lecture tenant des lignes du ledger par période et les d
 
 ### INT-03B — Commercial / référentiels
 Travaux : unités et devises observées dans articles/tarifs versionnés ; tester la dernière version, séparation A/B, droits excessifs, refus produit externe et absence de taux inventés. Restant : nomenclatures, taxes et change approuvés, portails isolés.
+
+### INT-04B — Immobilier / locatif
+Travaux : compter les états canoniques par titre et programme, signaler revendications/sources incohérentes, sans décision de disponibilité ; tester isolation et refus de rôle externe. Locatif et portails restent dépendants des modèles canoniques et de la portée par dossier.

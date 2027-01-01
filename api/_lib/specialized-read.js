@@ -14,6 +14,15 @@ const masterViews=Object.freeze({
  join public.trade_items i on i.company_id=t.company_id and i.id=t.item_id and i.version=t.item_version order by p.code,i.code,t.id limit $2 offset $3`
 });
 const propertyViews=Object.freeze({
+ availability:`select t.title_ref,p.code as program_code,u.availability,count(*)::int as unit_count,
+ count(*) filter(where exists(select 1 from public.record_lot_claims c where c.company_id=u.company_id and c.lot_id=u.record_id))::int as claims_present,
+ count(*) filter(where r.module<>'stock' or r.form<>'Lots / unités' or r.status<>'Validé')::int as sources_to_review
+ from public.imm_unit u join public.imm_level l on l.company_id=u.company_id and l.id=u.level_id
+ join public.imm_building b on b.company_id=l.company_id and b.id=l.building_id
+ join public.imm_program p on p.company_id=b.company_id and p.id=b.program_id
+ join public.imm_land t on t.company_id=p.company_id and t.id=p.land_id
+ join public.records r on r.company_id=u.company_id and r.id=u.record_id
+ where u.company_id=$1 group by t.title_ref,p.id,p.code,u.availability order by t.title_ref,p.code,p.id,u.availability limit $2 offset $3`,
  land:`select t.title_ref,t.version,r.module as source_module,r.form as source_form,r.status as source_status
  from public.imm_land t join public.records r on r.company_id=t.company_id and r.id=t.record_id
  where t.company_id=$1 order by t.title_ref,t.id limit $2 offset $3`,
@@ -79,6 +88,10 @@ export async function specializedRead(client,user,query={}){
  if(domain==='admin'&&view==='members')params.push(Object.keys(ROLES));
  if(domain==='workflow')params.push(JSON.stringify(Object.entries(RECORD_FORMS).flatMap(([module,forms])=>forms.filter(form=>allowedForm(module,form)).map(form=>({module,form})))));
  const result=await client.query(d.views[view],params);
+ if(domain==='property'&&view==='availability'){
+  if(result.rows.length>50||result.rows.some(r=>typeof r.title_ref!=='string'||!r.title_ref.trim()||typeof r.program_code!=='string'||!r.program_code.trim()||!['draft','available','reserved','vefa','sold','unavailable'].includes(r.availability)||!Number.isSafeInteger(r.unit_count)||r.unit_count<1||![r.claims_present,r.sources_to_review].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=r.unit_count)))throw new DbError('disponibilites_incoherentes');
+  return {domain,view,offset,readOnly:true,rows:result.rows.map(({title_ref,program_code,availability,unit_count,claims_present,sources_to_review})=>({title_ref,program_code,availability,unit_count,claims_present,sources_to_review,decision_status:'ND — disponibilité opérationnelle non prouvée'}))};
+ }
  if(domain==='master'&&['units','currencies'].includes(view)){
   const units=view==='units',key=units?'unit':'currency',count=units?'item_count':'tariff_count';
   if(result.rows.length>50||result.rows.some(r=>typeof r[key]!=='string'||!r[key].trim()||r[key].length>120||!units&&r[key]!=='MAD'||!Number.isSafeInteger(r[count])||r[count]<1))throw new DbError('referentiel_agrege_incoherent');

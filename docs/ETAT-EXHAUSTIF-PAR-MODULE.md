@@ -412,3 +412,6 @@ Consultation partielle par période des lignes postées, tenant, droits lecture 
 
 ### INT-03B — Référentiels commerciaux
 Consultations partielles unités et devises à partir des dernières versions validées ; test SQL A/B positif et test unitaire. Ni nomenclature certifiée ni taux fiscal/change. Voir docs/INT-03-integration-achats.md.
+
+### INT-04B — Disponibilités immobilières
+Lecture spécialisée complémentaire d'un formulaire générique, par titre/programme, anomalies et revendications distinctes. Aucun effet métier. Compteurs des 54 spécialisés inchangés. Voir docs/INT-04-integration-immobilier.md.

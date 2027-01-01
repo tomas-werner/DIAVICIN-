@@ -43,3 +43,9 @@ Ces commits consignent uniquement l'état vérifié de chaque lot. Ils ne valent
 - Tests ciblés passés : int08a-ged-read, gedassets, cloudinaryged238, ocr-intake.
 - État : lecture GED/OCR et garde-fous testés; versions, quarantaine persistée et validation humaine restent ouvertes. int09b-ged-versions bloque sans PGlite.
 - Commit checkpoint : documentation/to-do seulement; le lot reste partiel.
+
+## HIST04
+
+- Tests ciblés passés : historical-qualification, historical-migration-plan, registry-288.
+- État : inventaire ordinal/dry-run testés (115 formulaires, 1 645 champs); provenance et décisions métier manquantes, aucune migration effective.
+- Commit checkpoint : documentation/to-do seulement; le lot reste partiel.

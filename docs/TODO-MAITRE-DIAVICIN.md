@@ -1,7 +1,7 @@
 # DIAVICIN — To-do list maître réconciliée
 Date de consolidation : 31/12/2026, Africa/Casablanca. Référence main vérifiée avant ce commit : `05b1608b2d949dab836bfd6dcfc9729bf7b0dc6fd60e5bcaf49e931badc33e84`. Ce registre prime pour l'état courant ; les journaux antérieurs restent des preuves historiques, non des to-do actuelles. Ne pas supprimer le brainstorm, les formulaires ou les KPI existants.
 
-**État vérifié au 01/01/2027 :** ROAD-02 `4e2c928c8673` est le HEAD distant avant COL-02, parent ERP-07 `96da26123233`. 581 fichiers publics vérifiés, suite locale 263/263 + contrôle KPI sur ce HEAD puis 264/264 + contrôle KPI avec COL-02. Les références aux anciens déploiements, à des versions et aux dates antérieures ci-dessous sont historiques et non réattestées. Aucun déploiement Preview effectué ni production autorisée dans cette reprise. Voir [COL-02](COL-02-veille-et-metadonnees.md).
+**État vérifié au 01/01/2027 :** ROAD-02 `4e2c928c8673` est le HEAD distant avant COL-02, parent ERP-07 `96da26123233`. 581 fichiers publics vérifiés, suite locale 263/263 + contrôle KPI sur ce HEAD puis 264/264 + contrôle KPI avec COL-02. Les lots suivants COL-02 `6d84b06ccae3` et ERP-08 `a3e934c94793` ont été publiés et relus. ERP-09 prépare le plan de recette et corrige la garde P0 ; 266 suites locales et contrôle KPI, voir section 8.8. Les références aux anciens déploiements, à des versions et aux dates antérieures ci-dessous sont historiques et non réattestées. Aucun déploiement Preview effectué ni production autorisée dans cette reprise. Voir [COL-02](COL-02-veille-et-metadonnees.md).
 
 ## Périmètre et méthode
 - Arborescence Git récursive non tronquée : 531 fichiers (540 entrées en incluant les répertoires). Historique des 15 derniers commits vérifié. 19 documents Markdown sous docs, README, et api/_lib/daily-plan.js relus, 0 issue ouverte retournée par GitHub. Pas de fichier TODO/backlog/roadmap documentaire autonome identifié avant cette consolidation ; roadmap et backlogs sont notamment dans SYNTHESE-PDF.md et public/roadmapcdc.js.
@@ -23,7 +23,8 @@ Date de consolidation : 31/12/2026, Africa/Casablanca. Référence main vérifi�
 | ERP-02..07 | En cours — contrats locaux | Sections 6–7 ; ERP-07 96da26123233 | Intégration, règles métier et preuves réelles restantes. |
 | ROAD-02 / COL-02 | ROAD-02 effectué ; COL-02 préparé et Crossref public vérifié | 4e2c928c8673 ; [COL-02](COL-02-veille-et-metadonnees.md) | OpenAlex 429, services externes et intégration ; ERP-08B suivant. |
 | ERP-08B/C | En cours — contrats GED/OCR/Copilot locaux | [ERP-08](ERP-08-ged-copilot-ia.md) | Stockage, scan, OCR, IA et intégration réelle non prouvés. |
-| ERP-09..10 | Restant / en cours local | Sections 2–8 | Recette, pilote et P0. |
+| ERP-09A/B/C | En cours — recette et garde P0 préparées | [ERP-09](ERP-09-recette-exploitation-p0.md) | Recette réelle, sauvegarde DB, intégrations, décisions et 13 preuves ouvertes. |
+| ERP-10 | Différé après pilote | ERP-09 | Besoin sectoriel confirmé après pilote. |
 
 ## 2. File de travail exécutable jusqu'à clôture
 L'ordre respecte le plan quotidien du 31/12 et priorise les preuves P0. Les préparations indépendantes avancent en attendant les actions personnelles ; ne jamais contourner une porte ni annoncer un GO. Un commit/main par lot borné, pas de déploiement Production.
@@ -45,10 +46,10 @@ L'ordre respecte le plan quotidien du 31/12 et priorise les preuves P0. Les pré
 | 13 ERP-07 | En cours — confidentialité et revue préparées | RH : dossier/contrat/temps/congés ; paie : base, CNSS/AMO/IR, règles datées période/job, déclarations, journal comptable et confidentialité ; tests fictifs | Valider règles et droits expert, RH/paie DIAVIFIN à qualifier sans copie |
 | 14 ERP-08A/COL-02 | En cours — code local et GET Crossref prouvés | Crossref métadonnées/licences (test autorisé), OpenAlex après quota, veille GitHub/Firecrawl public, Context7, Playwright/DevTools local, registre licences ; pas de collecte commerciale Semantic Scholar sans licence | Quota 429, navigateur local, compte Firecrawl FREE ; NVIDIA Developer prototypage uniquement |
 | 15 ERP-08B/C | En cours — GED/OCR et Copilot préparés | GED/authenticated/preset signé, vérification octets/hash/MIME, antivirus, quarantaine, OCR multi-pages, validation humaine, registre fichiers/versions, signature et restauration ; Muse/NVIDIA prototype sur documents fictifs | Cloudinary FREE sécurisé, droit fournisseur, clé jamais chat ; preuve réelle indispensable |
-| 16 ERP-09A | Restant | Recette par fiche signable (288), matrice 10 + 18 UAT + 6 SEC + 12 NFR, PR-001..010, preuves versionnées/rollback, CI, ASVS, perf/accessibilité, navigateur 1440/390/320 | Preview Vercel ; Yassine signe personnellement |
-| 17 ERP-09B | Restant | Industrialisation : migrations modèles 162/20, pilote 19/ORO 15 distincts, sauvegardes/RPO/RTO, isolation des trois produits, jobs/retries/outbox/idempotence, observabilité, support, SLA, PRA/PCA, formation FR/AR si confirmé, réversibilité et SBOM | Cible DB, ADR, accès sécurisés, usage FREE conforme |
-| 18 ERP-09C | Bloqué Yassine | Fermer 13 portes par preuves effectives et approbations des responsables, GO/NO-GO explicite, import réel par Yassine uniquement après GO | Toutes portes ouvertes ; interdit de promouvoir Production en cours |
-| 19 ERP-10 | Restant P2/P3 après pilote | Flotte, transit, industrie, cabinets comptables, extensions services/BTP/commerce, API partenaires, BIM/GIS si besoin validé | Choix périmètre et licence, validation métier, aucun développement sectoriel non justifié |
+| 16 ERP-09A | En cours — plan 288 formulaires / 46 scénarios / 10 PR | Recette par fiche signable (288), matrice 10 + 18 UAT + 6 SEC + 12 NFR, PR-001..010, preuves versionnées/rollback, CI, ASVS, perf/accessibilité, navigateur 1440/390/320 | Preview Vercel ; Yassine signe personnellement |
+| 17 ERP-09B | En cours — contrôles manifeste fictif, runbook préparé | Industrialisation : migrations modèles 162/20, pilote 19/ORO 15 distincts, sauvegardes/RPO/RTO, isolation des trois produits, jobs/retries/outbox/idempotence, observabilité, support, SLA, PRA/PCA, formation FR/AR si confirmé, réversibilité et SBOM | Cible DB, ADR, accès sécurisés, usage FREE conforme |
+| 18 ERP-09C | En cours local — garde P0 corrigée ; preuves réelles bloquées | Fermer 13 portes par preuves effectives et approbations des responsables, GO/NO-GO explicite, import réel par Yassine uniquement après GO | Toutes portes ouvertes ; interdit de promouvoir Production en cours |
+| 19 ERP-10 | Différé P2/P3 après pilote non validé | Flotte, transit, industrie, cabinets comptables, extensions services/BTP/commerce, API partenaires, BIM/GIS si besoin validé | Choix périmètre et licence, validation métier, aucun développement sectoriel non justifié |
 
 Note ordre : lorsque 01–03 sont prêts localement mais la DB bloquée, préparer les contrats de 04–17 sans prétendre les activer ; le plan quotidien exige aussi snapshots et recette signable avant l'intégration finale. Retour prioritaire aux preuves P0 dès disponibilité de la cible. Aucun élément bloqué par données/secret n'autorise l'emploi de données réelles.
 
@@ -329,9 +330,9 @@ Les détails par module et historique restent dans les sections 1–7. Ordre aju
 - [ ] INT-06 / ERP-07 / M15–16 : dossiers, congés, temps, paie, règles CNSS/AMO/IR datées approuvées, confidentialité et rapprochement comptable.
 - [ ] INT-07 / M23, M25–27 : administration, rôles, workflows, portails et séparation des trois produits ; usage interne, facturation SaaS non prioritaire.
 - [ ] UX-02 : vérifier UX-P1 sur 1440/390/320, contrastes, clavier, dialogues longs, tableaux mobiles, états vide/erreur/chargement, filtres, recherche et navigation. Réduire doubles saisies ; ne pas changer les règles métier pour le design.
-- [ ] ERP-09A : recette signable 288 formulaires, 10+18 UAT+6 SEC+12 NFR, PR-001..010, tests des parcours transversaux, preuve Preview FREE et lien testable.
-- [ ] ERP-09B : migrations et mappings 162/20, pilote 19/ORO 15 distincts, sauvegardes/restauration, jobs, observabilité, performance, documentation et formation selon besoins.
-- [ ] ERP-09C : clôture des 13 P0 sur preuves réelles et décisions humaines ; GO/NO-GO explicite avant données réelles.
+- [ ] ERP-09A (plan local vérifié, aucune signature) : recette signable 288 formulaires, 10+18 UAT+6 SEC+12 NFR, PR-001..010, tests des parcours transversaux, preuve Preview FREE et lien testable.
+- [ ] ERP-09B (contrôle manifeste fictif, exploitation non prouvée) : migrations et mappings 162/20, pilote 19/ORO 15 distincts, sauvegardes/restauration, jobs, observabilité, performance, documentation et formation selon besoins.
+- [ ] ERP-09C (garde locale corrigée, toutes portes ouvertes) : clôture des 13 P0 sur preuves réelles et décisions humaines ; GO/NO-GO explicite avant données réelles.
 - [ ] ERP-10 : extensions sectorielles uniquement après pilote et besoin confirmé ; IA avancée, BIM/GIS et automatisations facultatives après socle.
 Jalons : A collecte/GED ; B persistance et premier parcours immobilier complet ; C finance/achats/stock ; D immobilier/services/RH ; E BI et UX ; F recette et pilote. Pas de dates inventées : chaque jalon dépend de preuves et des accès disponibles.
 
@@ -343,3 +344,6 @@ Main ROAD-02 4e2c928c8673, parent ERP-07 96da26123233 confirmés ; 581 fichiers 
 
 ### 8.7 ERP-08B/C
 COL-02 publié sur main 6d84b06ccae3. GED/OCR et Copilot préparés sous contrats de revue synthétiques ; 265/265 suites + contrôle KPI. Aucun upload, OCR ou appel IA réel, aucune route ajoutée ; voir [ERP-08](ERP-08-ged-copilot-ia.md). Prochain ERP-09, maintien 13 P0 ouvertes.
+
+### 8.8 ERP-09A/B/C — état courant
+ERP-08 publié sur main a3e934c94793. Plan de recette : 288 formulaires, 2 304 contrôles écran, 46 scénarios, 10 PR, 0 signé. Correction affichage 13 P0 et refus auto-GO même liste vide ; preuve de sauvegarde fictive et dry-run DB ; 266/266 suites + contrôle KPI. Chromium binaire absent ; lockfile pg généré et npm ci/import réussis, aucune connexion PostgreSQL ni Preview. Voir [ERP-09](ERP-09-recette-exploitation-p0.md). ERP-10 différé après pilote, aucun code sectoriel démarré. Prochaine priorité INT-01 (intégration DB/UI) et preuves externes dès accès sécurisé. Production NO-GO.

@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {validUuid} from './auth.js';
+import {validUuid,can} from './auth.js';
 import {DbError,buildInsertRecord,buildListRecords} from './db.js';
 import {RECORD_FORMS} from './record-catalog.js';
 import {allowedForm,needsLotClaim,specializedModules,validateNativeFields} from './record-contract.js';
@@ -55,7 +55,7 @@ export async function listRecords(client,user,query={}){
   const visible=Object.entries(RECORD_FORMS).flatMap(([module,forms])=>forms.filter(form=>allowedForm(module,form)).map(form=>({module,form})));
   built.text=built.text.replace('where company_id=$1','where company_id=$1 and not (module=any($7::text[])) and exists (select 1 from jsonb_to_recordset($8::jsonb) as allowed(module text,form text) where allowed.module=records.module and allowed.form=records.form)');
   built.values.push([...BLOCKED_MODULES],JSON.stringify(visible));
-  return {records:(await client.query(built.text,built.values)).rows};
+  return {records:(await client.query(built.text,built.values)).rows.map(({created_by,...r})=>({...r,editable:created_by===user.userId&&can(user.role,'update')&&['Brouillon','Rejeté'].includes(r.status)}))};
 }
 export async function createRecord(client,user,input={}){
   const {module,form,lotId}=input;if(!allowedForm(module,form))bad('formulaire_inconnu');

@@ -12,7 +12,7 @@ export function buildInsertRecord({companyId,module,form,data,amountHt,vatRate,a
 }
 export function buildListRecords({companyId,module,form,status,limit=50,offset=0}){
   const lim=Math.min(200,Math.max(1,Math.trunc(Number(limit)||50))),off=Math.min(100000,Math.max(0,Math.trunc(Number(offset)||0)));
-  return {text:`select id,module,form,status,data,amount_ttc,created_at,updated_at,row_version from public.records
+  return {text:`select id,module,form,status,data,amount_ttc,created_at,updated_at,row_version,created_by from public.records
     where company_id=$1 and ($2::text is null or module=$2) and ($3::text is null or form=$3)
     and ($4::text is null or status=$4) order by created_at desc,id limit $5 offset $6`,
     values:[companyId,module||null,form||null,status||null,lim,off]};

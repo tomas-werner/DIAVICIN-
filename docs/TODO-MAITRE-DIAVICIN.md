@@ -356,3 +356,6 @@ Main OCR-01 7f2c0d5e08bc confirmé ; Preview READY et HTTP 200 observés (pas de
 
 ### 8.11 INT-01B — création de brouillons serveur
 INT-01A 6f1b8fc3bb78 confirmé. UI de création explicite pour 114 formulaires génériques, contrôle d'identité au serveur, aucun repli ni retry automatique. 269/269 suites locales et contrôle KPI réussis, tests ciblés rejoués après garde identité. Les 5 formulaires avec réservation canonique restent en lecture ; 54 spécialisés et 115 historiques non raccordés. Restent édition, transitions, lot canonique et preuves PostgreSQL/recette ; production NO-GO.
+
+### 8.12 INT-01C — édition de brouillons serveur
+INT-01B a46b890d6cc8 confirmé. Édition PATCH des 114 formulaires sans revendication canonique, indicateur serveur d'éditabilité sans exposition du créateur, référence et version contrôlées. 270/270 suites locales et contrôle KPI réussis. Restent transitions, sélection lot canonique et preuves PostgreSQL/recette, production NO-GO.

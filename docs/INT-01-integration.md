@@ -10,3 +10,6 @@ B : création/édition et transitions explicites depuis l'espace serveur, contr�
 
 ## B — Création depuis le formulaire serveur
 114 créations génériques sans revendication de lot, champs typés du formulaire courant, référence/libellé requis, statut fixé par le serveur. Les 5 demandes de réservation restent en lecture seule jusqu'au sélecteur canonique. POST après contrôle session/permission, précondition d'identité côté API pour les nouvelles requêtes UI, aucune répétition automatique après erreur, relecture après succès. Pas de transfert local. Tests synthétiques ; pas de connexion DB réelle. Restent édition, transitions, sélecteur de lot, recette navigateur et PostgreSQL.
+
+## C — Édition de brouillons serveur
+En complément de B, édition explicite des 114 formulaires sans revendication de lot : seuls les brouillons/rejets appartenant au créateur sont proposés, avec permission update, référence immuable et version optimiste. L'API renvoie uniquement un indicateur éditable, sans identifiant de créateur. PATCH garde identité, contrôle de version et refus des réponses incohérentes, relecture après succès, aucune reprise automatique. Les 5 formulaires à lot canonique, les transitions, la recette navigateur et la preuve sur PostgreSQL réel restent ouverts.

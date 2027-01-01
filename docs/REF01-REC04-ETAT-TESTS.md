@@ -1,0 +1,9 @@
+# REF01 à REC04 — points de contrôle
+
+Ces commits consignent uniquement l'état vérifié de chaque lot. Ils ne valent pas clôture fonctionnelle; les lots restent partiels jusqu'aux preuves runtime et parcours listés dans la to-do.
+
+## REF01
+
+- Tests ciblés passés : int03a-master-read, int03b-reference-aggregates, refadmin, currencycdc199, dedupe.
+- État : tests de lecture/agrégats/dédoublonnage verts; mutations versionnées, six parcours et fusion auditée PostgreSQL restent ouverts.
+- Commit checkpoint : documentation/to-do seulement; le lot reste partiel.

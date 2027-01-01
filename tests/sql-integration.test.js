@@ -1,0 +1,38 @@
+import {PGlite} from '@electric-sql/pglite';
+import {pgcrypto} from '@electric-sql/pglite/contrib/pgcrypto';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {financeRead,financeViews} from '../api/_lib/finance-read.js';
+import {specializedRead,domainConfig} from '../api/_lib/specialized-read.js';
+import {withDb} from '../api/_lib/db.js';
+import {createRecord,listRecords,updateRecord} from '../api/_lib/record-store.js';
+const db=new PGlite({extensions:{pgcrypto}});
+const files=['schema','rls-force-proof','erp01b-preview','erp01d-preview-update','erp02a-journal-preview','erp05a-immobilier-preview','int02a-finance-read-preview','int03a-master-preview','int04a-immobilier-read-preview','int05a-kpi-bindings-preview','int06a-hr-access-preview'];
+try{
+ for(const name of files)await db.exec(readFileSync(new URL('../db/'+name+'.sql',import.meta.url),'utf8'));
+ const id=i=>'00000000-0000-4000-8000-'+String(i).padStart(12,'0');
+ const users=[1,2].map(i=>({role:'admin',product:'business',companyId:id(i),userId:id(i+2),email:'test'+i+'@example.invalid'}));
+ for(const u of users){
+  await db.query("insert into companies(id,name) values($1,'TEST')",[u.companyId]);
+  await db.query("insert into app_users(id,email,display_name,role) values($1,$2,'TEST','admin')",[u.userId,u.email]);
+  await db.query("insert into memberships values($1,$2,'admin')",[u.companyId,u.userId]);
+  await db.query("insert into finance_periods values($1,'TEST','2026-01-01','2026-12-31','Ouverte')",[u.companyId]);
+ }
+ await db.exec('set role diavicin_app');
+ const client={query:async(...args)=>{try{return await db.query(...args)}catch(e){console.error(e.message);throw e}},end:async()=>{}};
+ const run=(user,fn)=>withDb({DATABASE_URL:'fixture',VERCEL_ENV:'preview',DIAVICIN_DB_PREVIEW_ENABLED:'1'},fn,{user,connect:async()=>client});
+ const [a,b]=users,scope={module:'crm',form:'Prospects'},data={Référence:'TEST',Libellé:'Fictif'};
+ const created=await run(a,c=>createRecord(c,a,{...scope,data}));assert(created.ok,created.error);
+ const edit=await run(a,c=>updateRecord(c,a,{id:created.result.record.id,version:1,data:{...data,Libellé:'Modifié'}}));assert(edit.ok,edit.error);
+ assert.equal((await run(a,c=>listRecords(c,a,scope))).result.records[0].data.Libellé,'Modifié');
+ assert.equal((await run(b,c=>listRecords(c,b,scope))).result.records.length,0);
+ assert.equal((await db.query('select * from records')).rows.length,0);
+ for(const view of financeViews()){
+  const x=await run(a,c=>financeRead(c,a,{view,...(view==='balance'?{period:'TEST'}:{})}));assert(x.ok,view+' '+x.error);
+ }
+ for(const domain of ['master','property','bi','hr','admin','workflow'])for(const view of Object.keys(domainConfig(domain).views)){
+  const x=await run(a,c=>specializedRead(c,a,{domain,view}));assert(x.ok,view+' '+x.error);
+  if(domain==='bi')assert.equal(x.result.rows.length,50);
+ }
+ console.log('SQL embarqué • migrations, création, modification, relecture A/B, consultations INT-02 à INT-07 OK');
+}finally{await db.close()}

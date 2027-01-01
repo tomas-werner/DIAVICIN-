@@ -389,3 +389,6 @@ INT-05A 4bf4a15aa418 confirmé. Registre versionné et consultation de ses propr
 
 ### 8.22 INT-07A — administration/workflow
 INT-06A 11fdbfd2faee confirmé. Consultation agrégée des adhésions et de la société Business admin uniquement, file d'approbation générique sans mutation ; SaaS/Portail distincts et non ouverts. Voir [INT-07](INT-07-integration-admin.md) et [matrice 54](INT-SPECIALISES-54.md) : 11 consultations partielles, 2 habilitations seules, 41 non raccordés, 0 parcours spécialisé achevé. 280/280 suites locales et contrôle KPI réussis. Preuves DB, recette et 13 P0 restent. Production NO-GO.
+
+### 8.23 INT-SQL-01 — preuve SQL locale
+INT-07A c30715e78cd1 confirmé. Onze scripts SQL exécutés sur PGlite avec pgcrypto, données synthétiques, rôle applicatif, création/modification, relecture et séparation des sociétés A/B, consultations INT-02 à INT-07. 281 suites locales et contrôle KPI réussis. Cette preuve embarquée ne valide ni PostgreSQL hébergé, ni la concurrence multiconnexion, ni les migrations ou sauvegardes de l'environnement cible. 13 portes P0 ouvertes, production NO-GO.

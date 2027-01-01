@@ -49,3 +49,9 @@ Ces commits consignent uniquement l'état vérifié de chaque lot. Ils ne valent
 - Tests ciblés passés : historical-qualification, historical-migration-plan, registry-288.
 - État : inventaire ordinal/dry-run testés (115 formulaires, 1 645 champs); provenance et décisions métier manquantes, aucune migration effective.
 - Commit checkpoint : documentation/to-do seulement; le lot reste partiel.
+
+## DATA01
+
+- Tests ciblés passés : rlsproofcdc172, backupdrillcdc168, backup, neonpack236.
+- État : contrôles statiques et sauvegarde locale testés; convergence, rollback/concurrence et restauration indépendante RPO/RTO restent à prouver.
+- Commit checkpoint : documentation/to-do seulement; le lot reste partiel.

@@ -26,6 +26,25 @@ export async function touchSession(c,u,p){
 export async function revokeSession(c,u,p){
  await c.query('update public.auth_sessions set revoked_at=greatest(issued_at,clock_timestamp()) where company_id=$1 and user_id=$2 and jti=$3 and revoked_at is null',sessionKey(u,p));return true;
 }
+// Gestion personnelle : le JTI est un identifiant de ligne, jamais le jeton signé.
+export async function manageOwnSessions(c,u,p,operation,target=null){
+ const self=sessionKey(u,p);
+ if(!['list','revoke_other','revoke_others'].includes(operation)||
+    (operation==='revoke_other'&&(!validUuid(target)||target.toLowerCase()===p.jti.toLowerCase()))||
+    (operation!=='revoke_other'&&target!==null))throw new DbError('action_session_invalide',400);
+ // Le contrôle et l'action partagent la transaction et le verrou de la session courante.
+ if(!await touchSession(c,u,p))throw new DbError('session_revoquee_ou_inactive',401);
+ const active="revoked_at is null and expires_at>clock_timestamp() and last_seen>clock_timestamp()-interval '15 minutes'";
+ if(operation==='list'){
+  const r=await c.query(`select jti,issued_at,expires_at,last_seen,(jti=$3) as current from public.auth_sessions
+    where company_id=$1 and user_id=$2 and ${active} order by (jti=$3) desc,last_seen desc,jti limit 51`,self);
+  return {sessions:r.rows.slice(0,50),truncated:r.rows.length>50};
+ }
+ const r=await c.query(`update public.auth_sessions set revoked_at=greatest(issued_at,clock_timestamp())
+   where company_id=$1 and user_id=$2 and jti<>$3 and ${active}`+
+   (operation==='revoke_other'?' and jti=$4':'')+' returning jti',operation==='revoke_other'?[...self,target]:self);
+ return {revoked:r.rows.length};
+}
 export const durableRequired=env=>Boolean(env.VERCEL_ENV&&env.VERCEL_ENV!=='development');
 export async function sessionTransaction(env,user,fn,db=withDb){
  if(env.VERCEL_ENV!=='preview'||!validUuid(user?.companyId)||!validUuid(user?.userId)||!['business','portal','saas'].includes(user.product))return {ok:false,error:'session_preview_non_autorisee',status:503};

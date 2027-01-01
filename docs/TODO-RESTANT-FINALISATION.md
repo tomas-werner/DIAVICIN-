@@ -1,0 +1,43 @@
+# DIAVICIN — To-do restante, ordre de finalisation
+Reprise du 01/01/2027, parent vérifié e06228357d69. Préproduction fictive, FREE, aucun secret ou donnée réelle. Production NO-GO ; 0/13 portes P0 fermées. Cette liste complète le registre maître sans effacer les historiques.
+
+## A. Travaux autonomes (code, tests, preuves locales)
+- [x] INT-AUTH03 : gestion personnelle des sessions actives et révocation des autres sessions, sous identité et RLS ; aucun droit supplémentaire sur les autres sujets.
+- [ ] AUTH04 : récupération MFA avec codes à usage unique hachés, consommation atomique, anti-rejeu, révocation des sessions ; limiter également les tentatives pour identités inconnues sans données sensibles ; journaliser événements de sécurité sans facteur secret.
+- [ ] FIN01 : 6 écrans compta — plan de comptes versionné, journaux/périodes, écriture équilibrée et revue distincte, lettrage, clôture irréversible avec contrepassation, états rapprochés ; exercice fictif, aucune certification CGNC.
+- [ ] REF01 : 6 référentiels — tiers dédoublonnés et fusion auditée, sociétés/établissements, articles/services, taxes/devises, banques, unités/nomenclatures ; versions/validités et dépendances, pas de cession automatique.
+- [ ] ADM01 : 6 écrans — utilisateurs, rôles, sociétés, paramètres, audit, sauvegardes ; circuit de propositions et approbation distincte, révocation effective des droits, historisation ; conserver les anciennes versions.
+- [ ] WF01 : 6 écrans — approbations, circuits, délégations, relances, notifications, exceptions ; états/transitions, échéances, séparation des tâches, idempotence et file interne sans envoi réel.
+- [ ] PORT02 : 6 portails — relier les quatre types de dossier aux objets métier canoniques, demandes externes et consentements ; isolement sujet/tenant, révocation, aucun accès Business transversal.
+- [ ] SAAS02 : 6 écrans — cycle tenant/plan/abonnement/support/consommation/supervision ; simulation à prix zéro, aucun provisionnement/payement réel, opérateur distinct.
+- [ ] HR03 : 6 écrans RH et 6 paie — dossiers et actes synthétiques versionnés, circuits RH et paie séparés, absences, contrats, rapprochement, confidentialité ; calculs uniquement sur paramètres fictifs jusqu'à validation métier.
+- [ ] GED03 : 6 écrans — documents, scan/validation OCR, classement, versions, intentions de signature ; contrôle type/taille/empreinte, quarantaine, test fichiers fictifs, revue humaine obligatoire avant toute application.
+- [ ] HIST04 : 115 historiques — compléter correspondances ordinales, contrôler provenance et champs, doublons, cardinalités, tests dry-run ; aucune copie de sources privées dans le dépôt public, aucune suppression, aucune migration sans décisions métier.
+- [ ] DATA01 : scripts de preuve PostgreSQL versionnés, tests convergence des migrations, rôle sans BYPASSRLS, A/B + sans contexte + sujet, concurrence et rollback, sauvegarde indépendante avec restauration et métriques RPO/RTO.
+- [ ] REC04 : étendre la recette des 119 génériques et 54 spécialisés (lecture/écriture, approbations, erreurs, droits, clavier, mobile, accès), comparer preuves au registre 288 et 192 KPI ; audit accessibilité manuel et automatisé.
+
+Critère par formulaire : référentiel/modele métier, persistance transactionnelle, parcours UI/API, droits RLS/RBAC/ABAC, validation et audit, tests positifs/négatifs A/B, recette Preview. Une consultation/simulation ne compte pas comme achèvement. À date : 119 génériques en code, 54 spécialisés partiels, 115 historiques à qualifier, zéro spécialisé non raccordé. Les 22 anciens partiels n'ont pas été définitivement achevés.
+
+## B. Travaux distants soumis à autorisation ou saisie personnelle
+- [ ] Autorisation explicite de mutation Neon projet de recette, branche preuve-migrations (refus de permission déjà constaté). Appliquer les six migrations manquantes uniquement après autorisation, prouver puis demander l'autorisation séparée de la branche recette.
+- [ ] Configurer dans Vercel Preview le rôle diavicin_app et les variables de session/identités synthétiques par interface sécurisée, jamais dans le chat/git ; aucune promotion Production. Déclencher Preview actualisée avec preuve SHA.
+- [ ] Enrôler MFA téléphone et tester récupération sans communiquer les facteurs ; valider référentiels CGNC/paie et provenances historiques.
+- [ ] Cloudinary FREE : preset signé, livraison authentifiée, variables sécurisées, tests fichiers synthétiques ; aucun fichier réel.
+- [ ] Décision de visibilité GitHub privé et conditions FREE compatibles avec usage. Postman arrêté.
+
+## C. Clôture P0, une par une sur preuve
+1. Identité RBAC/ABAC : accès et refus rôles/tenant.
+2. Base : CRUD Preview durable et redémarrage.
+3. RLS : FORCE, A/B, contexte absent, compte non privilégié.
+4. Sessions : connexion réelle, révocation individuelle et globale, limiteur.
+5. MFA : enrôlement, anti-rejeu, récupération, révocation.
+6. Anti-double vente : deux transactions concurrentes, un seul commit.
+7. Audit : immutabilité, rollback, ancrage indépendant.
+8. CGNC : validation humaine, références et écriture équilibrée, contrepassation.
+9. GED : accès privé, OCR et validation humaine, quarantaine.
+10. Sauvegarde : restauration distante isolée, RPO/RTO mesurés.
+11. GitHub privé : décision et vérification absence de secret.
+12. Recette : parcours sur Preview, mobile et accessibilité, validation humaine.
+13. FREE : quotas et conditions vérifiés, procédures exploitation ; aucun paiement.
+
+Chaque porte nécessite preuve runtime identifiée et reproductible. Aucune fermeture sur une simple suite locale. ERP-10 après pilote seulement.

@@ -463,3 +463,6 @@ Consultation synthétique sous habilitation par salarié, révocation effective,
 Restauration fixture AES-GCM, manifestes et intentions GED sous périmètre. [Preuves](INT-OPS03-PREUVES.md). 54 partiels, 0 non raccordés, 0 habilitations seules, 13 P0 ouvertes.
 
 INT-REC03 (01/01/2027) : 20 migrations cumulées et 44 FORCE RLS locales, 54 spécialisés partiels, 115 historiques à qualifier ; 0/13 P0, Preview ancienne. Voir [preuves INT-REC03](INT-REC03-PREUVES.md).
+
+### INT-AUTH03 — Gestion personnelle des sessions
+Liste des sessions et révocation ciblée/globale des autres sessions sous RLS. Voir [preuves](INT-AUTH03-PREUVES.md) et [to-do restante priorisée](TODO-RESTANT-FINALISATION.md). 54 spécialisés partiels, 115 historiques à qualifier, 0/13 P0.

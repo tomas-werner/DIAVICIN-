@@ -47,6 +47,7 @@ function render(){renderKpi();nav();$('moduleTitle').textContent=module.icon+' '
 {const c=window.DIAVICIN_STRUCTURE?.classify(module.id);
 $('moduleMeta').textContent=module.forms.length+' formulaires · poste : '+$('role').value+' · boîte d’approbation : '+inboxCount()+' en attente'+(c?' · '+c.nav+' · '+c.productName+' · '+c.layerName+' · '+c.codes.join(', '):'');}
 $('formTitle').textContent=form;
+window.dispatchEvent(new CustomEvent('diavicin:record-context',{detail:{module:module.id,form}}));
 $('forms').innerHTML=module.forms.map(f=>`<button class="${f===form?'active':''}" aria-pressed="${f===form}" data-f="${esc(f)}">${esc(f)}</button>`).join('');
 document.querySelectorAll('#forms button').forEach(b=>b.onclick=()=>{form=b.dataset.f;page=0;render()});
 const rows=load(),q=$('filter').value.toLowerCase(),st=$('statusFilter').value;
@@ -105,7 +106,7 @@ $('exportBtn').onclick=()=>{const rows=load(),cols=fieldsFor(),cell=v=>{let s=St
 render();
 // --- Auth DIAVICIN (lot 1) ---
 window.DIAVICIN_USER=null;
-async function refreshSession(){try{const r=await fetch('/api/auth/me');const x=await r.json();window.DIAVICIN_USER=x.user;
+async function refreshSession(){window.dispatchEvent(new CustomEvent('diavicin:record-session',{detail:null}));try{const r=await fetch('/api/auth/me');const x=await r.json();window.DIAVICIN_USER=x.user;window.dispatchEvent(new CustomEvent('diavicin:record-session',{detail:x.user}));
   $('sessionBadge').textContent=x.user?('Connecté : '+x.user.name+' · '+x.user.role):(x.authConfigured?'Non connecté':'Auth non configurée');
   $('authState').textContent=x.user?('Session active — '+x.user.email+' ('+x.user.role+') · '+x.user.company):(x.authConfigured?'Connectez-vous avec votre compte DIAVICIN.':'Aucun compte configuré : fournir e-mail admin, hash mot de passe et secret de session en variables chiffrées.');
   $('logoutBtn').hidden=!x.user;$('loginForm').querySelector('button[type=submit]').hidden=Boolean(x.user);
@@ -115,7 +116,7 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();
   const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('loginEmail').value,password:$('loginPassword').value,totp:$('loginTotp').value})});
   const x=await r.json();$('loginPassword').value='';$('loginTotp').value='';
   $('authState').textContent=r.ok?('Bienvenue '+x.user.name):('Connexion refusée : '+(x.detail||x.error));refreshSession();});
-$('logoutBtn').onclick=async()=>{await fetch('/api/auth/logout',{method:'POST'});refreshSession();};
+$('logoutBtn').onclick=async()=>{window.dispatchEvent(new CustomEvent('diavicin:record-session',{detail:null}));await fetch('/api/auth/logout',{method:'POST'});refreshSession();};
 refreshSession();
 
 // --- OCR DIAVICIN : lecture locale, destination explicite, revue avant écriture ---

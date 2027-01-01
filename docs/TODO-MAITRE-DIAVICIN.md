@@ -350,3 +350,6 @@ ERP-08 publié sur main a3e934c94793. Plan de recette : 288 formulaires, 2 304 c
 
 ### 8.9 OCR-01 — scan et préremplissage métier
 Demande Yassine : extraction dès fichier choisi et données associées aux champs dédiés. Lecture locale JPG/PNG/WebP/PDF/TXT (Tesseract/PDF.js), choix cible, alias typés, absence de transfert si références multiples, fiche en Brouillon, aucun enregistrement automatique. Moteurs testés sur image/PDF scanné fictifs, build local et 267/267 suites + contrôle KPI. Restent Preview/navigateur, documents complexes/AR, GED serveur et validation. Voir [OCR-01](OCR-01-scan-pre-remplissage.md). Production NO-GO ; aucune porte fermée.
+
+### 8.10 INT-01A — lecture UI/API
+Main OCR-01 7f2c0d5e08bc confirmé ; Preview READY et HTTP 200 observés (pas de recette navigateur signée). Lecture explicite des 119 contrats génériques via API Preview, séparation des brouillons locaux, 54 spécialisés et 115 historiques exclus. 268/268 suites locales et contrôle KPI réussis. Voir [INT-01](INT-01-integration.md). Restent écritures UI, migrations et preuves PostgreSQL réelles, recette navigateur ; production NO-GO, 13 P0 ouvertes.

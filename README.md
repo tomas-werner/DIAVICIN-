@@ -3,7 +3,7 @@
 ERP complet en français pour société immobilière, tous les postes et toutes les fonctions : direction, foncier, projets, stock immobilier, CRM, ventes/VEFA, actes, chantier, achats, stocks, finance, comptabilité, fiscalité, banque, RH, paie, locatif, syndic, SAV, qualité, GED/OCR, BI et administration.
 
 ## État
-- Version 4.5.0, ROAD-02 et COL-02 après ERP-07 : 264/264 suites locales réussies, 13 portes P0 ouvertes ; liste maître et ordre d'exécution : [docs/TODO-MAITRE-DIAVICIN.md](docs/TODO-MAITRE-DIAVICIN.md). Aucun déploiement nouveau vérifié au 01/01/2027 ; alias historique non vérifié https://diavicin.vercel.app (connexion personnelle), production réelle NO-GO (`production_authorized:false`).
+- Version 4.5.0, ERP-08B/C après COL-02 : 265/265 suites locales réussies, 13 portes P0 ouvertes ; liste maître et ordre d'exécution : [docs/TODO-MAITRE-DIAVICIN.md](docs/TODO-MAITRE-DIAVICIN.md). Aucun déploiement nouveau vérifié au 01/01/2027 ; alias historique non vérifié https://diavicin.vercel.app (connexion personnelle), production réelle NO-GO (`production_authorized:false`).
 - Structure cahier des charges : 3 produits, 3 couches, IMM-01→15, CORE-01→14, navigation 10 entrées ; catalogue 29 modules / 173 formulaires / 35 postes + 115 formulaires DIAVIFIN / 1 645 champs copiés/adaptés.
 - Application sans données réelles.
 - Chaque formulaire affiche une ligne grisée d'exemple qui disparaît à la première saisie.
@@ -34,3 +34,5 @@ ERP complet en français pour société immobilière, tous les postes et toutes 
 - ERP-07 : [RH/paie et confidentialité](docs/ERP-07-rh-paie-confidentialite.md), préparés uniquement.
 
 - COL-02 : [veille et métadonnées FREE](docs/COL-02-veille-et-metadonnees.md), Crossref public vérifié, OpenAlex suspendu.
+
+- ERP-08B/C : [GED, OCR et Copilot](docs/ERP-08-ged-copilot-ia.md), contrats locaux uniquement.

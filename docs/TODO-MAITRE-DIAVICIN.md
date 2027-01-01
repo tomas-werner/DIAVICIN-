@@ -22,7 +22,8 @@ Date de consolidation : 31/12/2026, Africa/Casablanca. Référence main vérifi�
 | ERP-01D | En cours — contrats et harness local prêts | ERP-01D-A/B/C, sections 2 et 7 | Intégration DB/UI, concurrence, droits et recette réels. |
 | ERP-02..07 | En cours — contrats locaux | Sections 6–7 ; ERP-07 96da26123233 | Intégration, règles métier et preuves réelles restantes. |
 | ROAD-02 / COL-02 | ROAD-02 effectué ; COL-02 préparé et Crossref public vérifié | 4e2c928c8673 ; [COL-02](COL-02-veille-et-metadonnees.md) | OpenAlex 429, services externes et intégration ; ERP-08B suivant. |
-| ERP-08..10 | Restant / en cours local | Sections 2–8 | GED, Copilot, recette, pilote et P0. |
+| ERP-08B/C | En cours — contrats GED/OCR/Copilot locaux | [ERP-08](ERP-08-ged-copilot-ia.md) | Stockage, scan, OCR, IA et intégration réelle non prouvés. |
+| ERP-09..10 | Restant / en cours local | Sections 2–8 | Recette, pilote et P0. |
 
 ## 2. File de travail exécutable jusqu'à clôture
 L'ordre respecte le plan quotidien du 31/12 et priorise les preuves P0. Les préparations indépendantes avancent en attendant les actions personnelles ; ne jamais contourner une porte ni annoncer un GO. Un commit/main par lot borné, pas de déploiement Production.
@@ -43,7 +44,7 @@ L'ordre respecte le plan quotidien du 31/12 et priorise les preuves P0. Les pré
 | 12 ERP-06B | En cours — restitutions/contrôles préparés | Constructeur dashboard, filtres, comparaisons, drill-down, dimensions/snapshots/exports droits, budgets multi-axes, FP&A, coûts/marges, SPI/CPI, BFR, trois états et scénarios ; UAT BI | Calculs authentifiés + approbation métier |
 | 13 ERP-07 | En cours — confidentialité et revue préparées | RH : dossier/contrat/temps/congés ; paie : base, CNSS/AMO/IR, règles datées période/job, déclarations, journal comptable et confidentialité ; tests fictifs | Valider règles et droits expert, RH/paie DIAVIFIN à qualifier sans copie |
 | 14 ERP-08A/COL-02 | En cours — code local et GET Crossref prouvés | Crossref métadonnées/licences (test autorisé), OpenAlex après quota, veille GitHub/Firecrawl public, Context7, Playwright/DevTools local, registre licences ; pas de collecte commerciale Semantic Scholar sans licence | Quota 429, navigateur local, compte Firecrawl FREE ; NVIDIA Developer prototypage uniquement |
-| 15 ERP-08B | Restant | GED/authenticated/preset signé, vérification octets/hash/MIME, antivirus, quarantaine, OCR multi-pages, validation humaine, registre fichiers/versions, signature et restauration ; Muse/NVIDIA prototype sur documents fictifs | Cloudinary FREE sécurisé, droit fournisseur, clé jamais chat ; preuve réelle indispensable |
+| 15 ERP-08B/C | En cours — GED/OCR et Copilot préparés | GED/authenticated/preset signé, vérification octets/hash/MIME, antivirus, quarantaine, OCR multi-pages, validation humaine, registre fichiers/versions, signature et restauration ; Muse/NVIDIA prototype sur documents fictifs | Cloudinary FREE sécurisé, droit fournisseur, clé jamais chat ; preuve réelle indispensable |
 | 16 ERP-09A | Restant | Recette par fiche signable (288), matrice 10 + 18 UAT + 6 SEC + 12 NFR, PR-001..010, preuves versionnées/rollback, CI, ASVS, perf/accessibilité, navigateur 1440/390/320 | Preview Vercel ; Yassine signe personnellement |
 | 17 ERP-09B | Restant | Industrialisation : migrations modèles 162/20, pilote 19/ORO 15 distincts, sauvegardes/RPO/RTO, isolation des trois produits, jobs/retries/outbox/idempotence, observabilité, support, SLA, PRA/PCA, formation FR/AR si confirmé, réversibilité et SBOM | Cible DB, ADR, accès sécurisés, usage FREE conforme |
 | 18 ERP-09C | Bloqué Yassine | Fermer 13 portes par preuves effectives et approbations des responsables, GO/NO-GO explicite, import réel par Yassine uniquement après GO | Toutes portes ouvertes ; interdit de promouvoir Production en cours |
@@ -319,7 +320,7 @@ Sites : docs PostgreSQL, Neon, Supabase, Cloudinary, Vercel, Crossref, OpenAlex 
 Les détails par module et historique restent dans les sections 1–7. Ordre ajusté pour réduire l'écart entre contrats et usage réel ; travaux indépendants en parallèle logique lorsque DB/Preview bloqués.
 - [x] ROAD-02 : consolider directives, architecture et roadmap dans ce registre (documentation uniquement).
 - [ ] COL-02 / ERP-08A (partiel : Crossref HTTP 200 et adaptateur testés, OpenAlex suspendu) : tester Crossref public, reprise OpenAlex après quota, alternatives bibliographiques autorisées, cache/dédoublonnage DOI, retry borné et registre des sources ; aucune facturation.
-- [ ] ERP-08B / M21 : GED versionnée, empreinte, MIME, OCR multi-pages, revue humaine, classement, recherche, restauration ; intégration Cloudinary sur fixtures.
+- [ ] ERP-08B/C / M21 (contrats et tests locaux prêts) : GED versionnée, empreinte, MIME, OCR multi-pages, revue humaine, classement, recherche, restauration ; intégration Cloudinary sur fixtures.
 - [ ] INT-01 / ERP-01D : DB isolée, driver/lockfile, migrations, 12 preuves réelles, droits, concurrence et restauration ; connecter les 119 contrats génériques préparés, spécialiser les 54 autres et qualifier les 115 historiques. Pas de données réelles.
 - [ ] INT-02 / ERP-02 / M11–14 : journal CGNC, contrepassation, clôture, fiscalité datée, banque/lettrage, trésorerie et séquestres ; rapprochements exacts et validation expert.
 - [ ] INT-03 / ERP-03–04 / M09–10, M24 : tiers/articles/tarifs, ventes/achats, 3-way match, budget/engagement, stock physique FIFO/CMP approuvé, inventaire et concurrence.
@@ -339,3 +340,6 @@ Avant chaque lot : vérifier main, fichiers concernés, plan et sources ; après
 
 ### 8.6 Reprise 01/01/2027 — COL-02
 Main ROAD-02 4e2c928c8673, parent ERP-07 96da26123233 confirmés ; 581 fichiers vérifiés, 263/263 suites baseline + contrôle KPI réussis. COL-02 : 264/264 suites + contrôle KPI, source et limites dans [COL-02](COL-02-veille-et-metadonnees.md). GitHub Actions uniquement si nécessaire, tests locaux prioritaires, commits bornés, pas de répétition des bilans. Production NO-GO ; aucune porte fermée.
+
+### 8.7 ERP-08B/C
+COL-02 publié sur main 6d84b06ccae3. GED/OCR et Copilot préparés sous contrats de revue synthétiques ; 265/265 suites + contrôle KPI. Aucun upload, OCR ou appel IA réel, aucune route ajoutée ; voir [ERP-08](ERP-08-ged-copilot-ia.md). Prochain ERP-09, maintien 13 P0 ouvertes.

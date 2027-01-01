@@ -13,3 +13,9 @@ Ces commits consignent uniquement l'état vérifié de chaque lot. Ils ne valent
 - Tests ciblés passés : int07a-admin-workflow, int07b-audit, accessreview, companyparams160, audittrailcdc163.
 - État : agrégats, audit et revue d'accès testés; révocation effective, approbation distincte et six parcours persistants restent ouverts.
 - Commit checkpoint : documentation/to-do seulement; le lot reste partiel.
+
+## WF01
+
+- Tests ciblés passés : int09a-exceptions-scan, workflowsla, workflow.
+- État : exceptions/SLA/CRUD générique testés; circuits, délégations durables et idempotence restent ouverts. int09c-workflow-drafts bloque sans PGlite.
+- Commit checkpoint : documentation/to-do seulement; le lot reste partiel.

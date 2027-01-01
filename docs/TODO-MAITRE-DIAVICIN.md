@@ -413,3 +413,6 @@ Habilitations propres Congés & absences et Éléments de paie ; 15 consultation
 
 ### INT-08A — GED (01/01/2027)
 Deux consultations agrégées de métadonnées uniquement ; 17 consultations partielles, 4 habilitations seules, 33 non raccordés, 0 preuve métier complète. Cloudinary non sollicité, migration distante non exécutée, 13 P0 ouvertes.
+
+### INT-HIST-02 — Registre unique 288
+[Registre généré](REGISTRE-288.md) : 173 natifs (119 génériques + 54 spécialisés) + 115 historiques en brouillon, 288 entrées inventoriées avec statut explicite, contrôle anti-dérive. Les 115 décisions de fusion/migration restent non validées ; aucune donnée ni code privé ajouté, aucune écriture historique activée.

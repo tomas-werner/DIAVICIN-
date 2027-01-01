@@ -966,3 +966,6 @@ Travaux : scopes par action pour congés et préparation paie, sans données ind
 
 ### INT-08A — GED/OCR
 Travaux : agrégats de métadonnées sans fichiers, migration SELECT colonnes limitée, refus produit/rôle, RLS tenant A/B, aucun OCR validé automatiquement. Restant : stockage privé, scan, preuves documentaires et revue humaine.
+
+### INT-HIST-02 — Registre 288
+Travaux : réconcilier les contrats natifs et matrice spécialisée avec les 115 ordinals historiques, classifier les priorités de revue, vérifier unicité et dérive. Pas de fusion destructive ni migration automatique.

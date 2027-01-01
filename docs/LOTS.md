@@ -414,3 +414,6 @@ Deux contrôles d'habilitations propres par action, aucune donnée de dossier ni
 
 ### INT-08A — GED/OCR
 Deux consultations de métadonnées ; migration de lecture préparée, test SQL embarqué A/B avec fixtures. Aucune lecture de fichier ni validation humaine attestée. Voir docs/ERP-08-ged-copilot-ia.md.
+
+### INT-HIST-02 — Registre 288
+Registre généré à partir des sources existantes : 173 natifs et 115 historiques, aucune reproduction des intitulés historiques. Test d'unicité et de non-dérive. Décisions métier et provenance restent ouvertes.

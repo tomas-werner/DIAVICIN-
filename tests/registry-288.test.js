@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {buildRegistry,registryMarkdown} from '../tools/registry-288.mjs';
+const rows=buildRegistry();assert.equal(rows.length,288);
+const historical=rows.filter(r=>r.origin==='historique');assert.equal(historical.length,115);assert.equal(historical.reduce((n,r)=>n+r.fields,0),1645);
+assert(historical.every(r=>r.form===null&&r.module===null&&r.target===null&&r.state==='brouillon_local'&&r.decision==='qualification_metier_requise'));
+assert.equal(rows.filter(r=>r.kind==='generique').length,119);
+assert.equal(rows.filter(r=>r.kind==='specialise').length,54);
+assert.equal(rows.filter(r=>r.kind==='specialise'&&r.state==='contrat_crud_preview').length,0);
+assert.equal(fs.readFileSync(new URL('../docs/REGISTRE-288.md',import.meta.url),'utf8'),registryMarkdown(rows));
+assert.throws(()=>buildRegistry(''),/0 !== 54/);
+console.log('REG-288 : couverture, unicité, statuts, historiques ordinaux et contrôle anti-dérive OK');

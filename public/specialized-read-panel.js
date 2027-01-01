@@ -3,6 +3,10 @@
  const modes={
  'referentiels|Tiers':{domain:'master',view:'parties',title:'Tiers versionnés',fields:['code','label','kind','version','active','status'],labels:['Code','Libellé','Type','Version','Actif','Statut']},
  'referentiels|Articles & services':{domain:'master',view:'items',title:'Articles versionnés',fields:['code','label','unit','version','active','status'],labels:['Code','Libellé','Unité','Version','Actif','Statut']},
+ 'foncier|Titres fonciers':{domain:'property',view:'land',title:'Titres canoniques — rapprochement des sources',fields:['title_ref','version','source_module','source_form','source_status'],labels:['Titre','Version','Module source','Formulaire source','Statut source']},
+ 'projets|Programmes':{domain:'property',view:'programs',title:'Programmes canoniques',fields:['title_ref','code','version','source_form','source_status'],labels:['Titre','Programme','Version','Formulaire source','Statut source']},
+ 'stock|Résidences & bâtiments':{domain:'property',view:'buildings',title:'Bâtiments canoniques',fields:['program_code','code','version','source_status'],labels:['Programme','Bâtiment','Version','Statut source']},
+ 'stock|Lots / unités':{domain:'property',view:'units',title:'Lots canoniques — statut et revendication (non probants)',fields:['program_code','building_code','level_code','code','version','surface_cm2','price_cents','currency','availability','source_status','source_type_ok','claim_present'],labels:['Programme','Bâtiment','Niveau','Lot','Version','Surface cm²','Prix centimes','Devise','État canonique','Statut source','Type source conforme','Revendication présente']},
  'stock|Prix & grilles':{domain:'master',view:'tariffs',title:'Tarifs commerciaux et achats versionnés (hors grille VEFA)',fields:['party_code','party_version','item_code','item_version','direction','unit_net_cents','currency','valid_from','valid_to','status'],labels:['Tiers','Version tiers','Article','Version article','Sens','Prix net (centimes)','Devise','Début','Fin','Statut']}
  };
  let selected=null,user=null,offset=0,ticket=0,controller=null;

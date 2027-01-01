@@ -8,7 +8,23 @@ const masterViews=Object.freeze({
  join public.trade_parties p on p.company_id=t.company_id and p.id=t.party_id and p.version=t.party_version
  join public.trade_items i on i.company_id=t.company_id and i.id=t.item_id and i.version=t.item_version order by p.code,i.code,t.id limit $2 offset $3`
 });
-const domains=Object.freeze({master:{tables:['trade_parties','trade_items','trade_tariffs'],views:masterViews,flag:'DIAVICIN_MASTER_READ_PREVIEW_ENABLED',roles:['admin','reviewer']}});
+const propertyViews=Object.freeze({
+ land:`select t.title_ref,t.version,r.module as source_module,r.form as source_form,r.status as source_status
+ from public.imm_land t join public.records r on r.company_id=t.company_id and r.id=t.record_id
+ where t.company_id=$1 order by t.title_ref,t.id limit $2 offset $3`,
+ programs:`select l.title_ref,p.code,p.version,r.module as source_module,r.form as source_form,r.status as source_status
+ from public.imm_program p join public.imm_land l on l.company_id=p.company_id and l.id=p.land_id join public.records r on r.company_id=p.company_id and r.id=p.record_id
+ where p.company_id=$1 order by l.title_ref,p.code,p.id limit $2 offset $3`,
+ buildings:`select p.code as program_code,b.code,b.version,r.status as source_status
+ from public.imm_building b join public.imm_program p on p.company_id=b.company_id and p.id=b.program_id join public.records r on r.company_id=b.company_id and r.id=b.record_id
+ where b.company_id=$1 order by p.code,b.code,b.id limit $2 offset $3`,
+ units:`select p.code as program_code,b.code as building_code,l.code as level_code,u.code,u.version,u.surface_cm2::text,u.price_cents::text,u.currency,u.availability,r.status as source_status,
+ (r.module='stock' and r.form='Lots / unités') as source_type_ok,exists(select 1 from public.record_lot_claims c where c.company_id=u.company_id and c.lot_id=u.record_id) as claim_present
+ from public.imm_unit u join public.imm_level l on l.company_id=u.company_id and l.id=u.level_id join public.imm_building b on b.company_id=l.company_id and b.id=l.building_id
+ join public.imm_program p on p.company_id=b.company_id and p.id=b.program_id join public.records r on r.company_id=u.company_id and r.id=u.record_id
+ where u.company_id=$1 order by p.code,b.code,l.code,u.code,u.id limit $2 offset $3`
+});
+const domains=Object.freeze({master:{tables:['trade_parties','trade_items','trade_tariffs'],views:masterViews,flag:'DIAVICIN_MASTER_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},property:{tables:['imm_land','imm_program','imm_building','imm_level','imm_unit'],views:propertyViews,flag:'DIAVICIN_PROPERTY_READ_PREVIEW_ENABLED',roles:['admin','reviewer']}});
 export function domainConfig(domain){return typeof domain==='string'&&Object.hasOwn(domains,domain)?domains[domain]:null;}
 export function specializedReader(user,domain){const d=domainConfig(domain);return Boolean(d&&user?.product==='business'&&d.roles.includes(user.role)&&can(user.role,'read')&&validUuid(user.companyId)&&validUuid(user.userId));}
 export async function specializedRead(client,user,query={}){

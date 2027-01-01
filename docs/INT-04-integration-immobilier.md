@@ -1,0 +1,4 @@
+# INT-04 — immobilier canonique
+## A — Consultation du graphe
+Quatre écrans (titres, programmes, bâtiments, lots) reliés aux tables ERP-05A via la route spécialisée GET. Jointures tenant+identifiant/parent, statut de la source, version, surface et prix exacts, présence de revendication à part. La consultation ne prouve ni disponibilité, ni statut juridique, ni intégrité type/version métier complète. Droits SELECT limités et politiques RLS de lecture préparés, non exécutés ; DIAVICIN_PROPERTY_READ_PREVIEW_ENABLED non activé. Aucun droit au journal de transfert ; aucune levée de revendication ou mutation.
+Restant : migration contrôlée des fiches, type/version canonique des références, création et approbation spécialisées, conversion réservation→VEFA atomique et preuves de concurrence, chantier/livraison/locatif/syndic/SAV et validation juridique. Tests synthétiques.

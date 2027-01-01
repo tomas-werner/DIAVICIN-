@@ -377,3 +377,6 @@ INT-02A e404ec2dd0d5 confirmé. Consultation par période, montants en centimes 
 
 ### 8.18 INT-03A — référentiels achats/ventes
 INT-02B 1b6d79437380 confirmé. Schéma versionné tiers/articles/tarifs et UI/API GET spécialisée, isolation et droit SELECT limité non activé, SQL non exécuté. Deux vues spécialisées référentiels partielles et consultation tarifs hors grille VEFA ; 7 vues spécialisées partielles au total, 276/276 suites locales et contrôle KPI réussis, les 54 restent à achever. Voir [INT-03](INT-03-integration-achats.md). Production NO-GO.
+
+### 8.19 INT-04A — consultation immobilier canonique
+INT-03A 0ad287b703df confirmé. Quatre vues de lecture du graphe ERP-05A, statut source et revendication séparés, migrations SELECT non exécutées. 277/277 suites locales et contrôle KPI réussis. Aucun transfert VEFA ou mutation ; 119 génériques conservent le circuit Preview, intégration canonique d'écriture et preuve concurrence restent. Voir [INT-04](INT-04-integration-immobilier.md). Production NO-GO.

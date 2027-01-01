@@ -407,3 +407,6 @@ Unités et devises observées dans les versions autoritatives actives ; 15 consu
 
 ### INT-04B — Immobilier (01/01/2027)
 Consultation complémentaire Disponibilités avec agrégats et anomalies de sources ; portail locataire/acquéreur non activé. Matrice spécialisée inchangée (15/2/37), 13 P0 ouvertes.
+
+### INT-06B — RH/Paie (01/01/2027)
+Habilitations propres Congés & absences et Éléments de paie ; 15 consultations partielles, 4 habilitations seules, 35 non raccordés, 0 preuve métier complète. 13 P0 ouvertes.

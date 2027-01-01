@@ -960,3 +960,6 @@ Travaux : unités et devises observées dans articles/tarifs versionnés ; teste
 
 ### INT-04B — Immobilier / locatif
 Travaux : compter les états canoniques par titre et programme, signaler revendications/sources incohérentes, sans décision de disponibilité ; tester isolation et refus de rôle externe. Locatif et portails restent dépendants des modèles canoniques et de la portée par dossier.
+
+### INT-06B — RH / Paie
+Travaux : scopes par action pour congés et préparation paie, sans données individuelles ; tester refus du produit portail, actions hors périmètre, doublons, dernière version révoquée, isolation tenant. Restant : dossiers canoniques et validation métier/confidentielle.

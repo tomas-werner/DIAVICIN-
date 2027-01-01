@@ -9,6 +9,8 @@
  'workflow|Boîte d’approbation':{domain:'workflow',view:'approvals',title:'File générique en attente — consultation, pas d’approbation',fields:['module','form','pending_count'],labels:['Module','Formulaire','En attente']},
  "workflow|Boîte d'approbation":{domain:'workflow',view:'approvals',title:'File générique en attente — consultation, pas d’approbation',fields:['module','form','pending_count'],labels:['Module','Formulaire','En attente']},
 
+ 'rh|Congés & absences':{domain:'hr',view:'leave_scope',title:'Mes habilitations de revue des congés — aucun salarié ni solde',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
+ 'paie|Éléments de paie':{domain:'hr',view:'payroll_prepare_scope',title:'Mes habilitations de préparation/approbation — aucun montant de paie',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
  'rh|Employés':{domain:'hr',view:'scope',title:'Mes habilitations RH — aucun dossier salarié',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
  'paie|Bulletins':{domain:'hr',view:'scope',title:'Mes habilitations paie — aucun bulletin',fields:['action','active_count','status'],labels:['Action','Habilitations actives propres','Contrôle']},
  'controle|KPI 192':{domain:'bi',view:'mappings',title:'Couverture des 192 mappings KPI (aucune mesure)',fields:['code','unit','scope_count','approved_current','stale_dictionary','measure_status'],labels:['KPI','Unité','Périmètres enregistrés','Mappings approuvés et datés','Dictionnaire ancien','Mesure']},

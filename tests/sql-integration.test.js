@@ -22,6 +22,11 @@ try{
   const item=id(10+i),approver=id(20+i);
   await db.query("insert into app_users(id,email,display_name,role) values($1,$2,'TEST','reviewer')",[approver,'reviewer'+i+'@example.invalid']);
   await db.query("insert into memberships values($1,$2,'reviewer')",[u.companyId,approver]);
+  const author=id(30+i),employee=id(40+i);
+  await db.query("insert into app_users(id,email,display_name,role) values($1,$2,'TEST','admin')",[author,'author'+i+'@example.invalid']);
+  await db.query("insert into memberships values($1,$2,'admin')",[u.companyId,author]);
+  await db.query("insert into hr_access_grants(company_id,id,version,subject_id,employee_id,action,status,active,valid_from,valid_to,author_id,approver_id) values($1,$2,1,$3,$4,'leave_review','Validé',true,'2000-01-01','2099-12-31',$5,$6)",[u.companyId,id(50+i),u.userId,employee,author,approver]);
+  if(i===1)await db.query("insert into hr_access_grants(company_id,id,version,subject_id,employee_id,action,status,active,valid_from,valid_to,author_id,approver_id) values($1,$2,2,$3,$4,'leave_review','Validé',false,'2000-01-01','2099-12-31',$5,$6)",[u.companyId,id(50+i),u.userId,employee,author,approver]);
   for(const version of [1,2])await db.query("insert into trade_items(company_id,id,version,code,label,unit,active,status,author_id,approver_id) values($1,$2,$3,'TEST','TEST',$4,true,'Validé',$5,$6)",[u.companyId,item,version,version===1?'ANCIEN':i===0?'TEST-A':'TEST-B',u.userId,approver]);
  }
  await db.exec('set role diavicin_app');
@@ -36,6 +41,9 @@ try{
  const auditA=await run(a,c=>specializedRead(c,a,{domain:'audit',view:'actions'}));
  const auditB=await run(b,c=>specializedRead(c,b,{domain:'audit',view:'actions'}));
  assert(auditA.ok);assert(auditB.ok);assert.deepEqual(auditA.result.rows,[{action:'record.create',event_count:1},{action:'record.update',event_count:1}]);assert.deepEqual(auditB.result.rows,[]);
+ const leaveA=await run(a,c=>specializedRead(c,a,{domain:'hr',view:'leave_scope'}));
+ const leaveB=await run(b,c=>specializedRead(c,b,{domain:'hr',view:'leave_scope'}));
+ assert(leaveA.ok);assert(leaveB.ok);assert.equal(leaveA.result.rows[0].active_count,1);assert.equal(leaveB.result.rows[0].active_count,0);
  const unitsA=await run(a,c=>specializedRead(c,a,{domain:'master',view:'units'}));
  const unitsB=await run(b,c=>specializedRead(c,b,{domain:'master',view:'units'}));
  assert(unitsA.ok);assert(unitsB.ok);assert.equal(unitsA.result.rows.length,1);assert.equal(unitsB.result.rows.length,1);assert.equal(unitsA.result.rows[0].unit,'TEST-A');assert.equal(unitsB.result.rows[0].unit,'TEST-B');assert.equal(unitsA.result.rows[0].item_count,1);

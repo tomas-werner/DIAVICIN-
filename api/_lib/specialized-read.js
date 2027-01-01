@@ -47,12 +47,13 @@ const biViews=Object.freeze({
  from codes left join counts on counts.kpi_code=codes.code order by codes.ordinality limit $2 offset $3`
 });
 const hrActions=Object.freeze({employee_read:'read',leave_review:'approve',payroll_prepare:'create',payroll_approve:'approve',payroll_read:'read',payroll_export:'export',payroll_aggregate:'read'});
-const hrViews=Object.freeze({
- scope:`with latest as (select distinct on(action,employee_id) action,employee_id,version,status,active,valid_from,valid_to from public.hr_access_grants
+const hrScopeQuery=`with latest as (select distinct on(action,employee_id) action,employee_id,version,status,active,valid_from,valid_to from public.hr_access_grants
  where company_id=$1 and subject_id=$4 order by action,employee_id,version desc),
  counts as (select action,count(*) filter(where status='Validé' and active and current_date between valid_from and valid_to)::int as active_count from latest group by action)
- select a.action,coalesce(c.active_count,0) as active_count from unnest($5::text[]) as a(action) left join counts c on c.action=a.action order by a.action limit $2 offset $3`
-});
+ select a.action,coalesce(c.active_count,0) as active_count from unnest($5::text[]) as a(action) left join counts c on c.action=a.action order by a.action limit $2 offset $3`;
+const hrViews=Object.freeze({scope:hrScopeQuery,leave_scope:hrScopeQuery,payroll_prepare_scope:hrScopeQuery});
+const hrViewActions={scope:Object.keys(hrActions),leave_scope:['leave_review'],payroll_prepare_scope:['payroll_prepare','payroll_approve']};
+const hrAllowed=(role,view)=>hrViewActions[view].filter(a=>can(role,hrActions[a]));
 const adminViews=Object.freeze({
  members:`with totals as (select role,count(*)::int as member_count from public.memberships where company_id=$1 group by role)
  select roles.role,coalesce(totals.member_count,0) as member_count from unnest($4::text[]) as roles(role) left join totals on totals.role=roles.role order by roles.role limit $2 offset $3`,
@@ -84,7 +85,7 @@ export async function specializedRead(client,user,query={}){
  if(rights.rows[0]?.unsafe!==false)throw new DbError('droits_specialises_excessifs');
  const params=[user.companyId,50,offset];
  if(domain==='bi')params.push(KPI_CONTRACT_ROWS.map(r=>r[0]),KPI_DICTIONARY_VERSION,KPI_DICTIONARY_SHA256);
- if(domain==='hr')params.push(user.userId,Object.keys(hrActions).filter(a=>can(user.role,hrActions[a])));
+ if(domain==='hr')params.push(user.userId,hrAllowed(user.role,view));
  if(domain==='admin'&&view==='members')params.push(Object.keys(ROLES));
  if(domain==='workflow')params.push(JSON.stringify(Object.entries(RECORD_FORMS).flatMap(([module,forms])=>forms.filter(form=>allowedForm(module,form)).map(form=>({module,form})))));
  const result=await client.query(d.views[view],params);
@@ -110,7 +111,7 @@ export async function specializedRead(client,user,query={}){
   return {domain,view,offset,readOnly:true,rows:result.rows.map(r=>({module:r.module,form:r.form,pending_count:r.pending_count}))};
  }
  if(domain==='hr'){
-  if(result.rows.some(r=>!Object.hasOwn(hrActions,r.action)||!can(user.role,hrActions[r.action])||!Number.isSafeInteger(r.active_count)||r.active_count<0))throw new DbError('habilitation_incoherente');
+  if(result.rows.length>50||new Set(result.rows.map(r=>r.action)).size!==result.rows.length||result.rows.some(r=>!hrAllowed(user.role,view).includes(r.action)||!Number.isSafeInteger(r.active_count)||r.active_count<0))throw new DbError('habilitation_incoherente');
   return {domain,view,offset,readOnly:true,rows:result.rows.map(r=>({action:r.action,active_count:r.active_count,status:'Vérification dédiée nécessaire'}))};
  }
  if(domain==='bi'){

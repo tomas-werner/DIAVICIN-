@@ -408,3 +408,6 @@ Consultations partielles unités et devises à partir des dernières versions va
 
 ### INT-04B — Disponibilités immobilières
 Lecture spécialisée complémentaire d'un formulaire générique, par titre/programme, anomalies et revendications distinctes. Aucun effet métier. Compteurs des 54 spécialisés inchangés. Voir docs/INT-04-integration-immobilier.md.
+
+### INT-06B — RH/Paie
+Deux contrôles d'habilitations propres par action, aucune donnée de dossier ni paie. Compteurs de la matrice spécialisés : 15 consultations partielles, 4 habilitations seules, 35 non raccordés. Voir docs/INT-06-integration-rh.md.

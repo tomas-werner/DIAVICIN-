@@ -7,6 +7,8 @@ export const ROUTES={
   'GET /api/gates':{public:true},
   'GET /api/auth/me':{public:true},
   'POST /api/auth/login':{public:true},
+  'POST /api/auth/recover':{public:true},
+  'POST /api/auth/recovery-codes':{action:'read',product:'business'},
   'GET /api/auth/sessions':{action:'read',product:'business'},
   'POST /api/auth/sessions':{action:'read',product:'business'},
   'POST /api/auth/logout':{action:'read',product:'business'},

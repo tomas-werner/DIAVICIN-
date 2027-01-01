@@ -5,7 +5,10 @@ a.equal(guardRoute(editor,'POST','/api/cloudinary/sign',{company:'A'}).allowed,t
 a.equal(guardRoute(editor,'POST','/api/cloudinary/sign',{company:'B'}).reason,'societe_refusee');
 a.equal(guardRoute(editor,'PUT','/api/records').reason,'route_inconnue');
 a.equal(guardRoute({role:'viewer',product:'business'},'POST','/api/records').allowed,false);
-a.equal(Object.keys(ROUTES).length,23);
+a.equal(Object.keys(ROUTES).length,25);
+a.equal(guardRoute(null,'POST','/api/auth/recover').allowed,true);
+a.equal(guardRoute(editor,'POST','/api/auth/recovery-codes').allowed,true);
+a.equal(guardRoute({role:'viewer',product:'portal'},'POST','/api/auth/recovery-codes').allowed,false);
 a.equal(guardRoute(editor,'PATCH','/api/records').allowed,true);
 a.equal(guardRoute({role:'viewer',product:'business'},'PATCH','/api/records').allowed,false);
 a.equal(guardRoute(editor,"POST","/api/specialized-proposals").allowed,true);

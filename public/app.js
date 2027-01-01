@@ -110,12 +110,23 @@ async function refreshSession(){window.dispatchEvent(new CustomEvent('diavicin:r
   $('sessionBadge').textContent=x.user?('Connecté : '+x.user.name+' · '+x.user.role):(x.authConfigured?'Non connecté':'Auth non configurée');
   $('authState').textContent=x.user?('Session active — '+x.user.email+' ('+x.user.role+') · '+x.user.company):(x.authConfigured?'Connectez-vous avec votre compte DIAVICIN.':'Aucun compte configuré : fournir e-mail admin, hash mot de passe et secret de session en variables chiffrées.');
   $('logoutBtn').hidden=!x.user;$('loginForm').querySelector('button[type=submit]').hidden=Boolean(x.user);
+  $('recoveryCodesPanel').hidden=!(x.user?.product==='business'&&x.user?.mfa===true);
+  if(!(x.user?.product==='business'&&x.user?.mfa===true)){$('recoveryCodesOutput').textContent='';$('recoveryCodesPassword').value='';}
   const ro=x.user&&!x.user.permissions.includes('create');$('newBtn').disabled=Boolean(ro);$('newBtn').title=ro?'Lecture seule pour ce rôle':'';
  }catch{$('sessionBadge').textContent='Session indisponible';}}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();
-  const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('loginEmail').value,password:$('loginPassword').value,totp:$('loginTotp').value})});
-  const x=await r.json();$('loginPassword').value='';$('loginTotp').value='';
+  const recovery=$('loginRecoveryCode').value.trim();
+  const r=await fetch(recovery?'/api/auth/recover':'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify(recovery?{email:$('loginEmail').value,password:$('loginPassword').value,code:recovery}:{email:$('loginEmail').value,password:$('loginPassword').value,totp:$('loginTotp').value})});
+  const x=await r.json();$('loginPassword').value='';$('loginTotp').value='';$('loginRecoveryCode').value='';
   $('authState').textContent=r.ok?('Bienvenue '+x.user.name):('Connexion refusée : '+(x.detail||x.error));refreshSession();});
+$('recoveryCodesForm').addEventListener('submit',async e=>{e.preventDefault();
+  const who=window.DIAVICIN_USER?.companyId+'|'+window.DIAVICIN_USER?.userId;
+  $('recoveryCodesOutput').textContent='';$('recoveryCodesStatus').textContent='Vérification et renouvellement en cours…';
+  try{const r=await fetch('/api/auth/recovery-codes',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-Diavicin-Expected-Identity':who},body:JSON.stringify({password:$('recoveryCodesPassword').value})});const x=await r.json();
+    $('recoveryCodesPassword').value='';if(!r.ok||x.ok!==true||!Array.isArray(x.codes))throw Error('refus');
+    $('recoveryCodesOutput').textContent=x.codes.join('\n');$('recoveryCodesStatus').textContent='Codes affichés une fois. Enregistrez-les dans un gestionnaire sécurisé; cette page ne les stocke pas.';
+  }catch{$('recoveryCodesPassword').value='';$('recoveryCodesOutput').textContent='';$('recoveryCodesStatus').textContent='Renouvellement refusé ou indisponible.';}
+});
 $('logoutBtn').onclick=async()=>{window.dispatchEvent(new CustomEvent('diavicin:record-session',{detail:null}));await fetch('/api/auth/logout',{method:'POST'});refreshSession();};
 refreshSession();
 

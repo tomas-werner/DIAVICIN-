@@ -466,3 +466,6 @@ INT-REC03 (01/01/2027) : 20 migrations cumulées et 44 FORCE RLS locales, 54 sp�
 
 ### INT-AUTH03 — Gestion personnelle des sessions
 Liste des sessions et révocation ciblée/globale des autres sessions sous RLS. Voir [preuves](INT-AUTH03-PREUVES.md) et [to-do restante priorisée](TODO-RESTANT-FINALISATION.md). 54 spécialisés partiels, 115 historiques à qualifier, 0/13 P0.
+
+### INT-AUTH04 — Récupération MFA
+Codes de secours 128 bits hachés, consommation atomique, anti-rejeu, révocation des sessions, limitation par empreinte HMAC et journal append-only sans facteur secret. Tests Node ciblés + preuves PostgreSQL FREE réelle sur `preuve-migrations`. [Preuves](INT-AUTH04-PREUVES.md). Reste : login Vercel Preview avec téléphone, les autres migrations de preuve, 13 P0 ouvertes.

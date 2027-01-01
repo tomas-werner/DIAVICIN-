@@ -1,9 +1,9 @@
 # DIAVICIN — To-do restante, ordre de finalisation
-Reprise du 01/01/2027, parent vérifié e06228357d69. Préproduction fictive, FREE, aucun secret ou donnée réelle. Production NO-GO ; 0/13 portes P0 fermées. Cette liste complète le registre maître sans effacer les historiques.
+Reprise du 01/01/2027, parent vérifié `e338c55d688b`. Préproduction fictive, FREE, aucun secret ou donnée réelle. Production NO-GO ; 0/13 portes P0 fermées. Cette liste complète le registre maître sans effacer les historiques.
 
 ## A. Travaux autonomes (code, tests, preuves locales)
 - [x] INT-AUTH03 : gestion personnelle des sessions actives et révocation des autres sessions, sous identité et RLS ; aucun droit supplémentaire sur les autres sujets.
-- [ ] AUTH04 : récupération MFA avec codes à usage unique hachés, consommation atomique, anti-rejeu, révocation des sessions ; limiter également les tentatives pour identités inconnues sans données sensibles ; journaliser événements de sécurité sans facteur secret.
+- [x] AUTH04 : récupération MFA avec codes à usage unique de 128 bits hachés, consommation atomique et anti-rejeu, révocation des sessions, limitation PostgreSQL des tentatives par empreinte HMAC, audit sans facteur secret. API Preview + écran de secours ajoutés. Tests ciblés verts et preuve PostgreSQL FREE réelle sur `preuve-migrations` (RLS, isolation, consommation concurrente, limiteur). Détail : [INT-AUTH04](INT-AUTH04-PREUVES.md). La recette login téléphone/Preview reste ouverte; les 13 P0 ne sont pas fermées.
 - [ ] FIN01 : 6 écrans compta — plan de comptes versionné, journaux/périodes, écriture équilibrée et revue distincte, lettrage, clôture irréversible avec contrepassation, états rapprochés ; exercice fictif, aucune certification CGNC.
 - [ ] REF01 : 6 référentiels — tiers dédoublonnés et fusion auditée, sociétés/établissements, articles/services, taxes/devises, banques, unités/nomenclatures ; versions/validités et dépendances, pas de cession automatique.
 - [ ] ADM01 : 6 écrans — utilisateurs, rôles, sociétés, paramètres, audit, sauvegardes ; circuit de propositions et approbation distincte, révocation effective des droits, historisation ; conserver les anciennes versions.
@@ -19,7 +19,7 @@ Reprise du 01/01/2027, parent vérifié e06228357d69. Préproduction fictive, FR
 Critère par formulaire : référentiel/modele métier, persistance transactionnelle, parcours UI/API, droits RLS/RBAC/ABAC, validation et audit, tests positifs/négatifs A/B, recette Preview. Une consultation/simulation ne compte pas comme achèvement. À date : 119 génériques en code, 54 spécialisés partiels, 115 historiques à qualifier, zéro spécialisé non raccordé. Les 22 anciens partiels n'ont pas été définitivement achevés.
 
 ## B. Travaux distants soumis à autorisation ou saisie personnelle
-- [ ] Autorisation explicite de mutation Neon projet de recette, branche preuve-migrations (refus de permission déjà constaté). Appliquer les six migrations manquantes uniquement après autorisation, prouver puis demander l'autorisation séparée de la branche recette.
+- [ ] Migrations Neon manquantes hors périmètre AUTH04 : l'autorisation actuelle a servi uniquement à appliquer AUTH02 (pré-requis) et AUTH04 sur la branche isolée `preuve-migrations`; ne pas toucher à `recette`. Réconcilier les autres migrations manquantes une par une, avec autorisation et preuve ciblées.
 - [ ] Configurer dans Vercel Preview le rôle diavicin_app et les variables de session/identités synthétiques par interface sécurisée, jamais dans le chat/git ; aucune promotion Production. Déclencher Preview actualisée avec preuve SHA.
 - [ ] Enrôler MFA téléphone et tester récupération sans communiquer les facteurs ; valider référentiels CGNC/paie et provenances historiques.
 - [ ] Cloudinary FREE : preset signé, livraison authentifiée, variables sécurisées, tests fichiers synthétiques ; aucun fichier réel.

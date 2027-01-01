@@ -466,3 +466,6 @@ Restauration fixture AES-GCM, manifestes et intentions GED sous périmètre. [Pr
 INT-REC03 (01/01/2027) : 20 migrations cumulées et 44 FORCE RLS locales, 54 spécialisés partiels, 115 historiques à qualifier ; 0/13 P0, Preview ancienne. Voir [preuves INT-REC03](INT-REC03-PREUVES.md).
 
 INT-AUTH03 : sessions personnelles, tests A/B et recette navigateur fictive. [Preuves](INT-AUTH03-PREUVES.md), [to-do restante](TODO-RESTANT-FINALISATION.md).
+
+### INT-AUTH04 — Récupération MFA (01/01/2027)
+Codes de récupération 128 bits hachés, émission authentifiée affichée une seule fois, consommation atomique à usage unique, révocation de toutes les sessions précédentes, limiteur PostgreSQL par empreinte HMAC et journal d'événements sans facteur. RLS/FORCE RLS sur les trois tables. Tests Node ciblés verts; PostgreSQL FREE réel sur `preuve-migrations` : concurrent A/B, replay, contexte absent, fenêtre du limiteur, révocation. [Preuves](INT-AUTH04-PREUVES.md). Suite complète locale non relancée faute de paquet PGlite en cache; 13 P0 ouvertes, Production NO-GO.

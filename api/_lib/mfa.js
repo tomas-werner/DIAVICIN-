@@ -17,5 +17,12 @@ export function verifyTotp(secretBase32,code,now=Date.now(),window=1){
   return false;
 }
 export const otpauthUrl=(secret,email)=>`otpauth://totp/DIAVICIN:${encodeURIComponent(email)}?secret=${secret}&issuer=DIAVICIN&digits=6&period=30`;
-export function recoveryCodes(n=8){return Array.from({length:n},()=>crypto.randomBytes(5).toString('hex').toUpperCase().replace(/(.{5})/,'$1-'));}
-export const hashRecovery=code=>crypto.createHash('sha256').update(String(code).toUpperCase().trim()).digest('hex');
+export function recoveryCodes(n=8){
+  if(!Number.isInteger(n)||n<1||n>16)throw new Error('nombre_codes_secours_invalide');
+  return Array.from({length:n},()=>crypto.randomBytes(16).toString('hex').toUpperCase().match(/.{1,8}/g).join('-'));
+}
+export function hashRecovery(code){
+  const normalized=typeof code==='string'?code.toUpperCase().replace(/[\s-]/g,''):'';
+  if(!/^[A-F0-9]{32}$/.test(normalized))throw new Error('code_secours_invalide');
+  return crypto.createHash('sha256').update(normalized).digest('hex');
+}

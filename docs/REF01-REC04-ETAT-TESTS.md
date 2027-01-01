@@ -31,3 +31,9 @@ Ces commits consignent uniquement l'état vérifié de chaque lot. Ils ne valent
 - Tests ciblés passés : saasops, saasbilling127.
 - État : supervision et simulation sans paiement testées; cycle intégré et séparation opérateur restent ouverts. int-saas01 bloque sans PGlite.
 - Commit checkpoint : documentation/to-do seulement; le lot reste partiel.
+
+## HR03
+
+- Tests ciblés passés : erp07-hr, hr, hrdossier, payroll, leaves, int06a-hr-access, int06b-hr-scoped.
+- État : parcours synthétiques et habilitations testés; persistance RH/paie et validation métier restent ouvertes. int-hr02-dossiers bloque sans PGlite.
+- Commit checkpoint : documentation/to-do seulement; le lot reste partiel.

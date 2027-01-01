@@ -40,18 +40,18 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | referentiels | Taxes & devises | Consultation partielle |
 | referentiels | Banques | Consultation partielle |
 | referentiels | Unités & nomenclatures | Consultation partielle |
-| rh | Employés | Habilitations seules |
-| rh | Recrutement | Non raccordé UI/API spécialisée |
-| rh | Contrats | Non raccordé UI/API spécialisée |
-| rh | Congés & absences | Habilitations seules |
-| rh | Évaluations | Non raccordé UI/API spécialisée |
-| rh | Formation | Non raccordé UI/API spécialisée |
-| paie | Éléments de paie | Habilitations seules |
-| paie | Bulletins | Habilitations seules |
-| paie | CNSS / AMO | Non raccordé UI/API spécialisée |
-| paie | Congés payés | Non raccordé UI/API spécialisée |
-| paie | Avances personnel | Non raccordé UI/API spécialisée |
-| paie | Déclarations sociales | Non raccordé UI/API spécialisée |
+| rh | Employés | Consultation partielle |
+| rh | Recrutement | Consultation partielle |
+| rh | Contrats | Consultation partielle |
+| rh | Congés & absences | Consultation partielle |
+| rh | Évaluations | Consultation partielle |
+| rh | Formation | Consultation partielle |
+| paie | Éléments de paie | Consultation partielle |
+| paie | Bulletins | Consultation partielle |
+| paie | CNSS / AMO | Consultation partielle |
+| paie | Congés payés | Consultation partielle |
+| paie | Avances personnel | Consultation partielle |
+| paie | Déclarations sociales | Consultation partielle |
 | ged | Documents | Consultation partielle |
 | ged | Scan OCR | Consultation partielle |
 | ged | Validation OCR | Consultation partielle |
@@ -59,10 +59,12 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | ged | Versions | Consultation partielle |
 | ged | Signatures | Non raccordé UI/API spécialisée |
 
-Total : 54 ; 39 consultations partielles, 4 habilitations seules, 11 non raccordés. Achevés avec preuve réelle : 0.
+Total : 54 ; 51 consultations partielles, 0 habilitations seules, 3 non raccordés. Achevés avec preuve réelle : 0.
 
 INT-SPECIAL01 : cinq consultations partielles incluent désormais un workflow durable de propositions typées (création, édition, soumission et revue distincte), sans effet métier ni activation distante.
 
 INT-PORTAL01 : six écrans possèdent des parcours de consultation ou saisie à périmètre sujet ; authentification, habilitation sur dossier canonique et parcours Preview restent à prouver.
 
 INT-SAAS01 : six écrans raccordés à des registres de simulation SaaS, aucun paiement, provisionnement ou relevé réel.
+
+INT-HR02 : 12 dossiers synthétiques consultables sous habilitations propres et RLS ; aucun salarié réel, calcul de paie, déclaration ou écriture métier.

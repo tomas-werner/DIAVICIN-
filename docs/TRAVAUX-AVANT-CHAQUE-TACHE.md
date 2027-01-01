@@ -1008,3 +1008,6 @@ Dossiers par sujet, demandes et consentements, API dédiée, RLS, aucun envoi. [
 
 ### INT-SAAS01 — Six écrans SaaS
 Registres de simulation typés, références composites, opérateur SaaS distinct, zéro facturation. [Preuves](INT-SAAS01-PREUVES.md). 39 partiels, 4 habilitations seules, 11 non raccordés.
+
+### INT-HR02 — Douze dossiers RH/Paie
+Consultation synthétique sous habilitation par salarié, révocation effective, aucun calcul certifié. [Preuves](INT-HR02-PREUVES.md). 51 partiels, 0 habilitations seules, 3 non raccordés.

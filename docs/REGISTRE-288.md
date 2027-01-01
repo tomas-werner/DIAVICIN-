@@ -2,7 +2,7 @@
 
 Source de vérité calculée : catalogue natif et contrats existants, matrice des 54 spécialisés, inventaire ordinal des 115 historiques. Ne pas éditer les lignes générées. Aucun nom, code ou clé historique reproduit. Les 288 entrées sont un inventaire, pas une garantie de 288 formulaires métier distincts. Aucun historique autorisé à écrire ; les décisions de fusion, archivage et migration nécessitent provenance et validation.
 
-- 119 contrats génériques Preview ; 54 spécialisés (39 consultations partielles, 4 habilitations seules, 11 non raccordés) ; 115 historiques en brouillon.
+- 119 contrats génériques Preview ; 54 spécialisés (51 consultations partielles, 0 habilitations seules, 3 non raccordés) ; 115 historiques en brouillon.
 - 0 recette métier complète attestée par ce registre.
 
 | ID | Origine | Module | Formulaire | Type | État | Champs | Décision / priorité |
@@ -90,18 +90,18 @@ Source de vérité calculée : catalogue natif et contrats existants, matrice de
 | native:banque\|Chèques & effets | native | banque | Chèques & effets | generique | contrat_crud_preview | 21 | conserver |
 | native:banque\|Virements | native | banque | Virements | generique | contrat_crud_preview | 21 | conserver |
 | native:banque\|Garanties bancaires | native | banque | Garanties bancaires | generique | contrat_crud_preview | 21 | conserver |
-| native:rh\|Employés | native | rh | Employés | specialise | habilitations_seules | 21 | conserver |
-| native:rh\|Recrutement | native | rh | Recrutement | specialise | non_raccorde | 21 | conserver |
-| native:rh\|Contrats | native | rh | Contrats | specialise | non_raccorde | 26 | conserver |
-| native:rh\|Congés & absences | native | rh | Congés & absences | specialise | habilitations_seules | 21 | conserver |
-| native:rh\|Évaluations | native | rh | Évaluations | specialise | non_raccorde | 21 | conserver |
-| native:rh\|Formation | native | rh | Formation | specialise | non_raccorde | 21 | conserver |
-| native:paie\|Éléments de paie | native | paie | Éléments de paie | specialise | habilitations_seules | 24 | conserver |
-| native:paie\|Bulletins | native | paie | Bulletins | specialise | habilitations_seules | 24 | conserver |
-| native:paie\|CNSS / AMO | native | paie | CNSS / AMO | specialise | non_raccorde | 24 | conserver |
-| native:paie\|Congés payés | native | paie | Congés payés | specialise | non_raccorde | 24 | conserver |
-| native:paie\|Avances personnel | native | paie | Avances personnel | specialise | non_raccorde | 24 | conserver |
-| native:paie\|Déclarations sociales | native | paie | Déclarations sociales | specialise | non_raccorde | 24 | conserver |
+| native:rh\|Employés | native | rh | Employés | specialise | consultation_partielle | 21 | conserver |
+| native:rh\|Recrutement | native | rh | Recrutement | specialise | consultation_partielle | 21 | conserver |
+| native:rh\|Contrats | native | rh | Contrats | specialise | consultation_partielle | 26 | conserver |
+| native:rh\|Congés & absences | native | rh | Congés & absences | specialise | consultation_partielle | 21 | conserver |
+| native:rh\|Évaluations | native | rh | Évaluations | specialise | consultation_partielle | 21 | conserver |
+| native:rh\|Formation | native | rh | Formation | specialise | consultation_partielle | 21 | conserver |
+| native:paie\|Éléments de paie | native | paie | Éléments de paie | specialise | consultation_partielle | 24 | conserver |
+| native:paie\|Bulletins | native | paie | Bulletins | specialise | consultation_partielle | 24 | conserver |
+| native:paie\|CNSS / AMO | native | paie | CNSS / AMO | specialise | consultation_partielle | 24 | conserver |
+| native:paie\|Congés payés | native | paie | Congés payés | specialise | consultation_partielle | 24 | conserver |
+| native:paie\|Avances personnel | native | paie | Avances personnel | specialise | consultation_partielle | 24 | conserver |
+| native:paie\|Déclarations sociales | native | paie | Déclarations sociales | specialise | consultation_partielle | 24 | conserver |
 | native:locatif\|Baux | native | locatif | Baux | generique | contrat_crud_preview | 22 | conserver |
 | native:locatif\|Locataires | native | locatif | Locataires | generique | contrat_crud_preview | 22 | conserver |
 | native:locatif\|Loyers & charges | native | locatif | Loyers & charges | generique | contrat_crud_preview | 22 | conserver |

@@ -14,6 +14,8 @@ Tests ciblés locaux passés :
 
 ## Restant pour clôturer FIN01
 
-Le critère du lot demande six parcours intégrés, persistance transactionnelle sous PostgreSQL avec RLS et tests A/B, validation humaine distincte, clôture irréversible avec contrepassation, états rapprochés et recette Preview. Les fichiers présents ne prouvent pas l'ensemble : le contrat ERP-02A ne poste pas et les vues INT-02A/B/C sont en lecture seule. Ne pas fermer FIN01 ni aucun P0 sur ces seuls tests locaux. Toute validation CGNC reste une décision métier.
+La migration additive [fin01-posting-runtime-preview.sql](../db/fin01-posting-runtime-preview.sql) a été appliquée sur `preuve-migrations` (branche Neon FREE isolée), après vérification des six tables en RLS/FORCE RLS. Le rôle `diavicin_app` y a SELECT/INSERT uniquement sur les tables du ledger; UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER restent refusés. La requête de vérification de privilèges a retourné `INSERT=true`, `UPDATE=false`, `DELETE=false`.
+
+Le connecteur Neon a rejeté l'appel d'INSERT runtime avec `INVALID_ARGUMENT`; aucun posting réel n'est revendiqué sur cette base. Une écriture n'a donc pas été prouvée durable sous le rôle applicatif. Les six parcours intégrés, API de posting, A/B, validation humaine distincte, clôture irréversible avec contrepassation, états rapprochés et recette Preview restent à faire. Ne pas fermer FIN01 ni aucun P0 sur les tests locaux et contrôles de droits seuls. Toute validation CGNC reste une décision métier.
 
 Aucun secret, aucune donnée réelle et aucun changement Production n'ont été utilisés.

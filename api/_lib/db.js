@@ -25,10 +25,10 @@ async function connectPg(env){
   const client=new pg.Client({connectionString:url.toString(),ssl:{rejectUnauthorized:true},connectionTimeoutMillis:5000,query_timeout:12000});
   try{await client.connect();return client;}catch{await client.end().catch(()=>{});throw new DbError('base_indisponible');}
 }
-export async function withDb(env,fn,{user,connect=connectPg}={}){
+export async function withDb(env,fn,{user,connect=connectPg,product='business'}={}){
   if(!dbConfigured(env))return {ok:false,error:'base_non_configuree',status:503};
   if(env.DIAVICIN_DB_PREVIEW_ENABLED!=='1'||env.VERCEL_ENV!=='preview')return {ok:false,error:'base_preview_non_autorisee',status:503};
-  if(!user||user.product!=='business'||!validUuid(user.companyId)||!validUuid(user.userId))return {ok:false,error:'tenant_ou_identite_non_prouve',status:403};
+  if(!user||!['business','portal','saas'].includes(product)||user.product!==product||!validUuid(user.companyId)||!validUuid(user.userId))return {ok:false,error:'tenant_ou_identite_non_prouve',status:403};
   let client,started=false;
   try{
     client=await connect(env);await client.query('begin');started=true;

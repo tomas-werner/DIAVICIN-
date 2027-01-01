@@ -2,7 +2,7 @@
 
 Source de vérité calculée : catalogue natif et contrats existants, matrice des 54 spécialisés, inventaire ordinal des 115 historiques. Ne pas éditer les lignes générées. Aucun nom, code ou clé historique reproduit. Les 288 entrées sont un inventaire, pas une garantie de 288 formulaires métier distincts. Aucun historique autorisé à écrire ; les décisions de fusion, archivage et migration nécessitent provenance et validation.
 
-- 119 contrats génériques Preview ; 54 spécialisés (27 consultations partielles, 4 habilitations seules, 23 non raccordés) ; 115 historiques en brouillon.
+- 119 contrats génériques Preview ; 54 spécialisés (33 consultations partielles, 4 habilitations seules, 17 non raccordés) ; 115 historiques en brouillon.
 - 0 recette métier complète attestée par ce registre.
 
 | ID | Origine | Module | Formulaire | Type | État | Champs | Décision / priorité |
@@ -156,12 +156,12 @@ Source de vérité calculée : catalogue natif et contrats existants, matrice de
 | native:workflow\|Relances | native | workflow | Relances | specialise | consultation_partielle | 21 | conserver |
 | native:workflow\|Notifications | native | workflow | Notifications | specialise | consultation_partielle | 21 | conserver |
 | native:workflow\|Exceptions | native | workflow | Exceptions | specialise | consultation_partielle | 21 | conserver |
-| native:portails\|Portail acquéreur | native | portails | Portail acquéreur | specialise | non_raccorde | 25 | conserver |
-| native:portails\|Portail locataire | native | portails | Portail locataire | specialise | non_raccorde | 25 | conserver |
-| native:portails\|Portail copropriétaire | native | portails | Portail copropriétaire | specialise | non_raccorde | 24 | conserver |
-| native:portails\|Portail fournisseur | native | portails | Portail fournisseur | specialise | non_raccorde | 25 | conserver |
-| native:portails\|Consentements | native | portails | Consentements | specialise | non_raccorde | 21 | conserver |
-| native:portails\|Demandes externes | native | portails | Demandes externes | specialise | non_raccorde | 21 | conserver |
+| native:portails\|Portail acquéreur | native | portails | Portail acquéreur | specialise | consultation_partielle | 25 | conserver |
+| native:portails\|Portail locataire | native | portails | Portail locataire | specialise | consultation_partielle | 25 | conserver |
+| native:portails\|Portail copropriétaire | native | portails | Portail copropriétaire | specialise | consultation_partielle | 24 | conserver |
+| native:portails\|Portail fournisseur | native | portails | Portail fournisseur | specialise | consultation_partielle | 25 | conserver |
+| native:portails\|Consentements | native | portails | Consentements | specialise | consultation_partielle | 21 | conserver |
+| native:portails\|Demandes externes | native | portails | Demandes externes | specialise | consultation_partielle | 21 | conserver |
 | native:saas\|Tenants | native | saas | Tenants | specialise | non_raccorde | 21 | conserver |
 | native:saas\|Plans & licences | native | saas | Plans & licences | specialise | non_raccorde | 21 | conserver |
 | native:saas\|Abonnements | native | saas | Abonnements | specialise | non_raccorde | 21 | conserver |

@@ -449,3 +449,6 @@ Contrôle PostgreSQL par sujet, JTI, révocation/inactivité et rejeu MFA. [Preu
 
 ### INT-SPECIAL01 — Propositions spécialisées
 5 parcours typés versionnés, création/édition/soumission/revue, aucun effet métier. [Preuves](INT-SPECIAL01-PREUVES.md). 27 partiels, 4 habilitations seules, 23 non raccordés.
+
+### INT-PORTAL01 — Six écrans portails
+Dossiers par sujet, demandes et consentements, API dédiée, RLS, aucun envoi. [Preuves](INT-PORTAL01-PREUVES.md). 33 partiels, 4 habilitations seules, 17 non raccordés.

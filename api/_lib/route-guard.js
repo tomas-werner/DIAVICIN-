@@ -8,6 +8,8 @@ export const ROUTES={
   'GET /api/auth/me':{public:true},
   'POST /api/auth/login':{public:true},
   'POST /api/auth/logout':{action:'read',product:'business'},
+  'GET /api/portal':{action:'read',product:'portal'},
+  'POST /api/portal':{action:'create',product:'portal'},
   'GET /api/specialized-proposals':{action:'read',product:'business'},
   'POST /api/specialized-proposals':{action:'create',product:'business'},
   'GET /api/specialized-read':{action:'read',product:'business'},

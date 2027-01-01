@@ -416,3 +416,6 @@ Deux consultations agrégées de métadonnées uniquement ; 17 consultations par
 
 ### INT-HIST-02 — Registre unique 288
 [Registre généré](REGISTRE-288.md) : 173 natifs (119 génériques + 54 spécialisés) + 115 historiques en brouillon, 288 entrées inventoriées avec statut explicite, contrôle anti-dérive. Les 115 décisions de fusion/migration restent non validées ; aucune donnée ni code privé ajouté, aucune écriture historique activée.
+
+### INT-DB-01 — PostgreSQL distant
+Voir [preuve PostgreSQL](INT-DB-01-PREUVE-POSTGRESQL.md). Neon FREE dédié, 12 migrations sur branche isolée, 25 tables FORCE, A/B sans fuite, concurrence unique et restauration point-in-time. Aucun secret ni production. Les 13 P0 restent ouvertes jusqu'à preuve complète.

@@ -8,7 +8,18 @@ do $$ begin
     create role diavicin_app login nosuperuser nocreatedb nocreaterole nobypassrls;
   end if;
 end $$;
-alter role diavicin_app nosuperuser nocreatedb nocreaterole nobypassrls;
+-- PostgreSQL managé interdit ALTER ROLE NOSUPERUSER même si déjà faux.
+-- Ne jamais tenter de rétrograder silencieusement un rôle existant : fail closed.
+do $$ begin
+  if not exists (
+    select 1 from pg_roles r where r.rolname='diavicin_app' and r.rolcanlogin
+    and not (r.rolsuper or r.rolcreatedb or r.rolcreaterole or r.rolbypassrls or r.rolreplication)
+    and not exists(select 1 from pg_roles p where
+      (p.rolsuper or p.rolcreatedb or p.rolcreaterole or p.rolbypassrls or p.rolreplication)
+      and pg_has_role(r.oid,p.oid,'MEMBER'))
+  ) then raise exception 'role_applicatif_non_conforme' using errcode='42501';
+  end if;
+end $$;
 revoke all on all tables in schema public from public;
 grant usage on schema public to diavicin_app;
 grant select,insert,update,delete on companies,memberships,records,audit_log,documents to diavicin_app;

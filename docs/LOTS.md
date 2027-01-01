@@ -417,3 +417,6 @@ Deux consultations de métadonnées ; migration de lecture préparée, test SQL 
 
 ### INT-HIST-02 — Registre 288
 Registre généré à partir des sources existantes : 173 natifs et 115 historiques, aucune reproduction des intitulés historiques. Test d'unicité et de non-dérive. Décisions métier et provenance restent ouvertes.
+
+### INT-DB-01 — PostgreSQL distant
+Migration 12/12 sur branche fictive, isolation tenant et concurrence SQL prouvées, récupération PITR sur branche séparée ; voir docs/INT-DB-01-PREUVE-POSTGRESQL.md. Preview et preuve complète des portes restent ouvertes.

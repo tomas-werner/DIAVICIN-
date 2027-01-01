@@ -969,3 +969,6 @@ Travaux : agrégats de métadonnées sans fichiers, migration SELECT colonnes li
 
 ### INT-HIST-02 — Registre 288
 Travaux : réconcilier les contrats natifs et matrice spécialisée avec les 115 ordinals historiques, classifier les priorités de revue, vérifier unicité et dérive. Pas de fusion destructive ni migration automatique.
+
+### INT-DB-01 — PostgreSQL/RLS
+Travaux : cible dédiée FREE, branche vierge, exécuter les migrations versionnées ; vérifier rôle et FORCE, A/B lecture et refus écriture croisée, unicité concurrente et récupération à un point antérieur. Aucune configuration runtime secrète.

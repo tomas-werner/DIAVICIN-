@@ -19,3 +19,9 @@ Ces commits consignent uniquement l'état vérifié de chaque lot. Ils ne valent
 - Tests ciblés passés : int09a-exceptions-scan, workflowsla, workflow.
 - État : exceptions/SLA/CRUD générique testés; circuits, délégations durables et idempotence restent ouverts. int09c-workflow-drafts bloque sans PGlite.
 - Commit checkpoint : documentation/to-do seulement; le lot reste partiel.
+
+## PORT02
+
+- Tests ciblés passés : flowportals, portalaccess, portalrequests126.
+- État : contrats/demandes/consentements testés; preuve intégrée PostgreSQL et raccordement canonique restent ouverts. int-portal01 bloque sans PGlite.
+- Commit checkpoint : documentation/to-do seulement; le lot reste partiel.

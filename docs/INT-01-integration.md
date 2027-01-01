@@ -16,3 +16,6 @@ En complément de B, édition explicite des 114 formulaires sans revendication d
 
 ## D — Transitions serveur
 Les 119 formulaires génériques peuvent afficher les actions calculées par le serveur selon état, rôle et séparation des tâches. Confirmation explicite, motif obligatoire pour retour/rejet/annulation, version et identité préconditionnées, relecture après réussite. Les contraintes transactionnelles (dont revendication de lot) restent vérifiées côté serveur à l'instant de l'action ; l'affichage ne garantit pas la transition. Aucun effacement ni décision automatique. Tests synthétiques et suite locale uniquement.
+
+## E — Sélecteur de lot canonique
+Création désormais proposée pour les 119 génériques. Pour les 5 contrats à revendication, choix obligatoire d'un UUID serveur parmi les lots stock validés non revendiqués (pagination 50, filtre strict tenant/formulaire/statut et NOT EXISTS paramétré). Aucun lot local accepté automatiquement. Les contraintes transactionnelles existantes restent autorité à l'écriture ; la liste ne garantit pas la disponibilité future. Les 5 éditions à revendication restent non activées ; aucun test PostgreSQL réel ni recette navigateur.

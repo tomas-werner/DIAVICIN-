@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {listRecords} from '../api/_lib/record-store.js';
+import {recordContract,needsLotClaim} from '../api/_lib/record-contract.js';
+import {RECORD_FORMS} from '../api/_lib/record-catalog.js';
+const ctx=vm.createContext({window:{},URLSearchParams});
+for(const f of ['catalog.js','records-preview.js'])vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);
+const api=ctx.window.DIAVICIN_RECORDS_PREVIEW,catalog=ctx.window.DIAVICIN_CATALOG;
+let claims=0;for(const [m,forms] of Object.entries(RECORD_FORMS))for(const f of forms){assert.equal(api.requiresLot(m,f),needsLotClaim(m,f));claims+=Number(api.requiresLot(m,f));}assert.equal(claims,5);
+const id='11111111-1111-4111-8111-111111111111',user={product:'business',companyId:id,userId:id,role:'admin',permissions:['read','create']};
+const context={module:'crm',form:'Réservations',identity:api.sessionKey(user),lotId:id},data={Référence:'FICTIF',Libellé:'Fiche fictive'};
+const fields=recordContract(context.module,context.form).fields.map(([name,type])=>({name,type}));
+const me={ok:true,user},success={ok:true,durable:true,record:{id,status:'Brouillon',row_version:1}};
+function simulate(...responses){const calls=[];return{calls,fetch:async(url,opts)=>{calls.push({url,opts});const x=responses.shift();if(!x)throw Error('appel inattendu');return{ok:x.ok,status:x.ok?200:409,json:async()=>x};}};}
+let f=simulate(me,success);await api.create(f.fetch,catalog,context,fields,data);assert.equal(JSON.parse(f.calls[1].opts.body).lotId,id);
+f=simulate();await assert.rejects(api.create(f.fetch,catalog,{...context,lotId:'libre'},fields,data),/lot_canonique_requis/);assert.equal(f.calls.length,0);
+const lot={id,module:'stock',form:'Lots / unités',status:'Validé',row_version:2,data};
+f=simulate(me,{ok:true,durable:true,records:[lot]},me);await api.list(f.fetch,catalog,{...lot,identity:context.identity,availableLot:true});assert(f.calls[1].url.includes('availableLot=1&status=Valid%C3%A9'));
+let sql;await listRecords({query:async(text,values)=>{sql=text;assert.equal(values[3],'Validé');return{rows:[]};}},user,{module:lot.module,form:lot.form,status:'Validé',availableLot:'1'});assert(sql.includes('not exists (select 1 from public.record_lot_claims'));assert(sql.includes('c.company_id=records.company_id'));
+await assert.rejects(listRecords({query:()=>assert.fail('filtre invalide')},user,{module:'crm',form:'Réservations',status:'Validé',availableLot:'1'}),/filtre_lot_invalide/);
+console.log('INT-01E lot canonique : 5 contrats, disponibilité et filtre tenant OK');

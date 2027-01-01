@@ -7,8 +7,8 @@ import {allowedForm,needsLotClaim,recordContract,validateNativeFields} from '../
 const ctx=vm.createContext({window:{},URLSearchParams});
 for(const f of ['catalog.js','records-preview.js'])vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);
 const api=ctx.window.DIAVICIN_RECORDS_PREVIEW,catalog=ctx.window.DIAVICIN_CATALOG;
-let eligible=0;for(const [m,forms] of Object.entries(RECORD_FORMS))for(const f of forms){assert.equal(api.canCreate(catalog,m,f),allowedForm(m,f)&&!needsLotClaim(m,f));eligible+=Number(api.canCreate(catalog,m,f));}
-assert.equal(eligible,114);
+let eligible=0;for(const [m,forms] of Object.entries(RECORD_FORMS))for(const f of forms){assert.equal(api.canCreate(catalog,m,f),allowedForm(m,f));eligible+=Number(api.canCreate(catalog,m,f));}
+assert.equal(eligible,119);
 const id='11111111-1111-4111-8111-111111111111',user={product:'business',companyId:id,userId:id,permissions:['read','create']};
 const me={ok:true,user},record={id,status:'Brouillon',row_version:1},success={ok:true,durable:true,record};
 const context={module:'crm',form:'Prospects',identity:api.sessionKey(user)};
@@ -21,5 +21,5 @@ for(const bad of [{...values,Statut:'Validé'},{...values,_createdBy:'x'},{...va
 f=simulate({ok:true,user:{...user,permissions:['read']}});await assert.rejects(api.create(f.fetch,catalog,context,fields,values),/session_non_autorisee/);assert.equal(f.calls.length,1);
 f=simulate(me,{ok:false,error:'reference_deja_utilisee'});await assert.rejects(api.create(f.fetch,catalog,context,fields,values),/reference_deja_utilisee/);assert.equal(f.calls.length,2);
 f=simulate(me,{...success,durable:false});await assert.rejects(api.create(f.fetch,catalog,context,fields,values),/ecriture_a_verifier/);assert.equal(f.calls.length,2);
-f=simulate();await assert.rejects(api.create(f.fetch,catalog,{...context,form:'Réservations'},fields,values),/creation_non_raccordee/);assert.equal(f.calls.length,0);
-console.log('INT-01B création : 114 contrats, validation/permissions et aucun retry OK');
+f=simulate();await assert.rejects(api.create(f.fetch,catalog,{...context,form:'Réservations'},fields,values),/lot_canonique_requis/);assert.equal(f.calls.length,0);
+console.log('INT-01B création : 119 contrats, validation/permissions et aucun retry OK');

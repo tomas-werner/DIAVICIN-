@@ -18,14 +18,16 @@
   const before=await request(fetcher,'/api/auth/me',signal),identity=sessionKey(before.user);
   if(!identity||identity!==context.identity)throw new PreviewError('session_non_autorisee',401);
   const query=new URLSearchParams({module,form,offset:String(offset),limit:'50'});
+  if(context.availableLot===true){if(module!=='stock'||form!=='Lots / unités')throw new PreviewError('filtre_lot_invalide');query.set('availableLot','1');query.set('status','Validé');}
   const data=await request(fetcher,'/api/records?'+query,signal,undefined,identity);
-  if(data.durable!==true||!Array.isArray(data.records)||data.records.length>50||data.records.some(r=>!r||r.module!==module||r.form!==form||!uuid(r.id)||!Number.isSafeInteger(Number(r.row_version))||Number(r.row_version)<1||typeof r.status!=='string'||!r.data||typeof r.data!=='object'||Array.isArray(r.data)))throw new PreviewError('reponse_durable_invalide');
+  if(data.durable!==true||!Array.isArray(data.records)||data.records.length>50||data.records.some(r=>!r||r.module!==module||r.form!==form||!uuid(r.id)||!Number.isSafeInteger(Number(r.row_version))||Number(r.row_version)<1||typeof r.status!=='string'||context.availableLot===true&&r.status!=='Validé'||!r.data||typeof r.data!=='object'||Array.isArray(r.data)))throw new PreviewError('reponse_durable_invalide');
   const after=await request(fetcher,'/api/auth/me',signal);
   if(sessionKey(after.user)!==identity)throw new PreviewError('session_modifiee',401);
   return data.records;
  }
  const claim=new Set(['stock|Options & réservations','crm|Réservations','ventes|Contrats de réservation','ventes|VEFA & jalons','actes|Actes de vente']);
- const canCreate=(catalog,module,form)=>eligible(catalog,module,form)&&!claim.has(module+'|'+form);
+ const requiresLot=(module,form)=>claim.has(module+'|'+form);
+ const canCreate=(catalog,module,form)=>eligible(catalog,module,form);
  const collect=(fields,values)=>{
   const data=Object.create(null),allowed=new Set(fields.map(f=>f.name).filter(k=>k!=='Statut'&&!k.startsWith('_')));
   for(const [k,v] of Object.entries(values)){if(!allowed.has(k)||typeof v!=='string')throw new PreviewError('champ_hors_contrat');if(v!=='')data[k]=v;}
@@ -39,13 +41,14 @@
  async function create(fetcher,catalog,context,fields,values,signal){
   const {module,form,identity}=context;
   if(!canCreate(catalog,module,form))throw new PreviewError('creation_non_raccordee');
-  const data=collect(fields,values);
+  const data=collect(fields,values),lot=requiresLot(module,form);
+  if(lot&&!uuid(context.lotId)||!lot&&context.lotId!==undefined)throw new PreviewError('lot_canonique_requis');
   await checkSession(fetcher,identity,'create',signal);
-  const x=await request(fetcher,'/api/records',signal,{module,form,data},identity);
+  const x=await request(fetcher,'/api/records',signal,{module,form,data,...(lot?{lotId:context.lotId}:{})},identity);
   if(x.durable!==true||!uuid(x.record?.id)||x.record.status!=='Brouillon'||Number(x.record.row_version)!==1)throw new PreviewError('ecriture_a_verifier');
   return x.record;
  }
- const canEdit=(catalog,context,r)=>canCreate(catalog,context.module,context.form)&&r?.editable===true&&r.module===context.module&&r.form===context.form&&uuid(r.id)&&Number.isSafeInteger(Number(r.row_version))&&Number(r.row_version)>0&&['Brouillon','Rejeté'].includes(r.status);
+ const canEdit=(catalog,context,r)=>canCreate(catalog,context.module,context.form)&&!requiresLot(context.module,context.form)&&r?.editable===true&&r.module===context.module&&r.form===context.form&&uuid(r.id)&&Number.isSafeInteger(Number(r.row_version))&&Number(r.row_version)>0&&['Brouillon','Rejeté'].includes(r.status);
  async function update(fetcher,catalog,context,record,fields,values,signal){
   if(!canEdit(catalog,context,record))throw new PreviewError('edition_non_autorisee');
   const data=collect(fields,values),version=Number(record.row_version);
@@ -71,5 +74,5 @@
   if(x.durable!==true||x.record?.id!==record.id||x.record.status!==rule.to||Number(x.record.row_version)!==version+1)throw new PreviewError('ecriture_a_verifier');
   return x.record;
  }
- root.DIAVICIN_RECORDS_PREVIEW=Object.freeze({eligible,sessionKey,list,canCreate,create,canEdit,update,actions,transition,rules,PreviewError});
+ root.DIAVICIN_RECORDS_PREVIEW=Object.freeze({eligible,sessionKey,list,canCreate,requiresLot,create,canEdit,update,actions,transition,rules,PreviewError});
 })(window);

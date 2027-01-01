@@ -55,10 +55,13 @@ export async function listRecords(client,user,query={}){
   if(query.module&&(typeof query.module!=='string'||!Object.hasOwn(RECORD_FORMS,query.module)))bad('module_inconnu');
   if(query.module&&BLOCKED_MODULES.has(query.module))bad('module_specialise',403);
   if(query.form&&(!query.module||!allowedForm(query.module,query.form)))bad('formulaire_inconnu');
+  const available=query.availableLot!==undefined;
+  if(available&&(query.availableLot!=='1'||query.module!=='stock'||query.form!=='Lots / unités'||query.status!=='Validé'))bad('filtre_lot_invalide');
   const built=buildListRecords({companyId:user.companyId,module:query.module,form:query.form,status:query.status,limit:query.limit,offset:query.offset});
   const visible=Object.entries(RECORD_FORMS).flatMap(([module,forms])=>forms.filter(form=>allowedForm(module,form)).map(form=>({module,form})));
   built.text=built.text.replace('where company_id=$1','where company_id=$1 and not (module=any($7::text[])) and exists (select 1 from jsonb_to_recordset($8::jsonb) as allowed(module text,form text) where allowed.module=records.module and allowed.form=records.form)');
   built.values.push([...BLOCKED_MODULES],JSON.stringify(visible));
+  if(available)built.text=built.text.replace('order by created_at desc,id','and not exists (select 1 from public.record_lot_claims c where c.company_id=records.company_id and c.lot_id=records.id) order by created_at desc,id');
   return {records:(await client.query(built.text,built.values)).rows.map(({created_by,...r})=>({...r,editable:created_by===user.userId&&can(user.role,'update')&&['Brouillon','Rejeté'].includes(r.status),actions:recordActions(user,{...r,created_by})}))};
 }
 export async function createRecord(client,user,input={}){

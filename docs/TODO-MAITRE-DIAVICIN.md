@@ -362,3 +362,6 @@ INT-01B a46b890d6cc8 confirmé. Édition PATCH des 114 formulaires sans revendic
 
 ### 8.13 INT-01D — transitions UI/API
 INT-01C 6629e5a24155 confirmé. Actions serveur proposées sur 119 formulaires, confirmation/motif et version optimiste ; séparation des tâches et contraintes serveur maintenues. 271/271 suites locales et contrôle KPI réussis. Restent sélecteur canonique pour les 5 créations/éditions, PostgreSQL isolé, recette et P0. Production NO-GO.
+
+### 8.14 INT-01E — lot canonique
+INT-01D 04e2076951d3 confirmé. Sélection explicite de lot validé non revendiqué, liste tenant filtrée et pagination serveur, contrôle transactionnel maintenu. Création 119/119 génériques, édition 114/119 ; 272/272 suites locales et contrôle KPI réussis. 5 éditions à lot canonique, PostgreSQL isolé et recette restent à prouver. Production NO-GO.

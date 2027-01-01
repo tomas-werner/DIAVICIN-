@@ -1,13 +1,13 @@
 (function(){
  const api=window.DIAVICIN_RECORDS_PREVIEW, catalog=window.DIAVICIN_CATALOG;
  const $=id=>document.getElementById(id);
- let context=null,identity=null,permissions=[],offset=0,generation=0,controller=null,writing=false,editing=null;
+ let context=null,identity=null,permissions=[],offset=0,generation=0,controller=null,writing=false,editing=null,lotGeneration=0,lotOffset=0,lotController=null,lotIds=new Set();
  const message=s=>{$('previewRecordsStatus').textContent=s;};
  function clear(text){generation++;controller?.abort();controller=null;$('previewRecordsRows').replaceChildren();$('previewRecordsPrev').disabled=true;$('previewRecordsNext').disabled=true;message(text);}
  function ready(){return Boolean(identity&&context&&api.eligible(catalog,context.module,context.form));}
  const writeMessage=s=>{$('previewRecordsWriteStatus').textContent=s;};
  function canWrite(){return ready()&&permissions.includes('create')&&api.canCreate(catalog,context.module,context.form);}
- function closeDraft(){editing=null;$('previewRecordsCreate').hidden=true;$('previewRecordsFields').replaceChildren();}
+ function closeDraft(){editing=null;lotGeneration++;lotController?.abort();lotController=null;lotIds.clear();$('previewLotPanel').hidden=true;$('previewLotSelect').replaceChildren();$('previewRecordsSave').disabled=writing;$('previewRecordsCreate').hidden=true;$('previewRecordsFields').replaceChildren();}
  function reset(){
   closeDraft();writeMessage('');
   offset=0;clear(!context||!api.eligible(catalog,context.module,context.form)?'Formulaire non raccordé : démonstration locale uniquement.':!identity?'Connexion Business Preview requise.':'Lecture Preview disponible sur demande ; aucun transfert des brouillons locaux.');
@@ -59,6 +59,20 @@
   }catch(e){if(token===generation)writeMessage('Transition non confirmée : '+(e.code||'erreur')+'. Relire les fiches avant toute nouvelle tentative.');}
   finally{writing=false;$('previewRecordsNew').disabled=!canWrite();}
  }
+ async function loadLots(nextOffset){
+  if(writing||!ready()||$('previewLotPanel').hidden)return;
+  lotController?.abort();lotController=new AbortController();const ticket=++lotGeneration;
+  lotIds.clear();$('previewLotSelect').replaceChildren();$('previewRecordsSave').disabled=true;$('previewLotPrev').disabled=true;$('previewLotNext').disabled=true;$('previewLotStatus').textContent='Recherche des lots validés non revendiqués…';
+  try{
+   const lots=await api.list(fetch.bind(window),catalog,{module:'stock',form:'Lots / unités',identity,offset:nextOffset,availableLot:true},lotController.signal);
+   if(ticket!==lotGeneration)return;
+   lotOffset=nextOffset;const blank=document.createElement('option');blank.value='';blank.textContent='Choisir un lot serveur';$('previewLotSelect').append(blank);
+   for(const lot of lots){lotIds.add(lot.id);const opt=document.createElement('option');opt.value=lot.id;opt.textContent=String(lot.data['Référence']??'')+' — '+String(lot.data['Libellé']??'');$('previewLotSelect').append(opt);}
+   $('previewLotPrev').disabled=lotOffset===0;$('previewLotNext').disabled=lots.length!==50||lotOffset>=100000;$('previewLotStatus').textContent=lots.length+' lot(s) sur cette page, disponibilité revérifiée par le serveur à l’écriture.';
+  }catch(e){if(ticket===lotGeneration)$('previewLotStatus').textContent='Liste indisponible : '+(e.code||'erreur');}
+ }
+ $('previewLotSelect').onchange=()=>{$('previewRecordsSave').disabled=!lotIds.has($('previewLotSelect').value)||writing;};
+ $('previewLotPrev').onclick=()=>loadLots(Math.max(0,lotOffset-50));$('previewLotNext').onclick=()=>loadLots(lotOffset+50);
  function openDraft(record=null){
   if(writing||(!record&&!canWrite())||(record&&(!ready()||!permissions.includes('update')||!api.canEdit(catalog,context,record))))return;
   closeDraft();editing=record;writeMessage('');
@@ -73,12 +87,14 @@
    label.append(control);$('previewRecordsFields').append(label);
   }
   $('previewRecordsCreate').hidden=false;
+  if(!record&&api.requiresLot(context.module,context.form)){$('previewLotPanel').hidden=false;loadLots(0);}
  }
  $('previewRecordsNew').onclick=()=>openDraft();
  $('previewRecordsCancel').onclick=()=>{if(!writing)closeDraft();};
  $('previewRecordsCreate').onsubmit=async e=>{
   e.preventDefault();if(writing||$('previewRecordsCreate').hidden||(!editing&&!canWrite())||(editing&&(!permissions.includes('update')||!api.canEdit(catalog,context,editing))))return;
   const snapshot={...context,identity},token=generation,values=Object.fromEntries(new FormData(e.target)),recordToEdit=editing;
+  if(!recordToEdit&&api.requiresLot(context.module,context.form)){snapshot.lotId=$('previewLotSelect').value;if(!lotIds.has(snapshot.lotId)){writeMessage('Choisir un lot canonique serveur.');return;}}
   writing=true;$('previewRecordsSave').disabled=true;$('previewRecordsNew').disabled=true;writeMessage('Enregistrement serveur en cours…');
   try{
    if(recordToEdit)await api.update(fetch.bind(window),catalog,snapshot,recordToEdit,snapshot.fields,values);else await api.create(fetch.bind(window),catalog,snapshot,snapshot.fields,values);

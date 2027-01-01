@@ -371,3 +371,6 @@ INT-01E 9dba85cf48af confirmé. Édition 119/119 génériques, champs canoniques
 
 ### 8.16 INT-02A — consultation finance
 INT-01F 0d35f0fad3f5 confirmé. Quatre vues comptables spécialisées en lecture seule UI/API, contrôle RLS/permissions et migration SELECT préparée non exécutée. 274/274 suites locales et contrôle KPI réussis. Aucun posting ni clôture ni activation. 119 génériques intégrés ; 4 spécialisées en consultation partielle, 54 spécialisées restent à achever et 115 historiques à qualifier. Voir [INT-02](INT-02-integration-finance.md). Production NO-GO.
+
+### 8.17 INT-02B — balance de travail
+INT-02A e404ec2dd0d5 confirmé. Consultation par période, montants en centimes exacts, totaux globaux et distinction absence d'écritures. 5 vues comptables spécialisées partielles (sur 54), 275/275 suites locales et contrôle KPI réussis, pas de certification des états, lettrage/clôture/posting non activés. Règles expertes, preuve DB et recette restent. Production NO-GO.

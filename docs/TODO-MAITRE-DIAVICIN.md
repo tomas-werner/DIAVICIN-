@@ -359,3 +359,6 @@ INT-01A 6f1b8fc3bb78 confirmé. UI de création explicite pour 114 formulaires g
 
 ### 8.12 INT-01C — édition de brouillons serveur
 INT-01B a46b890d6cc8 confirmé. Édition PATCH des 114 formulaires sans revendication canonique, indicateur serveur d'éditabilité sans exposition du créateur, référence et version contrôlées. 270/270 suites locales et contrôle KPI réussis. Restent transitions, sélection lot canonique et preuves PostgreSQL/recette, production NO-GO.
+
+### 8.13 INT-01D — transitions UI/API
+INT-01C 6629e5a24155 confirmé. Actions serveur proposées sur 119 formulaires, confirmation/motif et version optimiste ; séparation des tâches et contraintes serveur maintenues. 271/271 suites locales et contrôle KPI réussis. Restent sélecteur canonique pour les 5 créations/éditions, PostgreSQL isolé, recette et P0. Production NO-GO.

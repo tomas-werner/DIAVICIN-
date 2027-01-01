@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {recordActions} from '../api/_lib/record-store.js';
+const ctx=vm.createContext({window:{},URLSearchParams});
+for(const f of ['catalog.js','records-preview.js'])vm.runInContext(fs.readFileSync(new URL('../public/'+f,import.meta.url),'utf8'),ctx);
+const api=ctx.window.DIAVICIN_RECORDS_PREVIEW,catalog=ctx.window.DIAVICIN_CATALOG;
+const id='11111111-1111-4111-8111-111111111111',other='22222222-2222-4222-8222-222222222222';
+const user={product:'business',companyId:id,userId:id,role:'reviewer',permissions:['read','create','approve','reject','submit']};
+const context={module:'crm',form:'Prospects',identity:api.sessionKey(user)};
+const row={id,module:context.module,form:context.form,status:'En attente validation',row_version:2,created_by:other};
+assert(recordActions(user,row).includes('approve'));assert(!recordActions(user,{...row,created_by:id}).includes('approve'));
+assert(!recordActions(user,{...row,created_by:id}).includes('reject'));assert.deepEqual(recordActions({...user,role:'viewer'},row),[]);
+assert(!recordActions(user,{...row,module:'ventes',form:'Contrats de réservation',status:'Validé'}).includes('cancel'));
+const record={...row,actions:recordActions(user,row)};delete record.created_by;
+const me={ok:true,user},success={ok:true,durable:true,record:{id,status:'Validé',row_version:3}};
+function simulate(...responses){const calls=[];return{calls,fetch:async(url,opts)=>{calls.push({url,opts});const x=responses.shift();if(!x)throw Error('appel inattendu');return {ok:x.ok,status:x.ok?200:409,json:async()=>x};}};}
+let f=simulate(me,success);assert.equal(await api.transition(f.fetch,catalog,context,record,'approve','',user.permissions),success.record);assert.deepEqual(JSON.parse(f.calls[1].opts.body),{action:'transition',id,version:2,transition:'approve',reason:''});
+f=simulate();await assert.rejects(api.transition(f.fetch,catalog,context,record,'reject','',user.permissions),/motif_requis/);assert.equal(f.calls.length,0);
+f=simulate();await assert.rejects(api.transition(f.fetch,catalog,context,record,'approve','',['read']),/transition_non_autorisee/);
+f=simulate(me,{ok:false,error:'version_obsolete'});await assert.rejects(api.transition(f.fetch,catalog,context,record,'approve','',user.permissions),/version_obsolete/);assert.equal(f.calls.length,2);
+assert(!api.actions(catalog,context,{...record,actions:['__proto__','delete']},user.permissions).length);
+console.log('INT-01D transitions : choix serveur, séparation des tâches, motif et version OK');

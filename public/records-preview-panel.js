@@ -35,6 +35,10 @@
     if(permissions.includes('update')&&api.canEdit(catalog,snapshot,record)){
      const edit=document.createElement('button');edit.type='button';edit.textContent='Modifier';edit.className='secondary';edit.onclick=()=>openDraft(record);td.append(edit);
     }
+    const labels={submit:'Soumettre',approve:'Approuver',reject:'Rejeter',return:'Retourner',close:'Clôturer',cancel:'Annuler'};
+    for(const action of api.actions(catalog,snapshot,record,permissions)){
+     const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=labels[action];button.onclick=()=>applyTransition(record,action,labels[action]);td.append(button);
+    }
     tr.append(td);$('previewRecordsRows').append(tr);
    }
    message(records.length?records.length+' fiche(s) PostgreSQL · à partir de '+(offset+1):'Aucune fiche sur cette page PostgreSQL.');
@@ -43,6 +47,18 @@
   finally{if(token===generation){controller=null;$('previewRecordsLoad').disabled=!ready();}}
  }
  $('previewRecordsLoad').onclick=()=>{if(!writing)load(0);};$('previewRecordsPrev').onclick=()=>{if(!writing)load(Math.max(0,offset-50));};$('previewRecordsNext').onclick=()=>{if(!writing)load(offset+50);};
+ async function applyTransition(record,action,label){
+  if(writing||!ready()||!api.actions(catalog,context,record,permissions).includes(action))return;
+  const reason=api.rules[action].reason?prompt('Motif obligatoire (500 caractères au maximum)'):'';
+  if(reason===null||(api.rules[action].reason&&!reason.trim()))return;
+  if(!confirm(label+' cette fiche fictive serveur ?'))return;
+  const snapshot={...context,identity},token=generation,perms=[...permissions];closeDraft();writing=true;writeMessage('Transition serveur en cours…');
+  try{
+   await api.transition(fetch.bind(window),catalog,snapshot,record,action,reason,perms);
+   if(token===generation){writeMessage('Transition enregistrée. Relecture de la liste…');await load(0);}
+  }catch(e){if(token===generation)writeMessage('Transition non confirmée : '+(e.code||'erreur')+'. Relire les fiches avant toute nouvelle tentative.');}
+  finally{writing=false;$('previewRecordsNew').disabled=!canWrite();}
+ }
  function openDraft(record=null){
   if(writing||(!record&&!canWrite())||(record&&(!ready()||!permissions.includes('update')||!api.canEdit(catalog,context,record))))return;
   closeDraft();editing=record;writeMessage('');

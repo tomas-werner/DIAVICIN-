@@ -13,3 +13,6 @@ B : création/édition et transitions explicites depuis l'espace serveur, contr�
 
 ## C — Édition de brouillons serveur
 En complément de B, édition explicite des 114 formulaires sans revendication de lot : seuls les brouillons/rejets appartenant au créateur sont proposés, avec permission update, référence immuable et version optimiste. L'API renvoie uniquement un indicateur éditable, sans identifiant de créateur. PATCH garde identité, contrôle de version et refus des réponses incohérentes, relecture après succès, aucune reprise automatique. Les 5 formulaires à lot canonique, les transitions, la recette navigateur et la preuve sur PostgreSQL réel restent ouverts.
+
+## D — Transitions serveur
+Les 119 formulaires génériques peuvent afficher les actions calculées par le serveur selon état, rôle et séparation des tâches. Confirmation explicite, motif obligatoire pour retour/rejet/annulation, version et identité préconditionnées, relecture après réussite. Les contraintes transactionnelles (dont revendication de lot) restent vérifiées côté serveur à l'instant de l'action ; l'affichage ne garantit pas la transition. Aucun effacement ni décision automatique. Tests synthétiques et suite locale uniquement.

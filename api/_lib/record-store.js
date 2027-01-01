@@ -47,6 +47,10 @@ async function appendAudit(client,user,action,id,reason=''){
   if(!entry.ok)bad('audit_invalide',503);
   await client.query("insert into public.audit_events(company_id,seq,prev_hash,hash,actor_id,action,at_iso,detail) values($1,$2,$3,$4,$5,$6,$7,$8)",[user.companyId,entry.seq,entry.prevHash,entry.hash,user.userId,action,entry.at,entry.detail]);
 }
+export function recordActions(user,r){
+  if(!can(user.role,'create')||!allowedForm(r.module,r.form))return [];
+  return Object.entries(TRANSITIONS).filter(([action,rule])=>can(user.role,rule.perm)&&rule.from.includes(r.status)&&!(rule.notCreator&&r.created_by===user.userId)&&!(action==='cancel'&&r.status==='Validé'&&needsLotClaim(r.module,r.form))).map(([action])=>action);
+}
 export async function listRecords(client,user,query={}){
   if(query.module&&(typeof query.module!=='string'||!Object.hasOwn(RECORD_FORMS,query.module)))bad('module_inconnu');
   if(query.module&&BLOCKED_MODULES.has(query.module))bad('module_specialise',403);
@@ -55,7 +59,7 @@ export async function listRecords(client,user,query={}){
   const visible=Object.entries(RECORD_FORMS).flatMap(([module,forms])=>forms.filter(form=>allowedForm(module,form)).map(form=>({module,form})));
   built.text=built.text.replace('where company_id=$1','where company_id=$1 and not (module=any($7::text[])) and exists (select 1 from jsonb_to_recordset($8::jsonb) as allowed(module text,form text) where allowed.module=records.module and allowed.form=records.form)');
   built.values.push([...BLOCKED_MODULES],JSON.stringify(visible));
-  return {records:(await client.query(built.text,built.values)).rows.map(({created_by,...r})=>({...r,editable:created_by===user.userId&&can(user.role,'update')&&['Brouillon','Rejeté'].includes(r.status)}))};
+  return {records:(await client.query(built.text,built.values)).rows.map(({created_by,...r})=>({...r,editable:created_by===user.userId&&can(user.role,'update')&&['Brouillon','Rejeté'].includes(r.status),actions:recordActions(user,{...r,created_by})}))};
 }
 export async function createRecord(client,user,input={}){
   const {module,form,lotId}=input;if(!allowedForm(module,form))bad('formulaire_inconnu');

@@ -55,5 +55,21 @@
   if(x.durable!==true||x.record?.id!==record.id||x.record.status!==record.status||Number(x.record.row_version)!==version+1)throw new PreviewError('ecriture_a_verifier');
   return x.record;
  }
- root.DIAVICIN_RECORDS_PREVIEW=Object.freeze({eligible,sessionKey,list,canCreate,create,canEdit,update,PreviewError});
+ const rules=Object.freeze({
+  submit:{perm:'submit',to:'En attente validation'},approve:{perm:'approve',to:'Validé'},reject:{perm:'reject',to:'Rejeté',reason:true},return:{perm:'reject',to:'Brouillon',reason:true},close:{perm:'approve',to:'Clôturé'},cancel:{perm:'approve',to:'Annulé',reason:true}
+ });
+ function actions(catalog,context,record,permissions){
+  if(!eligible(catalog,context.module,context.form)||record?.module!==context.module||record?.form!==context.form||!uuid(record.id)||!Number.isSafeInteger(Number(record.row_version))||Number(record.row_version)<1||!Array.isArray(record.actions)||!permissions.includes('create'))return [];
+  return [...new Set(record.actions)].filter(a=>Object.hasOwn(rules,a)&&permissions.includes(rules[a].perm));
+ }
+ async function transition(fetcher,catalog,context,record,action,reason,permissions,signal){
+  if(!actions(catalog,context,record,permissions).includes(action))throw new PreviewError('transition_non_autorisee');
+  const rule=rules[action],version=Number(record.row_version);
+  if(typeof reason!=='string'||reason.length>500||(rule.reason&&!reason.trim()))throw new PreviewError('motif_requis');
+  await checkSession(fetcher,context.identity,rule.perm,signal);
+  const x=await request(fetcher,'/api/records',signal,{action:'transition',id:record.id,version,transition:action,reason},context.identity);
+  if(x.durable!==true||x.record?.id!==record.id||x.record.status!==rule.to||Number(x.record.row_version)!==version+1)throw new PreviewError('ecriture_a_verifier');
+  return x.record;
+ }
+ root.DIAVICIN_RECORDS_PREVIEW=Object.freeze({eligible,sessionKey,list,canCreate,create,canEdit,update,actions,transition,rules,PreviewError});
 })(window);

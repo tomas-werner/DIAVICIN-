@@ -446,3 +446,6 @@ Deux panneaux à trois largeurs, clavier, purge de contexte/session et axe sans 
 
 ### INT-AUTH02 — Sessions durables
 Contrôle PostgreSQL par sujet, JTI, révocation/inactivité et rejeu MFA. [Preuves](INT-AUTH02-PREUVES.md). P0 sessions non fermée sans preuve runtime.
+
+### INT-SPECIAL01 — Propositions spécialisées
+5 parcours typés versionnés, création/édition/soumission/revue, aucun effet métier. [Preuves](INT-SPECIAL01-PREUVES.md). 27 partiels, 4 habilitations seules, 23 non raccordés.

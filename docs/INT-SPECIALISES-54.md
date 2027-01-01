@@ -7,7 +7,7 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | admin | Utilisateurs | Consultation partielle |
 | admin | Rôles & permissions | Consultation partielle |
 | admin | Sociétés / dossiers | Consultation partielle |
-| admin | Paramètres | Non raccordé UI/API spécialisée |
+| admin | Paramètres | Consultation partielle |
 | admin | Journal d'audit | Consultation partielle |
 | admin | Sauvegardes | Non raccordé UI/API spécialisée |
 | saas | Tenants | Non raccordé UI/API spécialisée |
@@ -25,8 +25,8 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | workflow | Boîte d'approbation | Consultation partielle |
 | workflow | Circuits de validation | Consultation partielle |
 | workflow | Délégations | Consultation partielle |
-| workflow | Relances | Non raccordé UI/API spécialisée |
-| workflow | Notifications | Non raccordé UI/API spécialisée |
+| workflow | Relances | Consultation partielle |
+| workflow | Notifications | Consultation partielle |
 | workflow | Exceptions | Consultation partielle |
 | compta | Plan comptable | Consultation partielle |
 | compta | Écritures | Consultation partielle |
@@ -35,10 +35,10 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | compta | Clôture | Consultation partielle |
 | compta | États de synthèse | Consultation partielle |
 | referentiels | Tiers | Consultation partielle |
-| referentiels | Sociétés & établissements | Non raccordé UI/API spécialisée |
+| referentiels | Sociétés & établissements | Consultation partielle |
 | referentiels | Articles & services | Consultation partielle |
 | referentiels | Taxes & devises | Consultation partielle |
-| referentiels | Banques | Non raccordé UI/API spécialisée |
+| referentiels | Banques | Consultation partielle |
 | referentiels | Unités & nomenclatures | Consultation partielle |
 | rh | Employés | Habilitations seules |
 | rh | Recrutement | Non raccordé UI/API spécialisée |
@@ -59,4 +59,6 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | ged | Versions | Consultation partielle |
 | ged | Signatures | Non raccordé UI/API spécialisée |
 
-Total : 54 ; 22 consultations partielles, 4 habilitations seules, 28 non raccordés. Achevés avec preuve réelle : 0.
+Total : 54 ; 27 consultations partielles, 4 habilitations seules, 23 non raccordés. Achevés avec preuve réelle : 0.
+
+INT-SPECIAL01 : cinq consultations partielles incluent désormais un workflow durable de propositions typées (création, édition, soumission et revue distincte), sans effet métier ni activation distante.

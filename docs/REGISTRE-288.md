@@ -2,7 +2,7 @@
 
 Source de vérité calculée : catalogue natif et contrats existants, matrice des 54 spécialisés, inventaire ordinal des 115 historiques. Ne pas éditer les lignes générées. Aucun nom, code ou clé historique reproduit. Les 288 entrées sont un inventaire, pas une garantie de 288 formulaires métier distincts. Aucun historique autorisé à écrire ; les décisions de fusion, archivage et migration nécessitent provenance et validation.
 
-- 119 contrats génériques Preview ; 54 spécialisés (22 consultations partielles, 4 habilitations seules, 28 non raccordés) ; 115 historiques en brouillon.
+- 119 contrats génériques Preview ; 54 spécialisés (27 consultations partielles, 4 habilitations seules, 23 non raccordés) ; 115 historiques en brouillon.
 - 0 recette métier complète attestée par ce registre.
 
 | ID | Origine | Module | Formulaire | Type | État | Champs | Décision / priorité |
@@ -141,20 +141,20 @@ Source de vérité calculée : catalogue natif et contrats existants, matrice de
 | native:admin\|Utilisateurs | native | admin | Utilisateurs | specialise | consultation_partielle | 20 | conserver |
 | native:admin\|Rôles & permissions | native | admin | Rôles & permissions | specialise | consultation_partielle | 20 | conserver |
 | native:admin\|Sociétés / dossiers | native | admin | Sociétés / dossiers | specialise | consultation_partielle | 20 | conserver |
-| native:admin\|Paramètres | native | admin | Paramètres | specialise | non_raccorde | 20 | conserver |
+| native:admin\|Paramètres | native | admin | Paramètres | specialise | consultation_partielle | 20 | conserver |
 | native:admin\|Journal d'audit | native | admin | Journal d'audit | specialise | consultation_partielle | 20 | conserver |
 | native:admin\|Sauvegardes | native | admin | Sauvegardes | specialise | non_raccorde | 20 | conserver |
 | native:referentiels\|Tiers | native | referentiels | Tiers | specialise | consultation_partielle | 20 | conserver |
-| native:referentiels\|Sociétés & établissements | native | referentiels | Sociétés & établissements | specialise | non_raccorde | 20 | conserver |
+| native:referentiels\|Sociétés & établissements | native | referentiels | Sociétés & établissements | specialise | consultation_partielle | 20 | conserver |
 | native:referentiels\|Articles & services | native | referentiels | Articles & services | specialise | consultation_partielle | 20 | conserver |
 | native:referentiels\|Taxes & devises | native | referentiels | Taxes & devises | specialise | consultation_partielle | 20 | conserver |
-| native:referentiels\|Banques | native | referentiels | Banques | specialise | non_raccorde | 20 | conserver |
+| native:referentiels\|Banques | native | referentiels | Banques | specialise | consultation_partielle | 20 | conserver |
 | native:referentiels\|Unités & nomenclatures | native | referentiels | Unités & nomenclatures | specialise | consultation_partielle | 20 | conserver |
 | native:workflow\|Boîte d'approbation | native | workflow | Boîte d'approbation | specialise | consultation_partielle | 21 | conserver |
 | native:workflow\|Circuits de validation | native | workflow | Circuits de validation | specialise | consultation_partielle | 21 | conserver |
 | native:workflow\|Délégations | native | workflow | Délégations | specialise | consultation_partielle | 21 | conserver |
-| native:workflow\|Relances | native | workflow | Relances | specialise | non_raccorde | 21 | conserver |
-| native:workflow\|Notifications | native | workflow | Notifications | specialise | non_raccorde | 21 | conserver |
+| native:workflow\|Relances | native | workflow | Relances | specialise | consultation_partielle | 21 | conserver |
+| native:workflow\|Notifications | native | workflow | Notifications | specialise | consultation_partielle | 21 | conserver |
 | native:workflow\|Exceptions | native | workflow | Exceptions | specialise | consultation_partielle | 21 | conserver |
 | native:portails\|Portail acquéreur | native | portails | Portail acquéreur | specialise | non_raccorde | 25 | conserver |
 | native:portails\|Portail locataire | native | portails | Portail locataire | specialise | non_raccorde | 25 | conserver |

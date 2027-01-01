@@ -55,3 +55,9 @@ Ces commits consignent uniquement l'état vérifié de chaque lot. Ils ne valent
 - Tests ciblés passés : rlsproofcdc172, backupdrillcdc168, backup, neonpack236.
 - État : contrôles statiques et sauvegarde locale testés; convergence, rollback/concurrence et restauration indépendante RPO/RTO restent à prouver.
 - Commit checkpoint : documentation/to-do seulement; le lot reste partiel.
+
+## REC04
+
+- Tests ciblés passés : recette, recettecdc145, registry-288, screenrecette114, uatevidence, p0readiness246.
+- État : matrice/registre/contrôles locaux testés; recette humaine Preview et couverture spécialisée/accessibilité complète restent ouvertes.
+- Commit checkpoint : documentation/to-do seulement; le lot reste partiel.

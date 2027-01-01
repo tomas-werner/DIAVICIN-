@@ -83,7 +83,7 @@
    control.name=f.name;control.required=['Référence','Libellé'].includes(f.name);
    if(f.type==='select'){for(const v of ['',...(f.options||[])]){const opt=document.createElement('option');opt.value=v;opt.textContent=v;control.append(opt);}}
    else if(f.type!=='textarea'){control.type=f.type;if(f.type==='number')control.step='any';}
-   if(record){control.value=String(record.data[f.name]??'');if(f.name==='Référence')control.readOnly=true;}
+   if(record){control.value=String(record.data[f.name]??'');if(api.lockedField(context,f.name)){control.readOnly=true;control.setAttribute('aria-readonly','true');}}
    label.append(control);$('previewRecordsFields').append(label);
   }
   $('previewRecordsCreate').hidden=false;

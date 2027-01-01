@@ -48,11 +48,18 @@
   if(x.durable!==true||!uuid(x.record?.id)||x.record.status!=='Brouillon'||Number(x.record.row_version)!==1)throw new PreviewError('ecriture_a_verifier');
   return x.record;
  }
- const canEdit=(catalog,context,r)=>canCreate(catalog,context.module,context.form)&&!requiresLot(context.module,context.form)&&r?.editable===true&&r.module===context.module&&r.form===context.form&&uuid(r.id)&&Number.isSafeInteger(Number(r.row_version))&&Number(r.row_version)>0&&['Brouillon','Rejeté'].includes(r.status);
+ const immutableLotFields=['Lot','Lot / unité','Référence lot','Titre foncier'];
+ const lockedField=(context,name)=>name==='Référence'||requiresLot(context.module,context.form)&&immutableLotFields.includes(name);
+ const canEdit=(catalog,context,r)=>canCreate(catalog,context.module,context.form)&&r?.editable===true&&r.module===context.module&&r.form===context.form&&uuid(r.id)&&Number.isSafeInteger(Number(r.row_version))&&Number(r.row_version)>0&&['Brouillon','Rejeté'].includes(r.status);
  async function update(fetcher,catalog,context,record,fields,values,signal){
   if(!canEdit(catalog,context,record))throw new PreviewError('edition_non_autorisee');
   const data=collect(fields,values),version=Number(record.row_version);
   if(data['Référence']!==record.data?.['Référence'])throw new PreviewError('reference_immuable');
+  if(requiresLot(context.module,context.form))for(const k of immutableLotFields){
+   const old=record.data?.[k];
+   if(String(data[k]??'')!==String(old??''))throw new PreviewError('lot_canonique_immuable');
+   if(Object.hasOwn(record.data,k))data[k]=old;else delete data[k];
+  }
   await checkSession(fetcher,context.identity,'update',signal);
   const x=await request(fetcher,'/api/records',signal,{id:record.id,version,data},context.identity,'PATCH');
   if(x.durable!==true||x.record?.id!==record.id||x.record.status!==record.status||Number(x.record.row_version)!==version+1)throw new PreviewError('ecriture_a_verifier');
@@ -74,5 +81,5 @@
   if(x.durable!==true||x.record?.id!==record.id||x.record.status!==rule.to||Number(x.record.row_version)!==version+1)throw new PreviewError('ecriture_a_verifier');
   return x.record;
  }
- root.DIAVICIN_RECORDS_PREVIEW=Object.freeze({eligible,sessionKey,list,canCreate,requiresLot,create,canEdit,update,actions,transition,rules,PreviewError});
+ root.DIAVICIN_RECORDS_PREVIEW=Object.freeze({eligible,sessionKey,list,canCreate,requiresLot,create,canEdit,lockedField,update,actions,transition,rules,PreviewError});
 })(window);

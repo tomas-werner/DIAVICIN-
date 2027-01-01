@@ -365,3 +365,6 @@ INT-01C 6629e5a24155 confirmé. Actions serveur proposées sur 119 formulaires, 
 
 ### 8.14 INT-01E — lot canonique
 INT-01D 04e2076951d3 confirmé. Sélection explicite de lot validé non revendiqué, liste tenant filtrée et pagination serveur, contrôle transactionnel maintenu. Création 119/119 génériques, édition 114/119 ; 272/272 suites locales et contrôle KPI réussis. 5 éditions à lot canonique, PostgreSQL isolé et recette restent à prouver. Production NO-GO.
+
+### 8.15 INT-01F — édition des réservations
+INT-01E 9dba85cf48af confirmé. Édition 119/119 génériques, champs canoniques immuables côté client et serveur. 119 contrats raccordés en code avec contrôles synthétiques ; 273/273 suites locales et contrôle KPI réussis. Preuves DB, 54 spécialisés, 115 historiques, recette navigateur et P0 restent ouverts. Production NO-GO.

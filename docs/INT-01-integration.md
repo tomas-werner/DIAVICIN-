@@ -19,3 +19,6 @@ Les 119 formulaires génériques peuvent afficher les actions calculées par le 
 
 ## E — Sélecteur de lot canonique
 Création désormais proposée pour les 119 génériques. Pour les 5 contrats à revendication, choix obligatoire d'un UUID serveur parmi les lots stock validés non revendiqués (pagination 50, filtre strict tenant/formulaire/statut et NOT EXISTS paramétré). Aucun lot local accepté automatiquement. Les contraintes transactionnelles existantes restent autorité à l'écriture ; la liste ne garantit pas la disponibilité future. Les 5 éditions à revendication restent non activées ; aucun test PostgreSQL réel ni recette navigateur.
+
+## F — Édition des réservations
+Les 5 contrats génériques à lot canonique sont désormais éditables si le serveur confirme l'appartenance au créateur et l'état modifiable. Référence et champs de lot sont verrouillés dans la fiche ; le client refuse toute valeur divergente, conserve la valeur serveur et ne transmet jamais lotId dans PATCH. Contrôles de version/identité et déclencheur SQL existants inchangés. Couverture UI/API locale des 119 contrats génériques (lecture, création, édition, transitions). Aucun test réel de PostgreSQL, aucune recette signée ; 54 contrats spécialisés à implémenter et 115 historiques à qualifier.

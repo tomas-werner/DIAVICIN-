@@ -37,3 +37,9 @@ Ces commits consignent uniquement l'état vérifié de chaque lot. Ils ne valent
 - Tests ciblés passés : erp07-hr, hr, hrdossier, payroll, leaves, int06a-hr-access, int06b-hr-scoped.
 - État : parcours synthétiques et habilitations testés; persistance RH/paie et validation métier restent ouvertes. int-hr02-dossiers bloque sans PGlite.
 - Commit checkpoint : documentation/to-do seulement; le lot reste partiel.
+
+## GED03
+
+- Tests ciblés passés : int08a-ged-read, gedassets, cloudinaryged238, ocr-intake.
+- État : lecture GED/OCR et garde-fous testés; versions, quarantaine persistée et validation humaine restent ouvertes. int09b-ged-versions bloque sans PGlite.
+- Commit checkpoint : documentation/to-do seulement; le lot reste partiel.

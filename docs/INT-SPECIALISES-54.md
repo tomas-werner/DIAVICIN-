@@ -23,8 +23,8 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | portails | Consentements | Non raccordé UI/API spécialisée |
 | portails | Demandes externes | Non raccordé UI/API spécialisée |
 | workflow | Boîte d'approbation | Consultation partielle |
-| workflow | Circuits de validation | Non raccordé UI/API spécialisée |
-| workflow | Délégations | Non raccordé UI/API spécialisée |
+| workflow | Circuits de validation | Consultation partielle |
+| workflow | Délégations | Consultation partielle |
 | workflow | Relances | Non raccordé UI/API spécialisée |
 | workflow | Notifications | Non raccordé UI/API spécialisée |
 | workflow | Exceptions | Consultation partielle |
@@ -59,4 +59,4 @@ Consultation partielle = code de lecture préparé, aucun parcours durable ou re
 | ged | Versions | Consultation partielle |
 | ged | Signatures | Non raccordé UI/API spécialisée |
 
-Total : 54 ; 20 consultations partielles, 4 habilitations seules, 30 non raccordés. Achevés avec preuve réelle : 0.
+Total : 54 ; 22 consultations partielles, 4 habilitations seules, 28 non raccordés. Achevés avec preuve réelle : 0.

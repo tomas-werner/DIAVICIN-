@@ -440,3 +440,6 @@ Deux panneaux à trois largeurs, clavier, purge de contexte/session et axe sans 
 
 ### INT-09B — Versions GED
 13e migration Neon additive, 26 tables FORCE RLS, versionnage empreintes isolé A/B. [Preuves](INT-09B-PREUVES.md). 20 consultations partielles, 4 habilitations seules, 30 non raccordés ; 13 P0 ouvertes.
+
+### INT-09C — Circuits et délégations
+14e migration, 28 tables FORCE RLS, propositions versionnées et contrôle sujet/tenant sans effet de permission. [Preuves](INT-09C-PREUVES.md). 22 partiels, 4 habilitations, 28 non raccordés ; 13 P0 ouvertes.

@@ -2,7 +2,7 @@
 
 Source de vérité calculée : catalogue natif et contrats existants, matrice des 54 spécialisés, inventaire ordinal des 115 historiques. Ne pas éditer les lignes générées. Aucun nom, code ou clé historique reproduit. Les 288 entrées sont un inventaire, pas une garantie de 288 formulaires métier distincts. Aucun historique autorisé à écrire ; les décisions de fusion, archivage et migration nécessitent provenance et validation.
 
-- 119 contrats génériques Preview ; 54 spécialisés (20 consultations partielles, 4 habilitations seules, 30 non raccordés) ; 115 historiques en brouillon.
+- 119 contrats génériques Preview ; 54 spécialisés (22 consultations partielles, 4 habilitations seules, 28 non raccordés) ; 115 historiques en brouillon.
 - 0 recette métier complète attestée par ce registre.
 
 | ID | Origine | Module | Formulaire | Type | État | Champs | Décision / priorité |
@@ -151,8 +151,8 @@ Source de vérité calculée : catalogue natif et contrats existants, matrice de
 | native:referentiels\|Banques | native | referentiels | Banques | specialise | non_raccorde | 20 | conserver |
 | native:referentiels\|Unités & nomenclatures | native | referentiels | Unités & nomenclatures | specialise | consultation_partielle | 20 | conserver |
 | native:workflow\|Boîte d'approbation | native | workflow | Boîte d'approbation | specialise | consultation_partielle | 21 | conserver |
-| native:workflow\|Circuits de validation | native | workflow | Circuits de validation | specialise | non_raccorde | 21 | conserver |
-| native:workflow\|Délégations | native | workflow | Délégations | specialise | non_raccorde | 21 | conserver |
+| native:workflow\|Circuits de validation | native | workflow | Circuits de validation | specialise | consultation_partielle | 21 | conserver |
+| native:workflow\|Délégations | native | workflow | Délégations | specialise | consultation_partielle | 21 | conserver |
 | native:workflow\|Relances | native | workflow | Relances | specialise | non_raccorde | 21 | conserver |
 | native:workflow\|Notifications | native | workflow | Notifications | specialise | non_raccorde | 21 | conserver |
 | native:workflow\|Exceptions | native | workflow | Exceptions | specialise | consultation_partielle | 21 | conserver |

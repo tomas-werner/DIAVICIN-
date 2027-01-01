@@ -2,6 +2,8 @@
  const $=id=>document.getElementById(id);
  const memberMode={domain:'admin',view:'members',title:'Membres et rôles — agrégats sans identités',fields:['label','member_count','permissions'],labels:['Rôle','Adhésions','Permissions déclarées']};
  const modes={
+ 'workflow|Circuits de validation':{domain:'workflow_circuits',view:'circuits',title:'Circuits préparés — aucun effet sur les validations',fields:['module','form','transition','reviewer_role','status','draft_count','decision_status'],labels:['Module','Formulaire','Transition','Rôle','Statut','Propositions','Contrôle']},
+ 'workflow|Délégations':{domain:'workflow_delegations',view:'delegations',title:'Mes propositions de délégation en période — aucun droit effectif',fields:['module','form','action','status','draft_count','decision_status'],labels:['Module','Formulaire','Action','Statut','Propositions','Contrôle']},
  'ged|Versions':{domain:'ged_versions',view:'versions',title:'Versions GED — empreintes enregistrées, aucun accès fichier',fields:['version','document_count','review_status'],labels:['Version','Documents','Contrôle']},
  'workflow|Exceptions':{domain:'workflow',view:'exceptions',title:'Dossiers génériques rejetés ou annulés — aucune résolution automatique',fields:['module','form','status','pending_count'],labels:['Module','Formulaire','Statut','Dossiers']},
  'ged|Scan OCR':{domain:'ged',view:'scan_queue',title:'Documents à vérifier par rattachement — aucun scan déclenché',fields:['attachment_state','document_count','review_status'],labels:['Rattachement','À vérifier','Contrôle']},

@@ -33,17 +33,17 @@ assert.equal(decideAccess({role:'admin'},'read',{}, {requireCompanyId:true}).all
 function response(){return {code:0,body:null,headers:{},setHeader(k,v){this.headers[k]=v},status(s){this.code=s;return this},json(b){this.body=b;return this}};}
 const old={...process.env};for(const k of Object.keys(process.env))if(k.startsWith('DIAVICIN_')||k==='DATABASE_URL')delete process.env[k];Object.assign(process.env,env);
 try{
-  let r=response();login({method:'POST',headers:{'sec-fetch-site':'cross-site'},body:{email:user.email,password:pass}},r);assert.equal(r.code,403);
-  r=response();login({method:'POST',headers:{},body:{email:user.email,password:pass}},r);assert.equal(r.code,401);assert.equal(r.headers['Set-Cookie'],undefined);
+  let r=response();await login({method:'POST',headers:{'sec-fetch-site':'cross-site'},body:{email:user.email,password:pass}},r);assert.equal(r.code,403);
+  r=response();await login({method:'POST',headers:{},body:{email:user.email,password:pass}},r);assert.equal(r.code,401);assert.equal(r.headers['Set-Cookie'],undefined);
   const code=totp(totpSecret);
-  r=response();login({method:'POST',headers:{},body:{email:user.email,password:pass,totp:code}},r);assert.equal(r.code,200);assert.match(r.headers['Set-Cookie'],/HttpOnly; Secure; SameSite=Strict/);
+  r=response();await login({method:'POST',headers:{},body:{email:user.email,password:pass,totp:code}},r);assert.equal(r.code,200);assert.match(r.headers['Set-Cookie'],/HttpOnly; Secure; SameSite=Strict/);
   const cookie=r.headers['Set-Cookie'].split(';')[0];
-  r=response();login({method:'POST',headers:{},body:{email:user.email,password:pass,totp:code}},r);assert.equal(r.code,401);
+  r=response();await login({method:'POST',headers:{},body:{email:user.email,password:pass,totp:code}},r);assert.equal(r.code,401);
   r=response();await records({method:'POST',headers:{cookie},body:{action:'transition',transition:'approve',record:{status:'En attente validation',createdBy:'fake@example.invalid'}}},r);assert.equal(r.code,503);assert.equal(r.body.ok,false);
   r=response();await records({method:'PUT',headers:{cookie}},r);assert.equal(r.code,405);
-  r=response();logout({method:'GET',headers:{}},r);assert.equal(r.code,405);
-  r=response();logout({method:'POST',headers:{origin:'https://attacker.invalid',host:'example.invalid'}},r);assert.equal(r.code,403);
-  r=response();logout({method:'POST',headers:{cookie}},r);assert.equal(r.code,200);assert.match(r.headers['Set-Cookie'],/Max-Age=0/);
-  r=response();me({method:'POST',headers:{cookie}},r);assert.equal(r.code,405);
+  r=response();await logout({method:'GET',headers:{}},r);assert.equal(r.code,405);
+  r=response();await logout({method:'POST',headers:{origin:'https://attacker.invalid',host:'example.invalid'}},r);assert.equal(r.code,403);
+  r=response();await logout({method:'POST',headers:{cookie}},r);assert.equal(r.code,200);assert.match(r.headers['Set-Cookie'],/Max-Age=0/);
+  r=response();await me({method:'POST',headers:{cookie}},r);assert.equal(r.code,405);
 }finally{for(const k of Object.keys(process.env))if(!(k in old))delete process.env[k];Object.assign(process.env,old);}
 console.log('ERP-01A accès/session/MFA OK');

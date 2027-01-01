@@ -50,7 +50,7 @@ export function signSession(user,env=process.env,now=Date.now(),{mfaVerified=fal
   const payload={sub:current.email,role:current.role,product:current.product,identity:fingerprint(current,env),mfa:mfaVerified,jti:crypto.randomUUID(),iat:now,exp:now+SESSION_MAX_AGE_MS};
   const body=b64(payload);return `${body}.${mac(body,env)}`;
 }
-export function verifySession(token,env=process.env,now=Date.now()){
+export function verifiedSession(token,env=process.env,now=Date.now()){
   if(typeof token!=='string'||token.length>4096||!validSecret(env))return null;
   const parts=token.split('.');if(parts.length!==2||parts.some(s=>!/^[A-Za-z0-9_-]+$/.test(s)))return null;
   const [body,sig]=parts,want=mac(body,env),a=Buffer.from(sig),b=Buffer.from(want);
@@ -61,15 +61,24 @@ export function verifySession(token,env=process.env,now=Date.now()){
     if(!Number.isFinite(revokedBefore)||revokedBefore<0||!evaluateSession(p,{now,revokedBefore}).valid||!validUuid(p.jti))return null;
     const user=configuredUsers(env).find(u=>u.email===p.sub);
     if(!user||p.identity!==fingerprint(user,env)||p.role!==user.role||p.product!==user.product||requiresMfa(user)&&p.mfa!==true)return null;
-    return publicUser(user,p.mfa===true);
+    return {user:publicUser(user,p.mfa===true),payload:p};
   }catch{return null;}
 }
-export function sessionFromRequest(req,env=process.env){
+export const verifySession=(token,env=process.env,now=Date.now())=>verifiedSession(token,env,now)?.user??null;
+export function verifiedRequest(req,env=process.env){
   const cookie=req.headers?.cookie||'';
   if(typeof cookie!=='string')return null;
   const matches=[...cookie.matchAll(/(?:^|;\s*)diavicin_session=([^;]+)/g)];
   if(matches.length!==1)return null;
-  try{return verifySession(decodeURIComponent(matches[0][1]),env);}catch{return null;}
+  try{return verifiedSession(decodeURIComponent(matches[0][1]),env);}catch{return null;}
+}
+export const sessionFromRequest=(req,env=process.env)=>verifiedRequest(req,env)?.user??null;
+export async function activeSession(req,env=process.env){
+ const verified=verifiedRequest(req,env);if(!verified)return {ok:false,status:401,error:'authentification_requise'};
+ const {durableRequired,sessionTransaction,touchSession}=await import('./session-store.js');
+ if(!durableRequired(env))return {ok:true,user:verified.user};
+ const result=await sessionTransaction(env,verified.user,c=>touchSession(c,verified.user,verified.payload));
+ return !result.ok?result:result.result===true?{ok:true,user:verified.user}:{ok:false,status:401,error:'session_revoquee_ou_inactive'};
 }
 export const sessionCookie=token=>`diavicin_session=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800`;
 export const clearCookie='diavicin_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0';
@@ -80,10 +89,11 @@ export function sameOriginMutation(req){
   if(!h.origin)return true; // clients non navigateur : authentification et cookie strict exigés
   try{const origin=new URL(h.origin);return origin.protocol==='https:'&&origin.host===h.host&&origin.origin===h.origin;}catch{return false;}
 }
-export function requirePerm(req,res,perm){
+export async function requirePerm(req,res,perm){
   if(!sameOriginMutation(req)){res.status(403).json({ok:false,error:'origine_refusee'});return null;}
-  const user=sessionFromRequest(req);
-  if(!user){res.status(401).json({ok:false,error:'authentification_requise'});return null;}
+  const active=await activeSession(req);
+  if(!active.ok){res.status(active.status||503).json({ok:false,error:active.error});return null;}
+  const user=active.user;
   if(!can(user.role,perm)){res.status(403).json({ok:false,error:'permission_refusee',perm});return null;}
   return user;
 }

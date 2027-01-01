@@ -8,10 +8,10 @@ export function signUpload(params,env=process.env){
   const toSign=Object.keys(params).sort().map(k=>`${k}=${params[k]}`).join('&');
   return crypto.createHash('sha1').update(toSign+env.CLOUDINARY_API_SECRET).digest('hex');
 }
-export default function handler(req,res){
+export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   if(req.method!=='POST')return res.status(405).json({ok:false,error:'methode'});
-  const user=requirePerm(req,res,'create');if(!user)return;
+  const user=await requirePerm(req,res,'create');if(!user)return;
   const guard=guardRoute(user,'POST','/api/cloudinary/sign',{company:user.company,companyId:user.companyId,product:req.body?.product},{requireCompanyId:true});
   if(!guard.allowed||user.product!=='business')return res.status(403).json({ok:false,error:guard.allowed?'produit_refuse':guard.reason});
   if(!cloudinaryConfigured())return res.status(503).json({ok:false,error:'cloudinary_non_configure'});

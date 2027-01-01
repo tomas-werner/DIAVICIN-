@@ -444,3 +444,6 @@ Deux panneaux à trois largeurs, clavier, purge de contexte/session et axe sans 
 
 ### INT-09C — Circuits et délégations
 14e migration, 28 tables FORCE RLS, propositions versionnées et contrôle sujet/tenant sans effet de permission. [Preuves](INT-09C-PREUVES.md). 22 partiels, 4 habilitations, 28 non raccordés ; 13 P0 ouvertes.
+
+### INT-AUTH02 — Sessions durables
+Contrôle PostgreSQL par sujet, JTI, révocation/inactivité et rejeu MFA. [Preuves](INT-AUTH02-PREUVES.md). P0 sessions non fermée sans preuve runtime.

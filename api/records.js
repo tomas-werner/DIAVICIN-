@@ -12,7 +12,7 @@ export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   if(!['GET','POST','PATCH','DELETE'].includes(req.method))return res.status(405).json({ok:false,error:'methode'});
   const perm=req.method==='GET'?'read':req.method==='DELETE'?'delete':req.method==='PATCH'?'update':'create';
-  const user=requirePerm(req,res,perm);if(!user)return;
+  const user=await requirePerm(req,res,perm);if(!user)return;
   if(!expectedIdentityMatches(user,req.headers?.['x-diavicin-expected-identity']))return res.status(403).json({ok:false,error:'session_modifiee'});
   const route=guardRoute(user,req.method,'/api/records',{company:req.body?.company,companyId:req.body?.companyId,product:req.body?.product});
   if(!route.allowed||user.product!=='business')return res.status(403).json({ok:false,error:route.allowed?'produit_refuse':route.reason});

@@ -5,7 +5,7 @@ import {domainConfig,specializedReader,specializedRead} from './_lib/specialized
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
  if(req.method!=='GET')return res.status(405).json({ok:false,error:'methode'});
- const user=requirePerm(req,res,'read');if(!user)return;
+ const user=await requirePerm(req,res,'read');if(!user)return;
  const domain=req.query?.domain,d=domainConfig(domain);
  if(!guardRoute(user,'GET','/api/specialized-read').allowed||!specializedReader(user,domain))return res.status(403).json({ok:false,error:'lecture_specialisee_refusee'});
  if(req.headers?.['x-diavicin-expected-identity']!==user.companyId+'|'+user.userId)return res.status(403).json({ok:false,error:'session_modifiee'});

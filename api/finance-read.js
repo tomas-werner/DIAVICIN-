@@ -5,7 +5,7 @@ import {financeReader,financeRead} from './_lib/finance-read.js';
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
  if(req.method!=='GET')return res.status(405).json({ok:false,error:'methode'});
- const user=requirePerm(req,res,'read');if(!user)return;
+ const user=await requirePerm(req,res,'read');if(!user)return;
  if(!guardRoute(user,'GET','/api/finance-read').allowed||!financeReader(user))return res.status(403).json({ok:false,error:'lecture_finance_refusee'});
  if(req.headers?.['x-diavicin-expected-identity']!==user.companyId+'|'+user.userId)return res.status(403).json({ok:false,error:'session_modifiee'});
  if(process.env.DIAVICIN_FINANCE_READ_PREVIEW_ENABLED!=='1')return res.status(503).json({ok:false,error:'lecture_finance_non_activee'});

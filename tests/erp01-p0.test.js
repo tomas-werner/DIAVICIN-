@@ -37,7 +37,7 @@ const user={...actor,email:'reviewer@example.invalid',passwordHash:hashPassword(
 Object.assign(process.env,{DIAVICIN_SESSION_SECRET:crypto.randomBytes(32).toString('hex'),DIAVICIN_USERS_JSON:JSON.stringify([user]),CLOUDINARY_CLOUD_NAME:'fixture',CLOUDINARY_API_KEY:crypto.randomBytes(12).toString('hex'),CLOUDINARY_API_SECRET:crypto.randomBytes(32).toString('hex'),CLOUDINARY_UPLOAD_PRESET:'preview_fixture'});
 try{
  const cookie='diavicin_session='+signSession(user),r={code:0,body:null,setHeader(){},status(s){this.code=s;return this},json(b){this.body=b;return this}};
- sign({method:'POST',headers:{cookie},body:{filename:upload.filename,sha256,sizeBytes:7,module:'ged'}},r);
+ await sign({method:'POST',headers:{cookie},body:{filename:upload.filename,sha256,sizeBytes:7,module:'ged'}},r);
  assert.equal(r.code,503);assert.equal(r.body.error,'ged_quarantaine_non_prouvee');assert.equal(r.body.signatureIssued,false);assert(!('signature' in r.body));assert(!('apiKey' in r.body));
  const configured=gates({...process.env,DATABASE_URL:'fixture',DIAVICIN_ADMIN_TOTP_SECRET:'fixture'});assert.equal(configured.gates.length,13);assert.equal(configured.ouvertes,13);assert(configured.gates.every(g=>!g.ok));assert.equal(configured.production_authorized,false);
  const flags=Object.fromEntries(Object.values(P0_GATES).flat().map(k=>[k,true]));const p=p0Readiness(flags);assert.equal(p.configured,p.total);assert.equal(p.ready,0);assert(!p.productionAuthorized);

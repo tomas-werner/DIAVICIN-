@@ -1,5 +1,6 @@
 import {DbError} from './db.js';
 import {validUuid,can} from './auth.js';
+import {KPI_CONTRACT_ROWS,KPI_DICTIONARY_VERSION,KPI_DICTIONARY_SHA256} from './kpi-contract-data.js';
 const masterViews=Object.freeze({
  parties:`select id,version,code,label,kind,active,status from (select distinct on(id) id,version,code,label,kind,active,status from public.trade_parties where company_id=$1 order by id,version desc) latest order by code,id limit $2 offset $3`,
  items:`select id,version,code,label,unit,active,status from (select distinct on(id) id,version,code,label,unit,active,status from public.trade_items where company_id=$1 order by id,version desc) latest order by code,id limit $2 offset $3`,
@@ -24,7 +25,15 @@ const propertyViews=Object.freeze({
  join public.imm_program p on p.company_id=b.company_id and p.id=b.program_id join public.records r on r.company_id=u.company_id and r.id=u.record_id
  where u.company_id=$1 order by p.code,b.code,l.code,u.code,u.id limit $2 offset $3`
 });
-const domains=Object.freeze({master:{tables:['trade_parties','trade_items','trade_tariffs'],views:masterViews,flag:'DIAVICIN_MASTER_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},property:{tables:['imm_land','imm_program','imm_building','imm_level','imm_unit'],views:propertyViews,flag:'DIAVICIN_PROPERTY_READ_PREVIEW_ENABLED',roles:['admin','reviewer']}});
+const biViews=Object.freeze({
+ mappings:`with codes as (select code,ordinality from unnest($4::text[]) with ordinality as x(code,ordinality)),
+ latest as (select distinct on(kpi_code,scope_id) kpi_code,scope_id,version,dictionary_version,dictionary_hash,status,valid_from,valid_to from public.bi_kpi_bindings where company_id=$1 order by kpi_code,scope_id,version desc),
+ counts as (select kpi_code,count(*)::int as scope_count,count(*) filter(where status='Validé' and dictionary_version=$5 and dictionary_hash=$6 and current_date between valid_from and valid_to)::int as approved_current,
+ count(*) filter(where dictionary_version<>$5 or dictionary_hash<>$6)::int as stale_dictionary from latest group by kpi_code)
+ select codes.code,coalesce(counts.scope_count,0) as scope_count,coalesce(counts.approved_current,0) as approved_current,coalesce(counts.stale_dictionary,0) as stale_dictionary
+ from codes left join counts on counts.kpi_code=codes.code order by codes.ordinality limit $2 offset $3`
+});
+const domains=Object.freeze({master:{tables:['trade_parties','trade_items','trade_tariffs'],views:masterViews,flag:'DIAVICIN_MASTER_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},property:{tables:['imm_land','imm_program','imm_building','imm_level','imm_unit'],views:propertyViews,flag:'DIAVICIN_PROPERTY_READ_PREVIEW_ENABLED',roles:['admin','reviewer']},bi:{tables:['bi_kpi_bindings'],views:biViews,flag:'DIAVICIN_BI_READ_PREVIEW_ENABLED',roles:['admin','reviewer']}});
 export function domainConfig(domain){return typeof domain==='string'&&Object.hasOwn(domains,domain)?domains[domain]:null;}
 export function specializedReader(user,domain){const d=domainConfig(domain);return Boolean(d&&user?.product==='business'&&d.roles.includes(user.role)&&can(user.role,'read')&&validUuid(user.companyId)&&validUuid(user.userId));}
 export async function specializedRead(client,user,query={}){
@@ -35,6 +44,13 @@ export async function specializedRead(client,user,query={}){
  if(rls.rows[0]?.n!==d.tables.length)throw new DbError('rls_specialisee_non_prouvee');
  const rights=await client.query("select bool_or(has_any_column_privilege('public.'||t,'INSERT,UPDATE,REFERENCES,SELECT WITH GRANT OPTION') or has_table_privilege('public.'||t,'DELETE,TRUNCATE,TRIGGER')) as unsafe from unnest($1::text[]) as t",[d.tables]);
  if(rights.rows[0]?.unsafe!==false)throw new DbError('droits_specialises_excessifs');
- const result=await client.query(d.views[view],[user.companyId,50,offset]);
+ const params=[user.companyId,50,offset];
+ if(domain==='bi')params.push(KPI_CONTRACT_ROWS.map(r=>r[0]),KPI_DICTIONARY_VERSION,KPI_DICTIONARY_SHA256);
+ const result=await client.query(d.views[view],params);
+ if(domain==='bi'){
+  const definitions=new Map(KPI_CONTRACT_ROWS.map(r=>[r[0],r]));
+  if(result.rows.some(r=>!definitions.has(r.code)||![r.scope_count,r.approved_current,r.stale_dictionary].every(n=>Number.isSafeInteger(n)&&n>=0)||r.approved_current+r.stale_dictionary>r.scope_count))throw new DbError('mapping_incoherent');
+  return {domain,view,offset,rows:result.rows.map(r=>({...r,unit:definitions.get(r.code)[3],value:null,measure_status:'ND — mesure non chargée'})),readOnly:true,dictionaryCount:KPI_CONTRACT_ROWS.length};
+ }
  return {domain,view,offset,rows:result.rows,readOnly:true};
 }

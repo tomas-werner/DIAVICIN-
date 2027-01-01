@@ -1,0 +1,4 @@
+# INT-05 — BI et couverture des sources
+## A — Registre des mappings des 192 KPI
+Schéma versionné par société/périmètre/KPI, dictionnaire et empreinte, validité et fraîcheur, approbateur distinct. Consultation GET dans KPI 192 : les 192 codes du contrat généré restent intacts, nombre de périmètres et versions approuvées au dictionnaire/date courants, versions anciennes ; toutes les mesures restent ND car aucun snapshot n'est chargé. Agrégats uniquement, pas de scope ID ni variable/source brute. Lecture SELECT limitée, rôle admin/reviewer conservateur, RLS/flag DIAVICIN_BI_READ_PREVIEW_ENABLED préparés non exécutés. Aucun export, drill-down, alerte ou calcul sans preuve.
+Restant : approuver les mappings exacts par responsable, extraction autoritative et exhaustive, grants BI par périmètre, snapshots immuables, rapprochement et recette vraie. Tests synthétiques ; aucune donnée réelle.

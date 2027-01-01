@@ -380,3 +380,6 @@ INT-02B 1b6d79437380 confirmé. Schéma versionné tiers/articles/tarifs et UI/A
 
 ### 8.19 INT-04A — consultation immobilier canonique
 INT-03A 0ad287b703df confirmé. Quatre vues de lecture du graphe ERP-05A, statut source et revendication séparés, migrations SELECT non exécutées. 277/277 suites locales et contrôle KPI réussis. Aucun transfert VEFA ou mutation ; 119 génériques conservent le circuit Preview, intégration canonique d'écriture et preuve concurrence restent. Voir [INT-04](INT-04-integration-immobilier.md). Production NO-GO.
+
+### 8.20 INT-05A — registre mappings KPI
+INT-04A b87c0e7af4bb confirmé. Registre versionné et consultation de couverture des 192 codes conservés, statut de mapping distinct de valeur ND, aucune mesure fabriquée. 278/278 suites locales et contrôle KPI réussis. SELECT limité non activé ; 192 mappings métier, extraction, snapshots, habilitations scope et recette restent à prouver. Voir [INT-05](INT-05-integration-bi.md). Production NO-GO.

@@ -1,6 +1,7 @@
 (function(){
  const $=id=>document.getElementById(id);
  const modes={
+ 'controle|KPI 192':{domain:'bi',view:'mappings',title:'Couverture des 192 mappings KPI (aucune mesure)',fields:['code','unit','scope_count','approved_current','stale_dictionary','measure_status'],labels:['KPI','Unité','Périmètres enregistrés','Mappings approuvés et datés','Dictionnaire ancien','Mesure']},
  'referentiels|Tiers':{domain:'master',view:'parties',title:'Tiers versionnés',fields:['code','label','kind','version','active','status'],labels:['Code','Libellé','Type','Version','Actif','Statut']},
  'referentiels|Articles & services':{domain:'master',view:'items',title:'Articles versionnés',fields:['code','label','unit','version','active','status'],labels:['Code','Libellé','Unité','Version','Actif','Statut']},
  'foncier|Titres fonciers':{domain:'property',view:'land',title:'Titres canoniques — rapprochement des sources',fields:['title_ref','version','source_module','source_form','source_status'],labels:['Titre','Version','Module source','Formulaire source','Statut source']},

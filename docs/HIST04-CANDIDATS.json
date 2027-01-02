@@ -1,0 +1,2333 @@
+{
+  "forms": 115,
+  "fields": 1645,
+  "sourceGaps": 9,
+  "candidateForms": 11,
+  "remainingHumanDecisions": 115,
+  "writes": 0,
+  "executionAuthorized": false,
+  "rows": [
+    {
+      "id": "DVF-001",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 23,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-002",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 4,
+      "candidates": [
+        {
+          "target": "native:projets|Avancement",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 2,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            3
+          ]
+        },
+        {
+          "target": "native:projets|Budget projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 2,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            3
+          ]
+        },
+        {
+          "target": "native:projets|Clôture projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 2,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            3
+          ]
+        },
+        {
+          "target": "native:projets|Phases & planning",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 2,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            3
+          ]
+        },
+        {
+          "target": "native:projets|Programmes",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 2,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            3
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-003",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 6,
+      "candidates": [
+        {
+          "target": "native:projets|Avancement",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Budget projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Clôture projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Phases & planning",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Programmes",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            5
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-004",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-005",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 11,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-006",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 10,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-007",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-008",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-009",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 11,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-010",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-011",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-012",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 12,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-013",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-014",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 9,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-015",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-016",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 10,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-017",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 10,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-018",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 15,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-019",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-020",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 6,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-021",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-022",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 24,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-023",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 15,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-024",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 20,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-025",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [
+        {
+          "target": "native:projets|Avancement",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            7
+          ]
+        },
+        {
+          "target": "native:projets|Budget projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            7
+          ]
+        },
+        {
+          "target": "native:projets|Clôture projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            7
+          ]
+        },
+        {
+          "target": "native:projets|Phases & planning",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            7
+          ]
+        },
+        {
+          "target": "native:projets|Programmes",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            7
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-026",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 21,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-027",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 21,
+      "candidates": [
+        {
+          "target": "native:stocks|Alertes stock",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 5,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 6,
+              "targetOrdinal": 19
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2,
+            7
+          ]
+        },
+        {
+          "target": "native:stocks|Articles",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 5,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 6,
+              "targetOrdinal": 19
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2,
+            7
+          ]
+        },
+        {
+          "target": "native:stocks|Entrées / sorties",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 5,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 6,
+              "targetOrdinal": 19
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2,
+            7
+          ]
+        },
+        {
+          "target": "native:stocks|Inventaires",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 5,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 6,
+              "targetOrdinal": 19
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2,
+            7
+          ]
+        },
+        {
+          "target": "native:stocks|Outillage",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 5,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 6,
+              "targetOrdinal": 19
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2,
+            7
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-028",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 10,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-029",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 15,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-030",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-031",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 10,
+      "candidates": [
+        {
+          "target": "native:stocks|Alertes stock",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 3,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 1
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2
+          ]
+        },
+        {
+          "target": "native:stocks|Articles",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 3,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 1
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2
+          ]
+        },
+        {
+          "target": "native:stocks|Entrées / sorties",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 3,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 1
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2
+          ]
+        },
+        {
+          "target": "native:stocks|Inventaires",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 3,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 1
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2
+          ]
+        },
+        {
+          "target": "native:stocks|Outillage",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 3,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 4,
+              "targetOrdinal": 1
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-032",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-033",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 10,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-034",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-035",
+      "sourceGap": true,
+      "missingForm": true,
+      "missingFields": [
+        1,
+        2
+      ],
+      "fieldCount": 2,
+      "candidates": [],
+      "recommendation": "source_manquante",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-036",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-037",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-038",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-039",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 19,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-040",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 10,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-041",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 22,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-042",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-043",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 12,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-044",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 10,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-045",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 17,
+      "candidates": [
+        {
+          "target": "native:stocks|Alertes stock",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 6,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 9,
+              "targetOrdinal": 1
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        {
+          "target": "native:stocks|Articles",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 6,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 9,
+              "targetOrdinal": 1
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        {
+          "target": "native:stocks|Entrées / sorties",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 6,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 9,
+              "targetOrdinal": 1
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        {
+          "target": "native:stocks|Inventaires",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 6,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 9,
+              "targetOrdinal": 1
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        {
+          "target": "native:stocks|Outillage",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 6,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 9,
+              "targetOrdinal": 1
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-046",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 18,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-047",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 23,
+      "candidates": [
+        {
+          "target": "native:projets|Avancement",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 7,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Budget projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 7,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Clôture projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 7,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Phases & planning",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 7,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Programmes",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 7,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-048",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-049",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 11,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-050",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-051",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-052",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 21,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-053",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-054",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 20,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-055",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 21,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-056",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 19,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-057",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-058",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 17,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-059",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 19,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-060",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 12,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-061",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-062",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-063",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 18,
+      "candidates": [
+        {
+          "target": "native:projets|Avancement",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 7,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            2,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Budget projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 7,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            2,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Clôture projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 7,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            2,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Phases & planning",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 7,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            2,
+            5
+          ]
+        },
+        {
+          "target": "native:projets|Programmes",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 1,
+              "targetOrdinal": 1
+            },
+            {
+              "ordinal": 7,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            2,
+            5
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-064",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 17,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-065",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 11,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-066",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 17,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-067",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 17,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-068",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 20,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-069",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-070",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 15,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-071",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 15,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-072",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 22,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-073",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-074",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-075",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-076",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-077",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 11,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-078",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-079",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [
+        {
+          "target": "native:projets|Avancement",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 5,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "target": "native:projets|Budget projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 5,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "target": "native:projets|Clôture projet",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 5,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "target": "native:projets|Phases & planning",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 5,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "target": "native:projets|Programmes",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 2,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 5,
+              "targetOrdinal": 21
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            6
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-080",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 19,
+      "candidates": [
+        {
+          "target": "native:foncier|Prospection foncière",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 4,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 8,
+              "targetOrdinal": 25
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            7,
+            9
+          ]
+        },
+        {
+          "target": "native:sav|Satisfaction client",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 4,
+              "targetOrdinal": 2
+            },
+            {
+              "ordinal": 8,
+              "targetOrdinal": 24
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3,
+            7,
+            9
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-081",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-082",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 17,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-083",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 19,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-084",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-085",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-086",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 17,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-087",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 19,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-088",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-089",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 26,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-090",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-091",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 17,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-092",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 10,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-093",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-094",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 18,
+      "candidates": [
+        {
+          "target": "native:actes|Actes de vente",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 4,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 5,
+              "targetOrdinal": 2
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3
+          ]
+        },
+        {
+          "target": "native:actes|Assurances",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 4,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 5,
+              "targetOrdinal": 2
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3
+          ]
+        },
+        {
+          "target": "native:actes|Conformité CNDP",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 4,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 5,
+              "targetOrdinal": 2
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3
+          ]
+        },
+        {
+          "target": "native:actes|Contentieux",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 4,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 5,
+              "targetOrdinal": 2
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3
+          ]
+        },
+        {
+          "target": "native:actes|Contrats fournisseurs",
+          "exactFormLabel": false,
+          "links": [
+            {
+              "ordinal": 4,
+              "targetOrdinal": 19
+            },
+            {
+              "ordinal": 5,
+              "targetOrdinal": 2
+            }
+          ],
+          "requiredUnmapped": [
+            1,
+            3
+          ]
+        }
+      ],
+      "recommendation": "examiner_rapprochement",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-095",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 19,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-096",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 19,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-097",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-098",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-099",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 14,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-100",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 15,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-101",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 13,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-102",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 5,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-103",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-104",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 16,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-105",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 15,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-106",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 12,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-107",
+      "sourceGap": true,
+      "missingForm": false,
+      "missingFields": [
+        15,
+        16,
+        17
+      ],
+      "fieldCount": 17,
+      "candidates": [],
+      "recommendation": "source_manquante",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-108",
+      "sourceGap": false,
+      "missingForm": false,
+      "missingFields": [],
+      "fieldCount": 8,
+      "candidates": [],
+      "recommendation": "conserver_brouillon",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-109",
+      "sourceGap": true,
+      "missingForm": true,
+      "missingFields": [
+        1,
+        2
+      ],
+      "fieldCount": 2,
+      "candidates": [],
+      "recommendation": "source_manquante",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-110",
+      "sourceGap": true,
+      "missingForm": true,
+      "missingFields": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fieldCount": 5,
+      "candidates": [],
+      "recommendation": "source_manquante",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-111",
+      "sourceGap": true,
+      "missingForm": true,
+      "missingFields": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "fieldCount": 7,
+      "candidates": [],
+      "recommendation": "source_manquante",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-112",
+      "sourceGap": true,
+      "missingForm": true,
+      "missingFields": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "fieldCount": 7,
+      "candidates": [],
+      "recommendation": "source_manquante",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-113",
+      "sourceGap": true,
+      "missingForm": true,
+      "missingFields": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "fieldCount": 4,
+      "candidates": [],
+      "recommendation": "source_manquante",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-114",
+      "sourceGap": true,
+      "missingForm": true,
+      "missingFields": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "fieldCount": 15,
+      "candidates": [],
+      "recommendation": "source_manquante",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    },
+    {
+      "id": "DVF-115",
+      "sourceGap": true,
+      "missingForm": true,
+      "missingFields": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "fieldCount": 7,
+      "candidates": [],
+      "recommendation": "source_manquante",
+      "humanDecisionRequired": true,
+      "executionAuthorized": false
+    }
+  ]
+}

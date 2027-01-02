@@ -28,6 +28,8 @@ function renderForm(){const sel=$("dvfSelect");if(!sel)return;const f=get(sel.va
  if(!f){box.innerHTML='<p class="hint">Aucun formulaire.</p>';return;}
  const d=draft(f.code);const vals=d.values||{};
  meta.textContent=f.code+" · famille "+f.family+" · "+f.fields.length+" champs · "+f.fields.filter(x=>x.required).length+" requis"+(d.savedAt?" · brouillon local "+d.savedAt:" · aucun brouillon");
+ const missing=f.fields.flatMap((x,i)=>x.seedMissing?[i+1]:[]);
+ if(f.seedMissing||missing.length)meta.textContent+=" · source incomplète (DVF-"+String(forms().indexOf(f)+1).padStart(3,"0")+") · champs à vérifier : "+missing.join(", ")+". Aucune migration.";
  const groups=[["essential","Champs essentiels"],["detail","Détail"],["expert","Expert"]];
  box.innerHTML=groups.map(g=>{const xs=f.fields.filter(x=>x.displayMode===g[0]);if(!xs.length)return "";
   const inner='<div class="grid">'+xs.map(x=>fieldHtml(x,vals[x.key]??"")).join("")+"</div>";

@@ -1,5 +1,11 @@
 (()=>{
  const routes={
+   "admin|Utilisateurs":{"revoke":"Révoquer définitivement un accès de recette hors administrateurs"},
+   "admin|Rôles & permissions":{"role_review":"Revue sans attribution de droits"},
+   "admin|Sociétés / dossiers":{"company_profile":"Profil de recette"},
+   "admin|Paramètres":{"reminder_limit":"Plafond des relances internes"},
+   "admin|Journal d'audit":{"audit_review":"Avis sur le mois"},
+   "admin|Sauvegardes":{"restore_review":"Revue du manifeste de restauration"},
    'referentiels|Tiers':{party:'Tiers',merge:'Fusion par association de deux codes'},
    'referentiels|Sociétés & établissements':{site:'Établissement'},
    'referentiels|Articles & services':{item:'Article ou service'},

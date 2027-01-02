@@ -13,6 +13,7 @@ export function validate(fields,data){
     check(Object.hasOwn(data,key)&&(Array.isArray(type)?type.includes(v)
       :type==='ref'?typeof v==='string'&&/^FICTIF-[A-Z0-9-]{1,30}$/.test(v)
       :type==='uuid'?validUuid(v)&&v===v.toLowerCase()
+      :type==='month'?typeof v==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(v)
       :type==='date'?date(v)
       :type==='number'&&Number.isSafeInteger(v)&&v>=0&&v<=100000000),'champ_invalide');
   }
@@ -54,6 +55,7 @@ export async function decide(c,u,def,action,input={}){
   const propose=action==='propose';
   if(propose)validate(fields,input.data);
   const code=propose?def.key(input.data):input.code;
+  if(propose&&input.code!==undefined)check(code===input.code,'cle_immuable');
   check(typeof code==='string'&&code.length>0&&code.length<=100);
   await lock(c,...args.slice(0,2));
   const old=(await c.query(`select version,author_id,phase,data from public.business_events

@@ -5,7 +5,7 @@ Reprise du 01/01/2027, parent vérifié `e338c55d688b`. Préproduction fictive, 
 - [x] INT-AUTH03 : gestion personnelle des sessions actives et révocation des autres sessions, sous identité et RLS ; aucun droit supplémentaire sur les autres sujets.
 - [x] AUTH04 : récupération MFA avec codes à usage unique de 128 bits hachés, consommation atomique et anti-rejeu, révocation des sessions, limitation PostgreSQL des tentatives par empreinte HMAC, audit sans facteur secret. API Preview + écran de secours ajoutés. Tests ciblés verts et preuve PostgreSQL FREE réelle sur `preuve-migrations` (RLS, isolation, consommation concurrente, limiteur). Détail : [INT-AUTH04](INT-AUTH04-PREUVES.md). La recette login téléphone/Preview reste ouverte; les 13 P0 ne sont pas fermées.
 - [~] FIN01 (partiel, non clôturé) : tests ERP-02A/02B, INT-02A/B/C et vérification migration passés. Sur Neon FREE `preuve-migrations`, RLS/FORCE RLS et droits INSERT/SELECT sans UPDATE/DELETE vérifiés; l’INSERT applicatif de preuve a été refusé par le connecteur, aucun posting durable revendiqué. Restent API et six parcours intégrés, posting sous rôle applicatif, A/B, clôture/contrepassation, états rapprochés et recette Preview. [Preuves](FIN01-PREUVES.md).
-- [~] REF01 : tests de lecture/agrégats/dédoublonnage verts; mutations versionnées, six parcours et fusion auditée PostgreSQL restent ouverts. Tests : int03a-master-read, int03b-reference-aggregates, refadmin, currencycdc199, dedupe. [État détaillé](REF01-REC04-ETAT-TESTS.md).
+- [ ] REF01 — Six référentiels fictifs accessibles dans Décisions de recette, versions et revue distincte sous RLS. Contrôles des doublons, validités, dépendances et fusion par lien sans réaffectation. Reste à rapprocher le registre des tables commerciales historiques et à valider les écrans sur Preview.
 - [~] ADM01 : agrégats, audit et revue d'accès testés; révocation effective, approbation distincte et six parcours persistants restent ouverts. Tests : int07a-admin-workflow, int07b-audit, accessreview, companyparams160, audittrailcdc163. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 - [~] WF01 : exceptions/SLA/CRUD générique testés; circuits, délégations durables et idempotence restent ouverts. int09c-workflow-drafts bloque sans PGlite. Tests : int09a-exceptions-scan, workflowsla, workflow. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 - [~] PORT02 : contrats/demandes/consentements testés; preuve intégrée PostgreSQL et raccordement canonique restent ouverts. int-portal01 bloque sans PGlite. Tests : flowportals, portalaccess, portalrequests126. [État détaillé](REF01-REC04-ETAT-TESTS.md).
@@ -53,3 +53,11 @@ PGlite 0.6.4 installé avec npm ci. Le manifeste inclut AUTH04 et FIN01. La dél
 Tests réussis — int-rec03-cumulative, int-auth04-recovery, routeguard239, abac235, int-auth03-sessions, syntaxe app.js.
 
 La preuve d’enrôlement MFA téléphone en Preview reste ouverte.
+
+### REF01
+
+Six référentiels fictifs accessibles dans Décisions de recette, versions et revue distincte sous RLS. Contrôles des doublons, validités, dépendances et fusion par lien sans réaffectation.
+
+Tests réussis — ref01, int03a, int03b, int-special01, int-rec03, routeguard239 et syntaxe navigateur.
+
+Reste à rapprocher le registre des tables commerciales historiques et à valider les écrans sur Preview.

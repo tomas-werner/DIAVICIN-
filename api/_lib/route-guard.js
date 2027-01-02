@@ -23,6 +23,8 @@ export const ROUTES={
   'POST /api/specialized-proposals':{action:'create',product:'business'},
   'GET /api/specialized-read':{action:'read',product:'business'},
   'GET /api/finance-read':{action:'read',product:'business'},
+  'GET /api/operations':{action:'read',product:'business'},
+  'POST /api/operations':{action:'create',product:'business'},
   'GET /api/records':{action:'read',product:'business'},
   'POST /api/records':{action:'create',product:'business'},
   'PATCH /api/records':{action:'update',product:'business'},

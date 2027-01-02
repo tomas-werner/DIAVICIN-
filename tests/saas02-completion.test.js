@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {fixture,actor} from './helpers/preview.mjs';
+import {saasStore} from '../api/_lib/saas-store.js';
+await fixture(async(db,as)=>{
+ const a=actor(11,'admin','saas'),b=actor(12,'admin','saas'),x=actor(21,'admin','saas');
+ const run=(u,v,action,input={})=>as(u,c=>saasStore(c,u,v,action,input));
+ const create=async(v,data)=>(await run(a,v,'create',{data})).record;
+ const t=await create('tenants',{code:'FICTIF-T',state:'draft'}),p=await create('plans',{code:'FICTIF-P',seat_limit:2});
+ await run(b,'tenants','advance',{id:t.id,version:0,next:'active'});
+ const s=await create('subscriptions',{tenant_id:t.id,plan_id:p.id});
+ await create('consumption',{tenant_id:t.id,period:'2027-01',metric:'seats',declared_value:2});
+ let row=(await run(a,'subscriptions','list')).rows[0];assert.deepEqual(row.quota,{limit:2,used:2,remaining:0,exceeded:false});
+ await run(b,'subscriptions','advance',{id:s.id,version:0,next:'active'});
+ await create('consumption',{tenant_id:t.id,period:'2027-02',metric:'seats',declared_value:3});
+ row=(await run(a,'subscriptions','list')).rows[0];assert.deepEqual(row.quota,{limit:2,used:3,remaining:0,exceeded:true});
+ await run(b,'subscriptions','advance',{id:s.id,version:1,next:'suspended'});
+ await assert.rejects(run(b,'subscriptions','advance',{id:s.id,version:2,next:'active'}),/places_depassees/);
+ await assert.rejects(as(b,c=>c.query("insert into saas_cycles(company_id,kind,object_id,version,phase,actor_id) values($1,'subscriptions',$2,3,'active',$3)",[b.companyId,s.id,b.userId])),/quota_saas_refuse/);
+ assert.equal((await run(x,'subscriptions','list')).rows.length,0);
+});
+console.log('SAAS02 quota déclaré, alerte, blocage API et SQL, prix nul, A/B');

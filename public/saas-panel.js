@@ -28,7 +28,7 @@
   try{if(identity((await get('/api/auth/me')).user)!==who||seq!==t)return;
    if(create){const x=await get(path,{method:'POST',body:JSON.stringify(create===true?{action:'create',data}:create)});if(x.durable!==true||x.simulation!==true||x.billed!==false||x.provisioned!==false)throw Error('reponse');}
    const r=await get(path);if(identity((await get('/api/auth/me')).user)!==who||seq!==t)return;if(r.durable!==true||r.simulation!==true||!Array.isArray(r.rows)||r.rows.length>50)throw Error('reponse');
-   $('saasRows').replaceChildren();for(const row of r.rows){const p=document.createElement('p');const {actions=[],...info}=row;p.textContent=Object.values(info).join(' · ')+' ';
+   $('saasRows').replaceChildren();for(const row of r.rows){const p=document.createElement('p');const {actions=[],quota,...info}=row;p.textContent=Object.values(info).join(' · ')+' '+(quota?'Places déclarées '+quota.used+'/'+quota.limit+(quota.exceeded?' — quota dépassé':' — '+quota.remaining+' restantes')+' ':'');
      for(const next of actions){
        const button=document.createElement('button');button.type='button';
        button.textContent={active:'Activer',disabled:'Désactiver',suspended:'Suspendre',cancelled:'Résilier',open:'Ouvrir',resolved:'Résoudre',closed:'Clore'}[next]+' en simulation';

@@ -15,10 +15,20 @@ export async function simulationRows(c,u,view,columns,target=null){
     left join lateral (select phase,version from public.saas_cycles
       where company_id=$1 and kind=$3 and object_id=s.id order by version desc limit 1) e on true
     order by s.id limit 50`,[u.companyId,target,view]);
-  return rows.map(({author_id,phase,version,...r})=>{
+  const result=rows.map(({author_id,phase,version,...r})=>{
     const state=phase??r.state;
     return {...r,state,version:version??0,actions:available({author_id,state},u,view)};
   });
+  if(view==='subscriptions'&&result.length){
+    const {rows:quotas}=await c.query("select s.id,p.seat_limit,coalesce(max(m.declared_value),0)::text used from public.saas_test_subscriptions s join public.saas_test_plans p on p.company_id=s.company_id and p.id=s.plan_id left join public.saas_test_consumption m on m.company_id=s.company_id and m.tenant_id=s.tenant_id and m.metric='seats' where s.company_id=$1 and s.id=any($2::uuid[]) group by s.id,p.seat_limit",[u.companyId,result.map(r=>r.id)]);
+    for(const row of result){
+      const q=quotas.find(q=>q.id===row.id);check(q,'quota_non_prouve',503);
+      const used=Number(q.used),limit=q.seat_limit;
+      row.quota={limit,used,remaining:Math.max(0,limit-used),exceeded:used>limit};
+      if(row.quota.exceeded)row.actions=row.actions.filter(a=>a!=='active');
+    }
+  }
+  return result;
 }
 export async function advance(c,u,view,columns,input){
   const {id,version,next}=input;
@@ -27,6 +37,7 @@ export async function advance(c,u,view,columns,input){
   await lock(c,u.companyId,'saas');
   const [r]=await simulationRows(c,u,view,columns,id);
   check(r&&r.version===version,'version_obsolete',409);
+  if(view==='subscriptions'&&next==='active'&&r.quota?.exceeded)check(false,'places_depassees',409);
   check(r.actions.includes(next),'transition_saas_refusee',403);
   if(view==='subscriptions'&&next==='active'){
     const [tenant]=await simulationRows(c,u,'tenants','id,state',r.tenant_id);

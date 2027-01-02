@@ -31,9 +31,9 @@
    "admin|Paramètres":{"reminder_limit":"Plafond des relances internes"},
    "admin|Journal d'audit":{"audit_review":"Avis sur le mois"},
    "admin|Sauvegardes":{"restore_review":"Revue du manifeste de restauration"},
-   'referentiels|Tiers':{party:'Tiers',merge:'Fusion par association de deux codes'},
+   'referentiels|Tiers':{party:'Tiers',merge:'Fusion par association de deux codes',legacy_party:'Rapprocher un tiers historique',legacy_tariff:'Rapprocher un tarif historique'},
    'referentiels|Sociétés & établissements':{site:'Établissement'},
-   'referentiels|Articles & services':{item:'Article ou service'},
+   'referentiels|Articles & services':{item:'Article ou service',legacy_item:'Rapprocher un article historique',legacy_tariff:'Rapprocher un tarif historique'},
    'referentiels|Taxes & devises':{tax:'Taux fictif et devise'},
    'referentiels|Banques':{bank_ref:'Banque ou caisse'},
    'referentiels|Unités & nomenclatures':{unit:'Unité'}

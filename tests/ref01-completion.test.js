@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {fixture,actor,id} from './helpers/preview.mjs';
+import {operation} from '../api/_lib/modules/index.js';
+await fixture(async(db,as)=>{
+ const a=actor(11),b=actor(12),x=actor(21),c=a.companyId,party=id(71),item=id(72),tariff=id(73);
+ const run=(u,k,action,input)=>as(u,q=>operation(q,u,k,action,input));
+ const pub=async(k,data)=>{const p=(await run(a,k,'propose',{data,version:0})).record;return (await run(b,k,'approve',{code:p.code,version:p.version})).record};
+ const dates={from:'2027-01-01',to:'2027-12-31'};
+ await pub('unit',{...dates,code:'FICTIF-U',type:'pièce'});
+ await pub('party',{...dates,code:'FICTIF-P',type:'client',identity:'FICTIF-ID'});
+ await pub('item',{...dates,code:'FICTIF-I',type:'article',unit:'FICTIF-U'});
+ await db.query("insert into trade_parties values($1,$2,1,'FICTIF-P','FICTIF','customer',true,'Validé',$3,$4)",[c,party,a.userId,b.userId]);
+ await db.query("insert into trade_items values($1,$2,1,'FICTIF-I','FICTIF','pièce',true,'Validé',$3,$4)",[c,item,a.userId,b.userId]);
+ await db.query("insert into trade_tariffs values($1,$2,1,$3,1,$4,1,'sales','MAD',100,'2027-01-01','2027-12-31',true,'Validé',$5,$6)",[c,tariff,party,item,a.userId,b.userId]);
+ await assert.rejects(pub('legacy_tariff',{legacy:tariff,legacyVersion:1}),/dependance_non_rapprochee/);
+ const p=await pub('legacy_party',{legacy:party,legacyVersion:1,canonicalVersion:2,code:'FICTIF-P'});
+ assert.equal(p.phase,'approved');
+ await pub('legacy_item',{legacy:item,legacyVersion:1,canonicalVersion:2,code:'FICTIF-I'});
+ await pub('legacy_tariff',{legacy:tariff,legacyVersion:1});
+ assert.equal((await run(x,'legacy_party','list',{})).rows.length,0);
+ assert.equal((await run(a,'legacy_tariff','list',{})).rows.length,1);
+ assert.equal((await db.query("select unit_net_cents::text from trade_tariffs")).rows[0].unit_net_cents,'100');
+});
+console.log('REF01 rapprochement versionné tiers, article, tarif, dépendances et isolation');

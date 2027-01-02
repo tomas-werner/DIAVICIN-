@@ -26,7 +26,7 @@
    "workflow|Notifications":{"notice_queue":"Notification interne sans envoi",workflow_inbox:"Consulter et marquer comme lu"},
    "workflow|Exceptions":{"exception_review":"Suivi du rejet ou de l’annulation"},
    "admin|Utilisateurs":{"revoke":"Révoquer un accès de recette (deux autres administrateurs requis pour un administrateur)"},
-   "admin|Rôles & permissions":{"role_review":"Revue sans attribution de droits"},
+   "admin|Rôles & permissions":{"role_review":"Revue de rôle",hr_grant:"Attribuer ou révoquer une portée RH fictive"},
    "admin|Sociétés / dossiers":{"company_profile":"Profil de recette",portal_link:"Rattacher un dossier de portail fictif"},
    "admin|Paramètres":{"reminder_limit":"Plafond des relances internes"},
    "admin|Journal d'audit":{"audit_review":"Avis sur le mois"},
@@ -88,7 +88,7 @@
      if(!result.immutable&&r.phase!=='pending')button(line,'Reprendre',()=>{
        for(const [k,v] of Object.entries(r.data))el('Form').elements.namedItem(k).value=v;
        original=r.code;version=r.version;el('Fields').querySelector('input,select')?.focus();
-       say('Modification de la version '+version+'. Actualisez pour créer une autre fiche.');
+       say('Modification de la version '+version+'. '+(el('Kind').value.startsWith('hr_')&&el('Kind').value!=='hr_grant'?'Renseignez de nouveau le salarié fictif. ':'')+'Actualisez pour créer une autre fiche.');
      });
      el('Rows').append(line);
    }

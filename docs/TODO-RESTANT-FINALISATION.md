@@ -12,7 +12,7 @@
 - [~] WF01 — File interne et accusé de lecture personnel persistant et idempotent, accessible depuis Relances et Notifications, contrôlé en PostgreSQL natif. 320/320 commandes de la suite complète réussies. Reste — Recette distante des circuits, aucun envoi externe activé.
 - [~] PORT02 — Rattachement des quatre types de dossiers à une fiche validée, version et référence exacte, sujet autorisé et deux administrateurs distincts. Création atomique, consultation, demande, retrait et refus intersociété vérifiés sur PostgreSQL natif. Suite complète 321/321. Reste — Correspondances réelles à approuver, comptes portail sécurisés et recette distante. Aucun dossier réel.
 - [~] SAAS02 — Affichage consommation déclarée, limite, places restantes, dépassement. Garde transactionnelle SQL contre activation hors quota ou abonnement concurrent, contrôle du prix nul. PostgreSQL natif et 322/322 commandes réussis. Reste — Usage et quotas réels de la plateforme à mesurer sur Preview configurée. Données simulées, aucun provisionnement ni paiement.
-- [ ] HR03 — Les douze actes synthétiques sont versionnés sous habilitations distinctes de lecture, préparation et approbation. Contrôle de durée des absences et rapprochement brut moins retenues. Restent la validation des règles de paie, la configuration des habilitations de recette et la recette Preview. Aucun calcul réglementaire.
+- [~] HR03 — Habilitations RH synthétiques versionnées sous double contrôle MFA, révocation persistante, refus inter-tenant et protection des identifiants. PostgreSQL natif, suite complète 323/323. Reste — Validation des règles de paie et CGNC, configuration des identités et habilitations réelles, recette Preview. Aucun calcul réglementaire.
 - [ ] GED03 — PDF fictif déterministe, contrôle des octets, de la taille et de l’empreinte versionnée. Quarantaine et second lecteur avant toute intention de classement ou de signature. Seul le PDF synthétique est admis. Prochaines preuves sur Preview avec fichiers synthétiques, stockage privé, scan et extraction OCR. Aucun fichier réel et aucune signature.
 - [ ] HIST04 — Les 1 645 champs des 115 formulaires sont adressables par ordinal sans recopier les clés. Le contrôle à blanc refuse les collisions et les champs requis oubliés. Neuf formulaires portent un indicateur de source incomplète. Les 115 décisions métier restent ouvertes. Les références de provenance sont contrôlées syntaxiquement. Aucune fusion historique ni migration autorisée.
 - [ ] DATA01 — 30 migrations et 53 tables sous FORCE RLS. Concurrence, rollback, écriture comptable et contrepassation sous rôle de test, restauration dans un répertoire séparé [mesurées sur PostgreSQL 17.10](DATA01-PREUVES.md). Le lecteur applicatif reste sans posting. Restent la migration distante contrôlée, la connexion indépendante sur Preview et la sauvegarde hors site avec objectifs validés.
@@ -195,3 +195,9 @@ Reste — Correspondances réelles à approuver, comptes portail sécurisés et 
 Affichage consommation déclarée, limite, places restantes, dépassement. Garde transactionnelle SQL contre activation hors quota ou abonnement concurrent, contrôle du prix nul. PostgreSQL natif et 322/322 commandes réussis.
 
 Reste — Usage et quotas réels de la plateforme à mesurer sur Preview configurée. Données simulées, aucun provisionnement ni paiement.
+
+### HR03 — reprise intégrée du 2 janvier 2027
+
+Habilitations RH synthétiques versionnées sous double contrôle MFA, révocation persistante, refus inter-tenant et protection des identifiants. PostgreSQL natif, suite complète 323/323.
+
+Reste — Validation des règles de paie et CGNC, configuration des identités et habilitations réelles, recette Preview. Aucun calcul réglementaire.

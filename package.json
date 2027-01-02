@@ -11,7 +11,8 @@
     "test:ocr-engine": "node tests/ocr-engine.test.js",
     "proof:browser": "node tools/proof-browser.mjs",
     "proof:lots": "node tools/proof-lots.mjs --postgres",
-    "test:all": "node tools/test-all.mjs"
+    "test:all": "node tools/test-all.mjs",
+    "proof:p0-http": "node tools/proof-auth-http.mjs"
   },
   "type": "module",
   "version": "4.5.0",

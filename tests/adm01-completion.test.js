@@ -6,7 +6,7 @@ await fixture(async(db,as)=>{
  const a=actor(11),b=actor(12),victim=actor(15),x=actor(21);
  await db.query("insert into app_users(id,email,display_name,role) values($1,$2,'FICTIF','admin')",[victim.userId,victim.email]);
  await db.query("insert into memberships values($1,$2,'admin')",[a.companyId,victim.userId]);
- const token={jti:id(201),iat:Date.now(),exp:Date.now()+28800000};
+ const iat=Date.now(),token={jti:id(201),iat,exp:iat+28800000};
  await as(victim,c=>registerSession(c,victim,token));
  const run=(u,act,input)=>as(u,c=>operation(c,u,'revoke',act,input));
  const p=(await run(a,'propose',{data:{subject:victim.userId,role:'admin'},version:0})).record;

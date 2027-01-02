@@ -6,7 +6,7 @@ import {createServer} from 'node:net';
 import {randomBytes} from 'node:crypto';
 
 // Deux répertoires jetables, boucle locale uniquement, aucune URL ni connexion distante.
-export async function cluster(task){
+export async function cluster(task,{tls=false}={}){
   const bin=resolve(process.env.DIAVICIN_PG_BIN||execFileSync('pg_config',['--bindir'],{encoding:'utf8'}).trim());
   const host='127.0.0.1',password=randomBytes(32).toString('hex');
   const port=await new Promise((ok,fail)=>{
@@ -18,9 +18,10 @@ export async function cluster(task){
   const run=(file,args)=>execFileSync(join(bin,file),args,{timeout:30000,
     env:{PATH:process.env.PATH,LC_ALL:'C',TZ:'UTC'}});
   const live=new Set(),clients=new Set();
+  const cert=join(root,'fixture-cert.pem'),key=join(root,'fixture-key.pem');
   function start(dir){
 
-    try{run('pg_ctl',['start','-D',dir,'-l',dir+'.log','-w','-o',"-p "+port+" -h 127.0.0.1 -c unix_socket_directories='' -c timezone=UTC"]);
+    try{run('pg_ctl',['start','-D',dir,'-l',dir+'.log','-w','-o',"-p "+port+" -h 127.0.0.1 -c unix_socket_directories='' -c timezone=UTC"+(tls?" -c ssl=on -c ssl_cert_file="+cert+" -c ssl_key_file="+key:"")]);
     }catch(e){if(existsSync(dir+'.log'))throw Error(readFileSync(dir+'.log','utf8').slice(-700));throw e}
     live.add(dir);
   }
@@ -55,8 +56,13 @@ export async function cluster(task){
     writeFileSync(pw,password+'\n',{mode:0o600});
     run('initdb',['-D',data,'-U','fixture_owner','--auth-local=reject','--auth-host=scram-sha-256','--pwfile='+pw,'--no-locale','--encoding=UTF8']);
     rmSync(pw);
+    if(tls)execFileSync('openssl',['req','-x509','-newkey','rsa:2048','-nodes','-days','1','-subj','/CN=127.0.0.1','-addext','subjectAltName=IP:127.0.0.1','-keyout',key,'-out',cert],{stdio:'ignore',timeout:10000});
     start(data);
-    return await task({connect,async snapshot(){
+    return await task({connect,...(tls?{async tlsFixture(){
+      const c=await connect('diavicin_app');await c.end();
+      const url=new URL('postgresql://127.0.0.1/postgres');url.username='diavicin_app';url.password=appPassword;url.port=String(port);
+      return {url:url.toString(),cert,key};
+    }}:{}),async snapshot(){
       await stop(data);cpSync(data,backup,{recursive:true});start(data);
     },async restore(){
       await stop(data);cpSync(backup,copy,{recursive:true});start(copy);

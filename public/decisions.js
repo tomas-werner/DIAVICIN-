@@ -2,7 +2,7 @@
  const routes={
    'compta|Écritures':{finance_post:'Proposer une écriture fictive',finance_reverse:'Contrepasser une écriture fictive'},
    'compta|Clôture':{finance_close:'Clôturer une période fictive'},
-   'ged|Documents':{ged_check:'Placer un PDF fictif en quarantaine'},
+   'ged|Documents':{ged_intake:'Déposer un PDF privé fictif (administrateur)',ged_check:'Placer un PDF fictif en quarantaine'},
    'ged|Scan OCR':{ged_check:'Contrôler la transcription de test'},
    'ged|Validation OCR':{ged_check:'Revue humaine du PDF fictif'},
    'ged|Versions':{ged_check:'Décisions par version'},
@@ -71,7 +71,29 @@
      if(type==='ref')input.placeholder='FICTIF-01';
      input.name=key;input.required=true;label.append(input);el('Fields').append(label);
    }
+   if(el('Kind').value==='ged_check')button(el('Fields'),'Extraire le texte du PDF privé',scanPrivate);
    el('Form').hidden=false;
+ }
+ async function scanPrivate(){
+   if(!who()||el('Load').disabled)return;
+   const ticket=++epoch,identity=who(),form=el('Form').elements;
+   const document=form.namedItem('document').value,revision=form.namedItem('revision').value,ref=form.namedItem('ref').value;
+   el('Load').disabled=true;say('Lecture du fichier privé…');
+   try{
+     const response=await fetch('/api/operations?'+new URLSearchParams({kind:'ged_binary',document,revision}),{
+       headers:{'X-Diavicin-Expected-Identity':identity},cache:'no-store',credentials:'same-origin'});
+     const body=await response.json();
+     if(!response.ok||!body.ok||!body.durable||body.mime!=='application/pdf'||typeof body.base64!=='string'||body.base64.length>2732)throw Error();
+     const bytes=Uint8Array.from(atob(body.base64),c=>c.charCodeAt(0));
+     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+     if(hash!==body.sha256||ticket!==epoch||identity!==who())throw Error();
+     const result=await window.DIAVICIN_OCR_FILE.scan(new File([bytes],'fixture.pdf',{type:'application/pdf'}),{language:'eng'});
+     if(ticket!==epoch||identity!==who()||form.namedItem('document')?.value!==document||form.namedItem('revision')?.value!==revision||form.namedItem('ref')?.value!==ref)return;
+     const text=result.text.trim();
+     if(!/^FICTIF-[A-Z0-9-]{1,30}$/.test(text))throw Error();
+     form.namedItem('ocr').value=text;say('Transcription extraite. Vérifiez le texte avant de soumettre.');
+   }catch{if(ticket===epoch)say('Extraction refusée ou incomplète. Vérifiez le document et la transcription.')}
+   finally{if(ticket===epoch)el('Load').disabled=false}
  }
  function button(line,label,fn){
    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;line.append(b);

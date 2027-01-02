@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {fixture,actor,id} from './helpers/preview.mjs';
+import {operation} from '../api/_lib/modules/index.js';
+import {ops03Store} from '../api/_lib/ops03-store.js';
+import {fixturePdf,inspectFixture} from '../api/_lib/modules/ged.js';
+import {getDocument} from 'pdfjs-dist/legacy/build/pdf.mjs';
+import {fileURLToPath} from 'node:url';
+await fixture(async(db,as)=>{
+ const a=actor(11),b=actor(12),x=actor(21),r=actor(13,'reviewer'),doc=id(900),ref='FICTIF-GED-RECETTE';
+ const run=(u,k,act,input)=>as(u,c=>operation(c,u,k,act,input));
+ const p=(await run(a,'ged_intake','propose',{data:{document:doc,revision:1,ref},version:0})).record;
+ await assert.rejects(run(a,'ged_intake','approve',{code:p.code,version:p.version}),/revue_refusee/);
+ await run(b,'ged_intake','approve',{code:p.code,version:p.version});
+ const input={document:doc,revision:1};
+ const stored=await run(a,'ged_binary','list',input),bytes=Buffer.from(stored.base64,'base64');
+ assert(bytes.equals(fixturePdf(ref)));assert.equal(stored.sha256,inspectFixture(bytes,ref));
+ for(const who of [x,r])await assert.rejects(run(who,'ged_binary','list',input),/fichier_introuvable/);
+ const pdf=getDocument({data:new Uint8Array(bytes),isEvalSupported:false,standardFontDataUrl:fileURLToPath(new URL('../node_modules/pdfjs-dist/standard_fonts/',import.meta.url))});
+ let ocr;
+ try{const page=await (await pdf.promise).getPage(1);ocr=(await page.getTextContent()).items.map(i=>i.str).join('').trim();assert.equal(ocr,ref)}finally{await pdf.destroy()}
+ const q=(await run(a,'ged_check','propose',{data:{...input,ref,ocr},version:0})).record;
+ const intent=()=>as(a,c=>ops03Store(c,a,'classification','create',{documentId:doc,version:1,category:'facture'}));
+ await assert.rejects(intent(),e=>e.code==='42501');
+ await run(b,'ged_check','approve',{code:q.code,version:q.version});
+ assert.equal((await intent()).signaturePerformed,false);
+ await assert.rejects(as(a,c=>c.query("update ged_private_files set bytes=decode('00','hex')")),e=>e.code==='42501');
+ const v2=(await run(a,'ged_intake','propose',{data:{document:doc,revision:2,ref:'FICTIF-GED-V2'},version:0})).record;
+ await run(b,'ged_intake','approve',{code:v2.code,version:v2.version});
+ await assert.rejects(intent(),e=>e.code==='42501');
+ assert.equal((await db.query('select count(*)::int n from ged_private_files')).rows[0].n,2);
+});
+console.log('GED03 dépôt privé versionné, empreinte, texte PDF réellement extrait, revue, classement, accès refusés');

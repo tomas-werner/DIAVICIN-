@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {fixture,actor,id} from './helpers/preview.mjs';
+import {operation} from '../api/_lib/modules/index.js';
+import {registerSession,touchSession} from '../api/_lib/session-store.js';
+await fixture(async(db,as)=>{
+ const a=actor(11),b=actor(12),victim=actor(15),x=actor(21);
+ await db.query("insert into app_users(id,email,display_name,role) values($1,$2,'FICTIF','admin')",[victim.userId,victim.email]);
+ await db.query("insert into memberships values($1,$2,'admin')",[a.companyId,victim.userId]);
+ const token={jti:id(201),iat:Date.now(),exp:Date.now()+28800000};
+ await as(victim,c=>registerSession(c,victim,token));
+ const run=(u,act,input)=>as(u,c=>operation(c,u,'revoke',act,input));
+ const p=(await run(a,'propose',{data:{subject:victim.userId,role:'admin'},version:0})).record;
+ await assert.rejects(run(victim,'approve',{code:p.code,version:p.version}),/membre_refuse/);
+ await assert.rejects(run(x,'approve',{code:p.code,version:p.version}),/version_obsolete/);
+ await run(b,'approve',{code:p.code,version:p.version});
+ assert.equal(await as(victim,c=>touchSession(c,victim,token)),false);
+ assert.equal((await as(x,c=>c.query('select * from admin_revocations'))).rows.length,0);
+ assert.equal((await as(a,c=>c.query('select subject_id from admin_revocations'))).rows[0].subject_id,victim.userId);
+ await assert.rejects(run(a,'propose',{data:{subject:b.userId,role:'admin'},version:0}),/deux_administrateurs_requis/);
+});
+console.log('ADM01 révocation administrateur par deux pairs et conservation de deux administrateurs');

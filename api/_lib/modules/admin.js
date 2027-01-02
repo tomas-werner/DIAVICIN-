@@ -1,6 +1,6 @@
 import {check} from './decisions.js';
 const subject=['Identifiant du membre fictif','uuid'];
-const roles=['editor','reviewer','viewer'];
+const roles=['editor','reviewer','viewer','admin'];
 const actions={
   revoke:{subject,role:['Rôle actuel',roles]},
   role_review:{subject,role:['Rôle à contrôler',roles],decision:['Avis',['conserver','réexaminer']]},
@@ -15,6 +15,10 @@ export const admin=Object.entries(actions).map(([kind,fields])=>({
     if(d.subject){
       const m=await c.query('select role from public.memberships where company_id=$1 and user_id=$2',[u.companyId,d.subject]);
       check(m.rows[0]?.role===d.role&&d.subject!==u.userId,'membre_refuse',403);
+      if(kind==='revoke'&&d.role==='admin'){
+        const remaining=await c.query("select count(*)::int n from public.memberships m where company_id=$1 and role='admin' and user_id<>$2 and not exists(select 1 from public.admin_revocations r where r.company_id=m.company_id and r.subject_id=m.user_id)",[u.companyId,d.subject]);
+        check(remaining.rows[0].n>=2,'deux_administrateurs_requis',409);
+      }
     }
     if(d.days!==undefined)check(d.days>=1&&d.days<=90,'delai_invalide');
     if(d.manifest){

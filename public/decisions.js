@@ -25,7 +25,7 @@
    "workflow|Relances":{"reminder_queue":"File interne de relances (administrateur)"},
    "workflow|Notifications":{"notice_queue":"Notification interne sans envoi"},
    "workflow|Exceptions":{"exception_review":"Suivi du rejet ou de l’annulation"},
-   "admin|Utilisateurs":{"revoke":"Révoquer définitivement un accès de recette hors administrateurs"},
+   "admin|Utilisateurs":{"revoke":"Révoquer un accès de recette (deux autres administrateurs requis pour un administrateur)"},
    "admin|Rôles & permissions":{"role_review":"Revue sans attribution de droits"},
    "admin|Sociétés / dossiers":{"company_profile":"Profil de recette"},
    "admin|Paramètres":{"reminder_limit":"Plafond des relances internes"},

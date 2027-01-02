@@ -12,7 +12,6 @@ const actions={
 export const admin=Object.entries(actions).map(([kind,fields])=>({
   domain:'admin',kind,fields,key:d=>d.subject||d.period||d.manifest||d.site||'reminder',
   async verify(c,u,d){
-    check(u.mfa===true,'mfa_requise',403);
     if(d.subject){
       const m=await c.query('select role from public.memberships where company_id=$1 and user_id=$2',[u.companyId,d.subject]);
       check(m.rows[0]?.role===d.role&&d.subject!==u.userId,'membre_refuse',403);

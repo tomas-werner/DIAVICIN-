@@ -17,6 +17,8 @@ await fixture(async(db,as)=>{
   const {record}=await run(a,'propose',{data,version:0});
   const review={code:record.code,version:record.version};
   assert(await touch());
+  for(const action of ['list','reject','approve'])
+    await assert.rejects(run({...b,mfa:false},action,review),/mfa_requise/);
   await assert.rejects(run(a,'approve',review),/revue_refusee/);
   assert.equal((await run(b,'approve',review)).record.phase,'approved');
   assert.equal(await touch(),false);

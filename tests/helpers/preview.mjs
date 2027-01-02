@@ -33,6 +33,17 @@ export async function scoped(c,u,fn){
   }catch(e){await c.query('rollback');throw e}
 }
 export async function fixture(fn){
+  if(process.argv.includes('--postgres')){
+    const {cluster}=await import('./native.mjs');
+    return cluster(async({connect})=>{
+      const admin=await connect();
+      await migrate(sql=>admin.query(sql));
+      await seed(admin);
+      const login=()=>connect('diavicin_app');
+      const client=await login();
+      return fn(admin,(u,task)=>scoped(client,u,task),login);
+    });
+  }
   const db=new PGlite({extensions:{pgcrypto}});
   try{
     await migrate(sql=>db.exec(sql));

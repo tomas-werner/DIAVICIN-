@@ -29,10 +29,25 @@ export async function cluster(task){
     clients.clear();
     run('pg_ctl',['stop','-D',dir,'-m','fast','-w']);live.delete(dir);
   }
+  const appPassword=randomBytes(32).toString('hex');
+  let configured=false;
   async function connect(user='fixture_owner',database='postgres'){
-    const c=new pg.Client({host,port,database,user:'fixture_owner',password,ssl:false,connectionTimeoutMillis:5000,statement_timeout:12000});
+    if(!['fixture_owner','diavicin_app'].includes(user))throw Error('rôle de recette inconnu');
+    const app=user==='diavicin_app';
+    if(app&&!configured){
+      // Ce rôle existe uniquement dans le cluster jetable initialisé ici.
+      const admin=await connect();
+      try{
+        await admin.query("alter role diavicin_app password '"+appPassword+"'");
+        configured=true;
+      }finally{await admin.end()}
+    }
+    const c=new pg.Client({host,port,database,user,password:app?appPassword:password,ssl:false,connectionTimeoutMillis:5000,statement_timeout:12000});
     await c.connect();clients.add(c);
-    if(user==='diavicin_app')await c.query('set role diavicin_app');
+    if(app){
+      const {rows:[r]}=await c.query("select session_user as login,current_user as effective,rolsuper,rolbypassrls from pg_roles where rolname=current_user");
+      if(r.login!==user||r.effective!==user||r.rolsuper||r.rolbypassrls)throw Error('identité applicative invalide');
+    }
     c.once('end',()=>clients.delete(c));return c;
   }
   try{

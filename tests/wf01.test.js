@@ -17,11 +17,11 @@ await fixture(async(db,as)=>{
   await publish('notice_queue',{record,event:'échéance'});
   await assert.rejects(publish('circuit',{record,due,reviewer:id(14)}),/conflit_interets/);
   await publish('circuit',{record,due,reviewer:a.userId});
-  const approve=u=>as(u,c=>c.query("update records set status='Validé',row_version=row_version+1 where id=$1",[record]));
+  const approve=u=>as(u,c=>c.query("update records set status='Validé',row_version=row_version+1 where id=$1 returning id,status",[record]));
   await assert.rejects(approve(b),e=>e.code==='42501');
   await assert.rejects(publish('delegation',{record,reviewer:a.userId,delegate:id(22),from:today,due}),/controleur_refuse/);
   await publish('delegation',{record,reviewer:a.userId,delegate:r.userId,from:today,due});
-  assert.equal((await approve(r)).affectedRows,1);
+  assert.deepEqual((await approve(r)).rows,[{id:record,status:'Validé'}]);
   assert.equal((await as(b,c=>c.query('select * from workflow_queue'))).rows.length,2);
   assert.equal((await as(actor(21),c=>c.query('select * from workflow_queue'))).rows.length,0);
 });

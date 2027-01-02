@@ -1,31 +1,35 @@
 # DIAVICIN — To-do restante, ordre de finalisation
-Reprise du 01/01/2027, parent vérifié `e338c55d688b`. Préproduction fictive, FREE, aucun secret ou donnée réelle. Production NO-GO ; 0/13 portes P0 fermées. Cette liste complète le registre maître sans effacer les historiques.
+
+État au 2 janvier 2027. Reprise à partir de `084cf50ac68b`. Données fictives, FREE uniquement, production NO-GO. **0/13 portes P0 fermées.** Les cases ouvertes incluent les parcours partiellement implémentés. [Architecture et preuves](ARCHITECTURE-REPRISE.md).
 
 ## A. Travaux autonomes (code, tests, preuves locales)
+
 - [x] INT-AUTH03 : gestion personnelle des sessions actives et révocation des autres sessions, sous identité et RLS ; aucun droit supplémentaire sur les autres sujets.
 - [x] AUTH04 : récupération MFA avec codes à usage unique de 128 bits hachés, consommation atomique et anti-rejeu, révocation des sessions, limitation PostgreSQL des tentatives par empreinte HMAC, audit sans facteur secret. API Preview + écran de secours ajoutés. Tests ciblés verts et preuve PostgreSQL FREE réelle sur `preuve-migrations` (RLS, isolation, consommation concurrente, limiteur). Détail : [INT-AUTH04](INT-AUTH04-PREUVES.md). La recette login téléphone/Preview reste ouverte; les 13 P0 ne sont pas fermées.
-- [~] FIN01 (partiel, non clôturé) : tests ERP-02A/02B, INT-02A/B/C et vérification migration passés. Sur Neon FREE `preuve-migrations`, RLS/FORCE RLS et droits INSERT/SELECT sans UPDATE/DELETE vérifiés; l’INSERT applicatif de preuve a été refusé par le connecteur, aucun posting durable revendiqué. Restent API et six parcours intégrés, posting sous rôle applicatif, A/B, clôture/contrepassation, états rapprochés et recette Preview. [Preuves](FIN01-PREUVES.md).
+- [~] FIN01 (partiel, non clôturé) : tests ERP-02A/02B, INT-02A/B/C et vérification migration passés. Sur Neon FREE `preuve-migrations`, RLS/FORCE RLS et droits INSERT/SELECT sans UPDATE/DELETE vérifiés; l’INSERT applicatif de preuve a été refusé par le connecteur, aucun posting durable revendiqué. Restent API et six parcours intégrés, posting sous rôle applicatif, A/B, clôture/contrepassation, états rapprochés et recette Preview. [Preuves](FIN01-PREUVES.md). Le banc local [DATA01](DATA01-PREUVES.md) dispose d’un rôle de preuve séparé. FIN01 reste au même stade.
 - [ ] REF01 — Six référentiels fictifs accessibles dans Décisions de recette, versions et revue distincte sous RLS. Contrôles des doublons, validités, dépendances et fusion par lien sans réaffectation. Reste à rapprocher le registre des tables commerciales historiques et à valider les écrans sur Preview.
-- [ ] ADM01 — Six écrans de décision. Deux administrateurs distincts peuvent révoquer un membre non administrateur. La politique SQL empêche toute nouvelle session et toute réutilisation à la requête suivante. Restent le parcours sur Preview et le traitement des administrateurs. Les avis de rôle, audit et sauvegarde ne créent aucun droit ni restauration.
+- [ ] ADM01 — Six écrans de décision administrative soumis au MFA, y compris la lecture et le rejet. Deux administrateurs distincts peuvent révoquer un membre non administrateur. La politique SQL empêche toute nouvelle session et toute réutilisation à la requête suivante. Restent le parcours sur Preview et le traitement des administrateurs. Les avis de rôle, audit et sauvegarde ne créent aucun droit ni restauration.
 - [ ] WF01 — Le circuit restreint les approbations et rejets des fiches génériques. Une délégation datée peut désigner un autre contrôleur. La file SQL conserve les rappels et notifications sans doublon ni envoi. Restent la recette Preview des six écrans et le suivi de lecture de la file. Les écrans de préparation historiques restent distincts.
 - [ ] PORT02 — Quatre types de dossiers nécessitent un lien vers la bonne fiche validée et sa version. Le retrait coupe la lecture, les demandes et les consentements pour ce sujet. Il faut alimenter les liens après contrôle de la correspondance métier. Les dossiers sans lien sont volontairement masqués. Recette Preview à faire.
 - [ ] SAAS02 — Simulation des cycles tenant, abonnement et support. Un autre opérateur statue. Quota de places contrôlé sur le maximum déclaré. Les six vues restent à prix nul. Recette Preview à faire. Un ancien brouillon sans auteur reste en lecture. Aucun provisionnement ni paiement.
 - [ ] HR03 — Les douze actes synthétiques sont versionnés sous habilitations distinctes de lecture, préparation et approbation. Contrôle de durée des absences et rapprochement brut moins retenues. Restent la validation des règles de paie, la configuration des habilitations de recette et la recette Preview. Aucun calcul réglementaire.
 - [ ] GED03 — PDF fictif déterministe, contrôle des octets, de la taille et de l’empreinte versionnée. Quarantaine et second lecteur avant toute intention de classement ou de signature. Seul le PDF synthétique est admis. Prochaines preuves sur Preview avec fichiers synthétiques, stockage privé, scan et extraction OCR. Aucun fichier réel et aucune signature.
 - [ ] HIST04 — Les 1 645 champs des 115 formulaires sont adressables par ordinal sans recopier les clés. Le contrôle à blanc refuse les collisions et les champs requis oubliés. Neuf formulaires portent un indicateur de source incomplète. Les 115 décisions métier restent ouvertes. Les références de provenance sont contrôlées syntaxiquement. Aucune fusion historique ni migration autorisée.
-- [ ] DATA01 — 30 migrations et 53 tables sous FORCE RLS. Concurrence, rollback, écriture comptable et contrepassation sous rôle de test, restauration dans un répertoire séparé [mesurées sur PostgreSQL 17.10](DATA01-PREUVES.md). Le lecteur applicatif reste sans posting. Restent la migration distante contrôlée, la connexion indépendante et la sauvegarde hors site avec objectifs validés.
-- [~] REC04 : matrice/registre/contrôles locaux testés; recette humaine Preview et couverture spécialisée/accessibilité complète restent ouvertes. Tests : recette, recettecdc145, registry-288, screenrecette114, uatevidence, p0readiness246. [État détaillé](REF01-REC04-ETAT-TESTS.md).
+- [ ] DATA01 — 30 migrations et 53 tables sous FORCE RLS. Concurrence, rollback, écriture comptable et contrepassation sous rôle de test, restauration dans un répertoire séparé [mesurées sur PostgreSQL 17.10](DATA01-PREUVES.md). Le lecteur applicatif reste sans posting. Restent la migration distante contrôlée, la connexion indépendante sur Preview et la sauvegarde hors site avec objectifs validés.
+- [ ] REC04 — Les 119 formulaires génériques passent un cycle de création, édition, soumission et approbation distincte. Vérifications de l’isolement, des 476 événements et des cinq lots. Refus du chemin générique pour les 54 spécialisés. Navigation sur 173 écrans et validation d’un tiers sous Chromium. [Guide et limites](ARCHITECTURE-REPRISE.md). Restent les parcours complets sur Preview, la recette mobile sur appareil physique, la revue d’accessibilité humaine et la validation métier des KPI.
 
 Critère par formulaire : référentiel/modele métier, persistance transactionnelle, parcours UI/API, droits RLS/RBAC/ABAC, validation et audit, tests positifs/négatifs A/B, recette Preview. Une consultation/simulation ne compte pas comme achèvement. À date : 119 génériques en code, 54 spécialisés partiels, 115 historiques à qualifier, zéro spécialisé non raccordé. Les 22 anciens partiels n'ont pas été définitivement achevés.
 
 ## B. Travaux distants soumis à autorisation ou saisie personnelle
-- [ ] Migrations Neon manquantes hors périmètre AUTH04 : l'autorisation actuelle a servi uniquement à appliquer AUTH02 (pré-requis) et AUTH04 sur la branche isolée `preuve-migrations`; ne pas toucher à `recette`. Réconcilier les autres migrations manquantes une par une, avec autorisation et preuve ciblées.
+
+- [ ] Comparer le schéma de la branche isolée `preuve-migrations` au manifeste de 30 migrations. Les preuves distantes antérieures AUTH04 et le constat FIN01 sont conservés. Aucun SQL distant exécuté lors de cette reprise. Vérifier avant toute migration les dépendances, droits, sauvegarde et procédure de retour. Ne pas modifier `recette`.
 - [ ] Configurer dans Vercel Preview le rôle diavicin_app et les variables de session/identités synthétiques par interface sécurisée, jamais dans le chat/git ; aucune promotion Production. Déclencher Preview actualisée avec preuve SHA.
 - [ ] Enrôler MFA téléphone et tester récupération sans communiquer les facteurs ; valider référentiels CGNC/paie et provenances historiques.
 - [ ] Cloudinary FREE : preset signé, livraison authentifiée, variables sécurisées, tests fichiers synthétiques ; aucun fichier réel.
 - [ ] Décision de visibilité GitHub privé et conditions FREE compatibles avec usage. Postman arrêté.
 
 ## C. Clôture P0, une par une sur preuve
+
 1. Identité RBAC/ABAC : accès et refus rôles/tenant.
 2. Base : CRUD Preview durable et redémarrage.
 3. RLS : FORCE, A/B, contexte absent, compte non privilégié.
@@ -64,7 +68,7 @@ Reste à rapprocher le registre des tables commerciales historiques et à valide
 
 ### ADM01
 
-Six écrans de décision. Deux administrateurs distincts peuvent révoquer un membre non administrateur. La politique SQL empêche toute nouvelle session et toute réutilisation à la requête suivante.
+Six écrans de décision administrative soumis au MFA, y compris la lecture et le rejet. Deux administrateurs distincts peuvent révoquer un membre non administrateur. La politique SQL empêche toute nouvelle session et toute réutilisation à la requête suivante.
 
 Tests réussis — adm01, ref01, int07a, int07b, int-auth03 et syntaxe navigateur.
 
@@ -124,4 +128,34 @@ Les 115 décisions métier restent ouvertes. Les références de provenance sont
 
 Tests réussis — proof:postgres, data01, sql-integration, int-rec03, int02a/b/c, int-auth02/03/04.
 
-Le lecteur applicatif reste sans posting. Restent la migration distante contrôlée, la connexion indépendante et la sauvegarde hors site avec objectifs validés.
+Le lecteur applicatif reste sans posting. Restent la migration distante contrôlée, la connexion indépendante sur Preview et la sauvegarde hors site avec objectifs validés.
+
+### REC04
+
+Les 119 formulaires génériques passent un cycle de création, édition, soumission et approbation distincte. Vérifications de l’isolement, des 476 événements et des cinq lots. Refus du chemin générique pour les 54 spécialisés. Navigation sur 173 écrans et validation d’un tiers sous Chromium. [Guide et limites](ARCHITECTURE-REPRISE.md).
+
+Tests réussis — rec04, recette, recettecdc145, registry-288, screenrecette114, uatevidence, p0readiness246, mobilerecettecdc170, routeguard239, deux contrôles de syntaxe, proof:lots et proof:browser avec PostgreSQL.
+
+Restent les parcours complets sur Preview, la recette mobile sur appareil physique, la revue d’accessibilité humaine et la validation métier des KPI.
+
+### Vérifications transversales
+
+Le passage REC04 a corrigé la perte de saisie lors du rendu répété du même formulaire, la purge au changement de session et la couverture MFA des décisions administratives. Le test de délégation vérifie directement la ligne renvoyée, indépendamment du pilote SQL. Les dix lots ont été rejoués dans l’ordre via `npm run proof:lots`. Les neuf scénarios avec données utilisent une connexion indépendante au rôle applicatif PostgreSQL. HIST04 s’exécute sans base.
+
+Aucun déploiement, paiement, accès à une base distante ou traitement de dossier réel pendant cette reprise. Postman reste arrêté. La validation sur Preview nécessite la configuration sécurisée et les décisions indiquées en section B.
+
+La suite finale locale a réussi après installation verrouillée. Elle contient 315 scripts de test distincts et le contrôle de génération du contrat KPI. La construction des ressources OCR, la reconnaissance de trois supports fictifs, la restauration PostgreSQL et les deux variantes de la recette Chromium ont également réussi. Les sessions et le transport de la recette navigateur sont simulés.
+
+### Historique de la reprise sur main
+
+- Socle [`bed46bc7e6`](https://github.com/tomas-werner/DIAVICIN-/commit/bed46bc7e69f1fd61d005f2ccc8012ff0e94131f449139ef75a69d96a66ab0f6)
+- REF01 [`38cb3505ce`](https://github.com/tomas-werner/DIAVICIN-/commit/38cb3505ced1730639777334540b6d864474d883d58c700de79da92ecd238f61)
+- ADM01 [`6c1254a72f`](https://github.com/tomas-werner/DIAVICIN-/commit/6c1254a72fb9790419bc0865e6478b9a8e8db8f60d64c14d916d10ecfd1b6e2d)
+- WF01 [`4af6b19b7f`](https://github.com/tomas-werner/DIAVICIN-/commit/4af6b19b7fa38affe4264f103cacab79b6d8cdff0ee946d5eaf7cc1c1a5880bc)
+- PORT02 [`f47ca98e1c`](https://github.com/tomas-werner/DIAVICIN-/commit/f47ca98e1c9c890f06afdd7c4093438930d2892f900bdcd09dc74025fe8fd617)
+- SAAS02 [`b4c224a785`](https://github.com/tomas-werner/DIAVICIN-/commit/b4c224a785d4fb692304dec217c701d6971b3b3355cd9d968db56c457961a9b1)
+- HR03 [`c92ec07c08`](https://github.com/tomas-werner/DIAVICIN-/commit/c92ec07c08926fa21806bdbb7d9e859ac2faefcee3c1f430c329ba1ea4dc2be3)
+- GED03 [`63ccfee358`](https://github.com/tomas-werner/DIAVICIN-/commit/63ccfee3582e254f60779fd600f2427a9050ebc55bfd715e33a05aae7a73925c)
+- HIST04 [`07a4247be4`](https://github.com/tomas-werner/DIAVICIN-/commit/07a4247be4b65664686e35329cdb3c8d68bdbece8862b0ec7ded3a3be14e7c4e)
+- DATA01 [`d28bc396f4`](https://github.com/tomas-werner/DIAVICIN-/commit/d28bc396f41292aae41caee2c84c2ab2b175900de2804aed6057cb1041b990e5)
+- REC04 est la révision qui introduit [le guide de reproduction](ARCHITECTURE-REPRISE.md) et [la recette des 119 formulaires](../tests/rec04.test.js).

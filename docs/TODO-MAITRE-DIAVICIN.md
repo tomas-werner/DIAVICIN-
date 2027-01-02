@@ -1,4 +1,7 @@
 # DIAVICIN — To-do list maître réconciliée
+
+> **Suivi courant du 2 janvier 2027** — [Lots, P0 et décisions restantes](TODO-RESTANT-FINALISATION.md) · [Architecture et tests](ARCHITECTURE-REPRISE.md). Le bilan ci-dessous est conservé à sa date de consolidation.
+
 Date de consolidation : 31/12/2026, Africa/Casablanca. Référence main vérifiée avant ce commit : `05b1608b2d949dab836bfd6dcfc9729bf7b0dc6fd60e5bcaf49e931badc33e84`. Ce registre prime pour l'état courant ; les journaux antérieurs restent des preuves historiques, non des to-do actuelles. Ne pas supprimer le brainstorm, les formulaires ou les KPI existants.
 
 **État vérifié au 01/01/2027 :** ROAD-02 `4e2c928c8673` est le HEAD distant avant COL-02, parent ERP-07 `96da26123233`. 581 fichiers publics vérifiés, suite locale 263/263 + contrôle KPI sur ce HEAD puis 264/264 + contrôle KPI avec COL-02. Les lots suivants COL-02 `6d84b06ccae3` et ERP-08 `a3e934c94793` ont été publiés et relus. ERP-09 prépare le plan de recette et corrige la garde P0 ; 266 suites locales et contrôle KPI, voir section 8.8. Les références aux anciens déploiements, à des versions et aux dates antérieures ci-dessous sont historiques et non réattestées. Aucun déploiement Preview effectué ni production autorisée dans cette reprise. Voir [COL-02](COL-02-veille-et-metadonnees.md).

@@ -46,14 +46,19 @@
    el('Load').disabled=false;say('');
  }
  function render(){
+   el('Panel').open=false;
    clear();
    const options=routes[view];
-   el('Panel').hidden=!options||!who()||!['admin','reviewer'].includes(user?.role)||(view.startsWith('admin|')&&user.role!=='admin');
+   el('Panel').hidden=!options||!who()||!['admin','reviewer'].includes(user?.role)||(view.startsWith('admin|')&&(user.role!=='admin'||user.mfa!==true));
    el('Kind').replaceChildren();
    for(const [kind,label] of Object.entries(options||{}))el('Kind').add(new Option(label,kind));
  }
  window.addEventListener('diavicin:record-session',e=>{user=e.detail;render()});
- window.addEventListener('diavicin:record-context',e=>{view=e.detail.module+'|'+e.detail.form;render()});
+ window.addEventListener('diavicin:record-context',e=>{
+   const next=e.detail.module+'|'+e.detail.form;
+   if(next===view)return;
+   view=next;render();
+ });
  function fields(schema){
    el('Fields').replaceChildren();
    for(const [key,[caption,type]] of Object.entries(schema)){

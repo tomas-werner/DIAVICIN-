@@ -1,5 +1,7 @@
 # REF01 à REC04 — points de contrôle
 
+> Instantané historique des premiers contrôles documentaires. La [reprise technique du 2 janvier](TODO-RESTANT-FINALISATION.md) et le [guide de reproduction](ARCHITECTURE-REPRISE.md) décrivent les implémentations et preuves suivantes.
+
 Ces commits consignent uniquement l'état vérifié de chaque lot. Ils ne valent pas clôture fonctionnelle; les lots restent partiels jusqu'aux preuves runtime et parcours listés dans la to-do.
 
 ## REF01

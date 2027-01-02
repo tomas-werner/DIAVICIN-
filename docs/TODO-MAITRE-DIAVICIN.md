@@ -476,3 +476,7 @@ Codes de secours 128 bits hachés, consommation atomique, anti-rejeu, révocatio
 ## Reprise intégrée FIN01 → REC04 — 2 janvier 2027
 
 Les onze lots ont été traités par ordre, avec un commit vérifié et tests ciblés par lot. Suite complète finale : 327/327 commandes, 21 fichiers ciblés natifs ou sans base selon leur objet, Chromium 158 et OCR local. Neon FREE : 20 migrations manquantes appliquées sur preuve-migrations, 37 migrations au total, 55 tables FORCE RLS. Restauration exacte du témoin comptable synthétique hors Neon. Production NO-GO et 0/13 portes P0 fermées. Voir [to-do actuelle](TODO-RESTANT-FINALISATION.md), [architecture](ARCHITECTURE-REPRISE.md) et [preuve DATA01](DATA01-PREUVES.md). Restent la Preview sécurisée, les validations humaines et la sauvegarde complète hors site, sans usage de données réelles.
+
+## Reprise P0 — 2 janvier 2027
+
+HTTPS local et PostgreSQL TLS natif avec authentification réelle synthétique ; témoin d'audit indépendant de la base, copie Neon isolée complète et restauration locale native chiffrée intégrale ; garde FREE à échec fermé. Suite 330/330, 21 fichiers ciblés et recette Chromium/OCR réussis. Toujours 0/13 P0 fermées, production NO-GO : Preview distante, téléphone et acceptations métier, sauvegarde intégrale hors site durable, gouvernance GitHub/quotas FREE restent ouvertes. Voir [preuves et conditions exactes](P0-CLOTURE-PREUVES.md) et [to-do](TODO-RESTANT-FINALISATION.md).

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {evaluateFree} from '../tools/p0-free-guard.mjs';
+const names=['neon_storage','neon_compute','neon_egress','neon_branches','vercel_cpu','vercel_memory','vercel_transfer','vercel_invocations'];
+const now=Date.now(),snapshot={neonPlan:'free',vercelPlan:'hobby',nonCommercialConfirmed:true,checkedAt:new Date(now).toISOString(),metrics:Object.fromEntries(names.map(n=>[n,{used:10,limit:100}]))};
+assert(evaluateFree(snapshot,now).eligibleForReview);assert(!evaluateFree(snapshot,now).paymentAuthorized);
+assert(!evaluateFree({...snapshot,vercelPlan:'pro'},now).eligibleForReview);
+assert(!evaluateFree({...snapshot,nonCommercialConfirmed:false},now).eligibleForReview);
+assert(!evaluateFree(snapshot,now+86400001).eligibleForReview);
+assert(!evaluateFree({...snapshot,metrics:{}},now).eligibleForReview);
+const m={...snapshot.metrics,neon_storage:{used:80,limit:100}};assert.equal(evaluateFree({...snapshot,metrics:m},now).warnings.length,1);
+m.neon_storage.used=100;assert(evaluateFree({...snapshot,metrics:m},now).issues.includes('quota_atteint:neon_storage'));
+console.log('P0-13 : FREE, relevés inconnus/périmés, seuils, aucun paiement/GO');

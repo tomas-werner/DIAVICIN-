@@ -229,3 +229,12 @@ Reste — Preview Vercel non actualisée : target preview rejeté 400, déploiem
 ## Reprise P0 — 2 janvier 2027
 
 - [~] P0-01 à P0-06 : `npm run proof:p0-http` exécute les gestionnaires HTTP par défaut via HTTPS local et connexion PostgreSQL 17 native indépendante avec TLS vérifié. Authentification réelle de comptes exclusivement synthétiques, cookie signé Secure/HttpOnly/SameSite, TOTP et anti-rejeu, récupération concurrente, révocation individuelle/globale, limiteur d'identité connue, CRUD durable, refus A/B et double réservation (1 succès, 1 conflit). 7 sessions, 3 événements de sécurité, 3 événements d'audit et 1 attribution persistants. En Preview, l'API fiches refuse désormais l'en-tête d'identité attendue absent. Correction du test ADM01 (horodatage unique). Tests ciblés verts, suite 327/327 après correction. Aucun facteur réel ou secret conservé. Preuve locale, aucune porte fermée ; rester exigeant pour la Preview distante et le téléphone physique.
+
+- [~] P0-07 : témoin SHA-256 de deux événements synthétiques persistés dans Neon FREE, contrôle des privilèges, isolation A/B et vérification du préfixe GitHub ; reste ancrage périodique sous autorité indépendante.
+- [~] P0-08/P0-09 : posting/contrepassation/clôture et PDF privé/OCR/revue réellement retestés, validations métier et Preview toujours ouvertes.
+- [~] P0-10 : copie isolée Neon de 55 tables/106 lignes, empreintes identiques ; restauration physique locale chiffrée authentifiée de 55 tables/33 lignes, RPO 1 536 ms/RTO 995 ms mesurés localement. Pas de sauvegarde distante hors site complète : export intégral refusé pour tables sensibles.
+- [~] P0-11 : scan statique ciblé 796 fichiers sans motif de secret ; historique exhaustif et décision de visibilité/protections non prouvés.
+- [~] P0-12 : Chromium 158, 173 écrans, trois contrôles axe-core sans violation, zéro erreur, vrais handlers et PostgreSQL natif (transport/session simulés). Preview actuelle et téléphone physique non prouvés.
+- [~] P0-13 : Neon FREE/Vercel Hobby observés, 4/10 branches, garde FREE à échec fermé ; sept métriques inconnues et usage non commercial non confirmé.
+
+Vérification finale : 330/330 commandes réussies, 21 fichiers ciblés, build et OCR verts. **0/13 P0 fermées** ; le détail des preuves, limites, sources de recherche et blocages personnels/techniques est dans [P0-CLOTURE-PREUVES](P0-CLOTURE-PREUVES.md). Production NO-GO.

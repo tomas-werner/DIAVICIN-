@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {chainEntry} from '../api/_lib/audit-chain.js';
+import {anchor,verifyAnchor} from '../tools/p0-audit-anchor.mjs';
+const next=(prev,detail)=>chainEntry(prev,{tenantId:'FICTIF-A',actor:'FICTIF',action:'record.create',at:'2027-01-02T00:00:00Z',detail});
+const a=next(null,'FICTIF-1'),b=next(a,'FICTIF-2'),c=next(b,'FICTIF-3');
+const witness=anchor([a,b]);assert(verifyAnchor([a,b],witness));assert(verifyAnchor([a,b,c],witness));
+assert(!verifyAnchor([a],witness));assert(!verifyAnchor([{...a,detail:'FICTIF-ALTERE'},b],witness));
+const fake=next(null,'FICTIF-ALTERE'),fake2=next(fake,'FICTIF-2');
+assert(!verifyAnchor([fake,fake2],witness));assert(!verifyAnchor([a,b],{...witness,hash:'0'.repeat(64)}));
+assert.throws(()=>anchor([]));assert.throws(()=>anchor([b]));
+console.log('P0-07 : ancrage indépendant, suffixe valide, troncature et réécriture refusées');

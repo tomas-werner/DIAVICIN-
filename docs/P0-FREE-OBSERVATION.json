@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2027-01-02T15:54:43.218Z",
+  "neonPlan": "free",
+  "vercelPlan": "hobby",
+  "nonCommercialConfirmed": false,
+  "metrics": {
+    "neon_branches": {
+      "used": 4,
+      "limit": 10
+    }
+  },
+  "observations": {
+    "neonBranchLogicalBytes": 33824768,
+    "neonDatabaseBytes": 11206656,
+    "neonLogicalBranchLimitBytes": 1073741824,
+    "neonRestoreHistorySeconds": 21600,
+    "neonProjectActiveSeconds": 5180,
+    "neonProjectCpuUsedSecondsReported": 0,
+    "qualifier": "Database bytes and branch logical bytes do not measure total project storage; active seconds are not CU-hours. Full billing usage unavailable. Non-commercial eligibility requires confirmation."
+  }
+}

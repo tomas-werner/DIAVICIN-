@@ -1,9 +1,10 @@
-import {mkdtempSync,cpSync,rmSync,existsSync,readFileSync,writeFileSync} from 'node:fs';
+import {mkdtempSync,cpSync,rmSync,existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {resolve,join} from 'node:path';
 import pg from 'pg';
 import {createServer} from 'node:net';
-import {randomBytes} from 'node:crypto';
+import {randomBytes,createHash} from 'node:crypto';
+import {sealArchive,openArchive} from '../../tools/backup-envelope.mjs';
 
 // Deux répertoires jetables, boucle locale uniquement, aucune URL ni connexion distante.
 export async function cluster(task,{tls=false}={}){
@@ -18,6 +19,7 @@ export async function cluster(task,{tls=false}={}){
   const run=(file,args)=>execFileSync(join(bin,file),args,{timeout:30000,
     env:{PATH:process.env.PATH,LC_ALL:'C',TZ:'UTC'}});
   const live=new Set(),clients=new Set();
+  const archivePath=join(root,'fixture-backup.enc'),archiveKey=randomBytes(32);
   const cert=join(root,'fixture-cert.pem'),key=join(root,'fixture-key.pem');
   function start(dir){
 
@@ -62,12 +64,28 @@ export async function cluster(task,{tls=false}={}){
       const c=await connect('diavicin_app');await c.end();
       const url=new URL('postgresql://127.0.0.1/postgres');url.username='diavicin_app';url.password=appPassword;url.port=String(port);
       return {url:url.toString(),cert,key};
-    }}:{}),async snapshot(){
+    }}:{}),async snapshotEncrypted(){
+      await stop(data);
+      const raw=execFileSync('tar',['-czf','-','-C',data,'.'],{maxBuffer:256*1024*1024,timeout:30000});
+      const envelope=sealArchive(raw,archiveKey);raw.fill(0);writeFileSync(archivePath,envelope,{mode:0o600});
+      start(data);
+      return {bytes:envelope.length,sha256:createHash('sha256').update(envelope).digest('hex')};
+    },async restoreEncrypted({tamper=false}={}){
+      const envelope=readFileSync(archivePath);
+      if(tamper)envelope[envelope.length-1]^=1;
+      const raw=openArchive(envelope,archiveKey); // authenticate completely before stopping cluster or extracting
+      try{
+        await stop(data);mkdirSync(copy);
+        execFileSync('tar',['-xzf','-','-C',copy],{input:raw,timeout:30000,stdio:['pipe','ignore','ignore']});
+        start(copy);
+      }finally{raw.fill(0)}
+    },async snapshot(){
       await stop(data);cpSync(data,backup,{recursive:true});start(data);
     },async restore(){
       await stop(data);cpSync(backup,copy,{recursive:true});start(copy);
     }});
   }finally{
+    archiveKey.fill(0);
     for(const dir of live)await stop(dir);
     if(![data,copy].some(dir=>existsSync(join(dir,'postmaster.pid'))))rmSync(root,{recursive:true,force:true});
   }

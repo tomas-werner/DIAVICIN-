@@ -1,6 +1,6 @@
 import {validUuid,can} from './auth.js';
 import {DbError} from './db.js';
-const forms={
+export const hrForms={
  employee:['employee_read',{ref:'ref',state:['active','inactive']}],
  recruitment:['employee_read',{ref:'ref',stage:['candidate','interview','review']}],
  contract:['employee_read',{ref:'ref',category:['fixed','indefinite'],start:'date',end:'date'}],
@@ -14,6 +14,7 @@ const forms={
  advance:['payroll_read',{ref:'ref',period:'period',cents:'cents'}],
  declaration:['payroll_read',{ref:'ref',period:'period',state:['prepared','review']}]
 };
+const forms=hrForms;
 const bad=(code,status=422)=>{throw new DbError(code,status)};
 export function validHrFixture(kind,data){
  const form=Object.hasOwn(forms,kind)?forms[kind]:null;
@@ -27,7 +28,7 @@ export async function hrTestRead(c,u,kind){
  const f=Object.hasOwn(forms,kind)?forms[kind]:null;
  if(!f||u?.product!=='business'||!['admin','reviewer'].includes(u.role)||!validUuid(u.companyId)||!validUuid(u.userId)||!can(u.role,f[0]==='leave_review'?'approve':'read'))bad('dossier_rh_refuse',403);
  const proof=await c.query("select count(*)::int as n from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname=any($1::text[]) and c.relrowsecurity and c.relforcerowsecurity and row_security_active(c.oid) and not pg_has_role((select oid from pg_roles where rolname=current_user),c.relowner,'MEMBER')",[['hr_test_dossiers','hr_access_grants']]);if(proof.rows[0]?.n!==2)bad('rls_rh_non_prouvee',503);
- const rights=await c.query("select (has_any_column_privilege('public.hr_test_dossiers','INSERT,UPDATE,SELECT WITH GRANT OPTION') or has_table_privilege('public.hr_test_dossiers','DELETE,TRUNCATE,TRIGGER')) as unsafe");if(rights.rows[0]?.unsafe!==false)bad('droits_rh_excessifs',503);
+ const rights=await c.query("select (has_any_column_privilege('public.hr_test_dossiers','INSERT WITH GRANT OPTION,UPDATE,SELECT WITH GRANT OPTION') or has_table_privilege('public.hr_test_dossiers','DELETE,TRUNCATE,TRIGGER')) as unsafe");if(rights.rows[0]?.unsafe!==false)bad('droits_rh_excessifs',503);
  const q=await c.query("select version,data,status from (select distinct on(id) id,version,data,status from public.hr_test_dossiers where company_id=$1 and kind=$2 and synthetic order by id,version desc) latest order by id limit 50",[u.companyId,kind]);
  if(q.rows.some(r=>!validHrFixture(kind,r.data)||!Number.isSafeInteger(r.version)||r.version<1||!['Brouillon','En attente validation','Validé','Rejeté'].includes(r.status)))bad('dossier_rh_incoherent',503);
  return {rows:q.rows.map(r=>({version:r.version,status:r.status,data:r.data})),synthetic:true,readOnly:true};

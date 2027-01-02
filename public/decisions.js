@@ -1,5 +1,18 @@
 (()=>{
  const routes={
+   'rh|Employés':{hr_employee:'Acte synthétique à valider'},
+   'rh|Recrutement':{hr_recruitment:'Acte synthétique à valider'},
+   'rh|Contrats':{hr_contract:'Acte synthétique à valider'},
+   'rh|Évaluations':{hr_evaluation:'Acte synthétique à valider'},
+   'rh|Formation':{hr_training:'Acte synthétique à valider'},
+   'rh|Congés & absences':{hr_leave:'Acte synthétique à valider'},
+   'paie|Éléments de paie':{hr_payroll_component:'Acte synthétique à valider'},
+   'paie|Bulletins':{hr_payslip:'Acte synthétique à valider'},
+   'paie|CNSS / AMO':{hr_social:'Acte synthétique à valider'},
+   'paie|Congés payés':{hr_paid_leave:'Acte synthétique à valider'},
+   'paie|Avances personnel':{hr_advance:'Acte synthétique à valider'},
+   'paie|Déclarations sociales':{hr_declaration:'Acte synthétique à valider'},
+
    "workflow|Boîte d'approbation":{"review_request":"Demande de revue"},
    "workflow|Circuits de validation":{"circuit":"Contrôleur désigné"},
    "workflow|Délégations":{"delegation":"Délégation temporaire"},

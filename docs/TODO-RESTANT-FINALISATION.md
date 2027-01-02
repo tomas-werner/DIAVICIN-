@@ -10,7 +10,7 @@ Reprise du 01/01/2027, parent vérifié `e338c55d688b`. Préproduction fictive, 
 - [ ] WF01 — Le circuit restreint les approbations et rejets des fiches génériques. Une délégation datée peut désigner un autre contrôleur. La file SQL conserve les rappels et notifications sans doublon ni envoi. Restent la recette Preview des six écrans et le suivi de lecture de la file. Les écrans de préparation historiques restent distincts.
 - [ ] PORT02 — Quatre types de dossiers nécessitent un lien vers la bonne fiche validée et sa version. Le retrait coupe la lecture, les demandes et les consentements pour ce sujet. Il faut alimenter les liens après contrôle de la correspondance métier. Les dossiers sans lien sont volontairement masqués. Recette Preview à faire.
 - [ ] SAAS02 — Simulation des cycles tenant, abonnement et support. Un autre opérateur statue. Quota de places contrôlé sur le maximum déclaré. Les six vues restent à prix nul. Recette Preview à faire. Un ancien brouillon sans auteur reste en lecture. Aucun provisionnement ni paiement.
-- [~] HR03 : parcours synthétiques et habilitations testés; persistance RH/paie et validation métier restent ouvertes. int-hr02-dossiers bloque sans PGlite. Tests : erp07-hr, hr, hrdossier, payroll, leaves, int06a-hr-access, int06b-hr-scoped. [État détaillé](REF01-REC04-ETAT-TESTS.md).
+- [ ] HR03 — Les douze actes synthétiques sont versionnés sous habilitations distinctes de lecture, préparation et approbation. Contrôle de durée des absences et rapprochement brut moins retenues. Restent la validation des règles de paie, la configuration des habilitations de recette et la recette Preview. Aucun calcul réglementaire.
 - [~] GED03 : lecture GED/OCR et garde-fous testés; versions, quarantaine persistée et validation humaine restent ouvertes. int09b-ged-versions bloque sans PGlite. Tests : int08a-ged-read, gedassets, cloudinaryged238, ocr-intake. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 - [~] HIST04 : inventaire ordinal/dry-run testés (115 formulaires, 1 645 champs); provenance et décisions métier manquantes, aucune migration effective. Tests : historical-qualification, historical-migration-plan, registry-288. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 - [~] DATA01 : contrôles statiques et sauvegarde locale testés; convergence, rollback/concurrence et restauration indépendante RPO/RTO restent à prouver. Tests : rlsproofcdc172, backupdrillcdc168, backup, neonpack236. [État détaillé](REF01-REC04-ETAT-TESTS.md).
@@ -93,3 +93,11 @@ Simulation des cycles tenant, abonnement et support. Un autre opérateur statue.
 Tests réussis — saas02, int-saas01, saasops, saasbilling127 et syntaxe navigateur.
 
 Recette Preview à faire. Un ancien brouillon sans auteur reste en lecture. Aucun provisionnement ni paiement.
+
+### HR03
+
+Les douze actes synthétiques sont versionnés sous habilitations distinctes de lecture, préparation et approbation. Contrôle de durée des absences et rapprochement brut moins retenues.
+
+Tests réussis — hr03, int-hr02, erp07, int06a, int06b, payroll et syntaxe navigateur.
+
+Restent la validation des règles de paie, la configuration des habilitations de recette et la recette Preview. Aucun calcul réglementaire.

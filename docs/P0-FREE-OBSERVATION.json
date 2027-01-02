@@ -1,12 +1,33 @@
 {
-  "checkedAt": "2027-01-02T15:54:43.218Z",
+  "checkedAt": "2027-01-02T16:02:48.851532Z",
   "neonPlan": "free",
   "vercelPlan": "hobby",
   "nonCommercialConfirmed": false,
   "metrics": {
     "neon_branches": {
       "used": 4,
-      "limit": 10
+      "limit": 10,
+      "unit": "count",
+      "source": "provider",
+      "scope": "project"
+    },
+    "neon_compute": {
+      "used": 1310,
+      "limit": 360000,
+      "unit": "cu_seconds",
+      "source": "provider",
+      "scope": "project",
+      "periodStart": "2027-01-01T00:00:00Z",
+      "periodEnd": "2027-02-01T00:00:00Z"
+    },
+    "neon_egress": {
+      "used": 78498,
+      "limit": 5000000000,
+      "unit": "bytes",
+      "source": "provider",
+      "scope": "project",
+      "periodStart": "2027-01-01T00:00:00Z",
+      "periodEnd": "2027-02-01T00:00:00Z"
     }
   },
   "observations": {
@@ -16,6 +37,11 @@
     "neonRestoreHistorySeconds": 21600,
     "neonProjectActiveSeconds": 5180,
     "neonProjectCpuUsedSecondsReported": 0,
-    "qualifier": "Database bytes and branch logical bytes do not measure total project storage; active seconds are not CU-hours. Full billing usage unavailable. Non-commercial eligibility requires confirmation."
+    "qualifier": "Provider project compute_time_seconds is weighted by compute size; transfer bytes are reported directly. Conservative decimal network ceiling. Zero legacy byte-hours and branch/SQL size do not prove total project or account storage. No Vercel usage or eligibility inferred.",
+    "neonProjectComputeSecondsReported": 1310,
+    "neonProjectTransferBytesReported": 78498,
+    "neonProjectLegacyByteHoursReported": 0,
+    "neonDetailedConsumption": "HTTP 403 \u2014 Launch plans and above",
+    "vercelGitLink": "DIAVICIN- absent from linked projects; DIAVIFIN is a different repository"
   }
 }

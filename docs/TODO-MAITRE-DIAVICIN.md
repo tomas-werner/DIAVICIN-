@@ -483,3 +483,6 @@ HTTPS local et PostgreSQL TLS natif avec authentification réelle synthétique ;
 
 ### P0-09 — garde des octets
 Correction du faux témoin GED reconstruit : octets privés obligatoires, contrôle canonique SQL et API, classification bloquée si le témoin physique manque. Migration 38 testée localement. P0-09 reste ouverte, voir [to-do](TODO-RESTANT-FINALISATION.md).
+
+### P0-09 / P0-11 / P0-13 — réconciliation et exploitation
+Migration 38 appliquée sur Neon preuve-migrations : octets GED persistants, double revue et refus B. Connexion indépendante toujours refusée. Scanner local redigé des motifs et test d'historique synthétique ; quotas pondérés et réseau Neon relevés. Garde FREE renforcée, 331/331 commandes réussies, 0/13 P0 fermées. Voir [preuves](P0-CLOTURE-PREUVES.md).

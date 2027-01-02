@@ -16,7 +16,7 @@ export function operationsHandler({authorize=requirePerm,connect,env=process.env
   if(env.DIAVICIN_OPERATIONS_PREVIEW_ENABLED!=='1'||env.VERCEL_ENV!=='preview')
     return res.status(503).json({ok:false,error:'operations_non_activees'});
   const input=read?req.query:req.body;
-  if(!read&&(!input||!['approve','reject','propose'].includes(input.action)))
+  if(!read&&(!input||!['approve','reject','propose','acknowledge'].includes(input.action)))
     return res.status(422).json({ok:false,error:'action_invalide'});
   const r=await withDb(env,c=>operation(c,u,req.query?.kind,read?'list':input.action,input),{user:u,connect});
   return r.ok?res.status(200).json({ok:true,durable:true,...r.result}):res.status(r.status||503).json({ok:false,error:r.error});

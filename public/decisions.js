@@ -22,8 +22,8 @@
    "workflow|Boîte d'approbation":{"review_request":"Demande de revue"},
    "workflow|Circuits de validation":{"circuit":"Contrôleur désigné"},
    "workflow|Délégations":{"delegation":"Délégation temporaire"},
-   "workflow|Relances":{"reminder_queue":"File interne de relances (administrateur)"},
-   "workflow|Notifications":{"notice_queue":"Notification interne sans envoi"},
+   "workflow|Relances":{"reminder_queue":"File interne de relances (administrateur)",workflow_inbox:"Consulter et marquer comme lu"},
+   "workflow|Notifications":{"notice_queue":"Notification interne sans envoi",workflow_inbox:"Consulter et marquer comme lu"},
    "workflow|Exceptions":{"exception_review":"Suivi du rejet ou de l’annulation"},
    "admin|Utilisateurs":{"revoke":"Révoquer un accès de recette (deux autres administrateurs requis pour un administrateur)"},
    "admin|Rôles & permissions":{"role_review":"Revue sans attribution de droits"},
@@ -77,11 +77,12 @@
    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;line.append(b);
  }
  function show(result){
-   rows=result.rows;el('More').hidden=!result.more;el('Rows').replaceChildren();fields(result.fields);
+   rows=result.rows;el('More').hidden=!result.more;el('Rows').replaceChildren();fields(result.fields);el('Form').hidden=result.readonly===true;
    for(const r of rows){
      const line=document.createElement('p');
      const phase={approved:'Validé',pending:'À relire',rejected:'Rejeté'}[r.phase];
      line.textContent=Object.entries(r.data).map(([k,v])=>(result.fields[k]?.[0]||k)+' '+v).join(' · ')+' — '+phase+' v'+r.version+' ';
+     if(r.ack)button(line,'Marquer comme lu',()=>call({action:'acknowledge',code:r.code,version:r.version}));
      if(r.review)for(const [a,t] of [['approve','Valider'],['reject','Rejeter']])
        button(line,t,()=>call({action:a,version:r.version,code:r.code}));
      if(!result.immutable&&r.phase!=='pending')button(line,'Reprendre',()=>{

@@ -9,7 +9,7 @@
 - [~] FIN01 — Posting fictif via validation distincte, déclencheur propriétaire NOLOGIN sans BYPASSRLS, contrepassation et clôture, six consultations contrôlées. Test natif PostgreSQL et suite npm test 317/317 réussis. Reste — Plan CGNC, allocations de lettrage, certification des états et Preview distante à valider. Aucun compte réglementaire ni donnée réelle.
 - [~] REF01 — Rapprochement persistant versionné des tiers, articles et tarifs historiques, qualité, unité, dates et dépendances contrôlées, sans modifier les anciens tarifs. PostgreSQL natif et 318/318 commandes de la suite complète réussis. Reste — Correspondances historiques réelles et Preview métier à accepter, aucune donnée réelle importée.
 - [~] ADM01 — Révocation des administrateurs par deux autres administrateurs avec MFA, garde SQL conservant deux administrateurs, contrôle des sessions et isolation. PostgreSQL natif et 319/319 commandes réussis. Compte Vercel Hobby confirmé, dernière Preview observée sur ancien SHA. Reste — Provisionnement et changement de rôles synchronisés avec la configuration d’authentification sécurisée, recette distante après réconciliation des migrations.
-- [ ] WF01 — Le circuit restreint les approbations et rejets des fiches génériques. Une délégation datée peut désigner un autre contrôleur. La file SQL conserve les rappels et notifications sans doublon ni envoi. Restent la recette Preview des six écrans et le suivi de lecture de la file. Les écrans de préparation historiques restent distincts.
+- [~] WF01 — File interne et accusé de lecture personnel persistant et idempotent, accessible depuis Relances et Notifications, contrôlé en PostgreSQL natif. 320/320 commandes de la suite complète réussies. Reste — Recette distante des circuits, aucun envoi externe activé.
 - [ ] PORT02 — Quatre types de dossiers nécessitent un lien vers la bonne fiche validée et sa version. Le retrait coupe la lecture, les demandes et les consentements pour ce sujet. Il faut alimenter les liens après contrôle de la correspondance métier. Les dossiers sans lien sont volontairement masqués. Recette Preview à faire.
 - [ ] SAAS02 — Simulation des cycles tenant, abonnement et support. Un autre opérateur statue. Quota de places contrôlé sur le maximum déclaré. Les six vues restent à prix nul. Recette Preview à faire. Un ancien brouillon sans auteur reste en lecture. Aucun provisionnement ni paiement.
 - [ ] HR03 — Les douze actes synthétiques sont versionnés sous habilitations distinctes de lecture, préparation et approbation. Contrôle de durée des absences et rapprochement brut moins retenues. Restent la validation des règles de paie, la configuration des habilitations de recette et la recette Preview. Aucun calcul réglementaire.
@@ -177,3 +177,9 @@ Reste — Correspondances historiques réelles et Preview métier à accepter, a
 Révocation des administrateurs par deux autres administrateurs avec MFA, garde SQL conservant deux administrateurs, contrôle des sessions et isolation. PostgreSQL natif et 319/319 commandes réussis. Compte Vercel Hobby confirmé, dernière Preview observée sur ancien SHA.
 
 Reste — Provisionnement et changement de rôles synchronisés avec la configuration d’authentification sécurisée, recette distante après réconciliation des migrations.
+
+### WF01 — reprise intégrée du 2 janvier 2027
+
+File interne et accusé de lecture personnel persistant et idempotent, accessible depuis Relances et Notifications, contrôlé en PostgreSQL natif. 320/320 commandes de la suite complète réussies.
+
+Reste — Recette distante des circuits, aucun envoi externe activé.

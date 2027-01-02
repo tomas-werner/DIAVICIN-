@@ -486,3 +486,8 @@ Correction du faux témoin GED reconstruit : octets privés obligatoires, contr�
 
 ### P0-09 / P0-11 / P0-13 — réconciliation et exploitation
 Migration 38 appliquée sur Neon preuve-migrations : octets GED persistants, double revue et refus B. Connexion indépendante toujours refusée. Scanner local redigé des motifs et test d'historique synthétique ; quotas pondérés et réseau Neon relevés. Garde FREE renforcée, 331/331 commandes réussies, 0/13 P0 fermées. Voir [preuves](P0-CLOTURE-PREUVES.md).
+
+### P0-07 — témoin signé
+Checkpoint Ed25519 sur chaîne synthétique, cadence et continuité testées. Preuve ponctuelle réelle sur Neon, pas d'autorité durable/schedule activé. P0-07 ouverte. Détails [preuves P0](P0-CLOTURE-PREUVES.md).
+
+Suite finale 332/332 ; contrôle de snapshot 804 fichiers sans motif détecté, 38 migrations/55 FORCE RLS sur branche de preuve. Production NO-GO.

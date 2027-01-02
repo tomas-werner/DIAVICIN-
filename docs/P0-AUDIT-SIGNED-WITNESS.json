@@ -1,0 +1,13 @@
+{
+  "purpose": "one-off synthetic remote audit verification; no operator key retained, not a recurring external witness",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAUuQxgrO4C8kJlNrwHBrMPH5x4LsxNIt60gMzlTnOPOs=\n-----END PUBLIC KEY-----\n",
+  "witness": {
+    "scope": "synthetic-proof",
+    "count": 2,
+    "seq": 2,
+    "hash": "83d64a345b607efe51861037ac2746105b0b1c432355fd56a2d9ebaa327c49c4",
+    "issuedAt": "2027-01-02T16:07:00.871Z",
+    "previous": null,
+    "signature": "F87ykqMhM_WbebNTyZiaTZcxHjLVBCQ99cVOO6WZYO_lAleouQJy0u1cVmumB_KL6e1otscn0ikRDzA7ujYYDA"
+  }
+}

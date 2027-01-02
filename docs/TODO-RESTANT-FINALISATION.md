@@ -11,7 +11,7 @@ Reprise du 01/01/2027, parent vérifié `e338c55d688b`. Préproduction fictive, 
 - [ ] PORT02 — Quatre types de dossiers nécessitent un lien vers la bonne fiche validée et sa version. Le retrait coupe la lecture, les demandes et les consentements pour ce sujet. Il faut alimenter les liens après contrôle de la correspondance métier. Les dossiers sans lien sont volontairement masqués. Recette Preview à faire.
 - [ ] SAAS02 — Simulation des cycles tenant, abonnement et support. Un autre opérateur statue. Quota de places contrôlé sur le maximum déclaré. Les six vues restent à prix nul. Recette Preview à faire. Un ancien brouillon sans auteur reste en lecture. Aucun provisionnement ni paiement.
 - [ ] HR03 — Les douze actes synthétiques sont versionnés sous habilitations distinctes de lecture, préparation et approbation. Contrôle de durée des absences et rapprochement brut moins retenues. Restent la validation des règles de paie, la configuration des habilitations de recette et la recette Preview. Aucun calcul réglementaire.
-- [~] GED03 : lecture GED/OCR et garde-fous testés; versions, quarantaine persistée et validation humaine restent ouvertes. int09b-ged-versions bloque sans PGlite. Tests : int08a-ged-read, gedassets, cloudinaryged238, ocr-intake. [État détaillé](REF01-REC04-ETAT-TESTS.md).
+- [ ] GED03 — PDF fictif déterministe, contrôle des octets, de la taille et de l’empreinte versionnée. Quarantaine et second lecteur avant toute intention de classement ou de signature. Seul le PDF synthétique est admis. Prochaines preuves sur Preview avec fichiers synthétiques, stockage privé, scan et extraction OCR. Aucun fichier réel et aucune signature.
 - [~] HIST04 : inventaire ordinal/dry-run testés (115 formulaires, 1 645 champs); provenance et décisions métier manquantes, aucune migration effective. Tests : historical-qualification, historical-migration-plan, registry-288. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 - [~] DATA01 : contrôles statiques et sauvegarde locale testés; convergence, rollback/concurrence et restauration indépendante RPO/RTO restent à prouver. Tests : rlsproofcdc172, backupdrillcdc168, backup, neonpack236. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 - [~] REC04 : matrice/registre/contrôles locaux testés; recette humaine Preview et couverture spécialisée/accessibilité complète restent ouvertes. Tests : recette, recettecdc145, registry-288, screenrecette114, uatevidence, p0readiness246. [État détaillé](REF01-REC04-ETAT-TESTS.md).
@@ -101,3 +101,11 @@ Les douze actes synthétiques sont versionnés sous habilitations distinctes de 
 Tests réussis — hr03, int-hr02, erp07, int06a, int06b, payroll et syntaxe navigateur.
 
 Restent la validation des règles de paie, la configuration des habilitations de recette et la recette Preview. Aucun calcul réglementaire.
+
+### GED03
+
+PDF fictif déterministe, contrôle des octets, de la taille et de l’empreinte versionnée. Quarantaine et second lecteur avant toute intention de classement ou de signature.
+
+Tests réussis — ged03, int09b, int-ops03, erp08, ocr-intake et syntaxe navigateur.
+
+Seul le PDF synthétique est admis. Prochaines preuves sur Preview avec fichiers synthétiques, stockage privé, scan et extraction OCR. Aucun fichier réel et aucune signature.

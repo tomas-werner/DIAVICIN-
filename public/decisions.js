@@ -1,5 +1,9 @@
 (()=>{
  const routes={
+   'ged|Documents':{ged_check:'Placer un PDF fictif en quarantaine'},
+   'ged|Scan OCR':{ged_check:'Contrôler la transcription de test'},
+   'ged|Validation OCR':{ged_check:'Revue humaine du PDF fictif'},
+   'ged|Versions':{ged_check:'Décisions par version'},
    'rh|Employés':{hr_employee:'Acte synthétique à valider'},
    'rh|Recrutement':{hr_recruitment:'Acte synthétique à valider'},
    'rh|Contrats':{hr_contract:'Acte synthétique à valider'},
@@ -73,7 +77,7 @@
      line.textContent=Object.entries(r.data).map(([k,v])=>(result.fields[k]?.[0]||k)+' '+v).join(' · ')+' — '+phase+' v'+r.version+' ';
      if(r.review)for(const [a,t] of [['approve','Valider'],['reject','Rejeter']])
        button(line,t,()=>call({action:a,version:r.version,code:r.code}));
-     if(r.phase!=='pending')button(line,'Reprendre',()=>{
+     if(!result.immutable&&r.phase!=='pending')button(line,'Reprendre',()=>{
        for(const [k,v] of Object.entries(r.data))el('Form').elements.namedItem(k).value=v;
        original=r.code;version=r.version;el('Fields').querySelector('input,select')?.focus();
        say('Modification de la version '+version+'. Actualisez pour créer une autre fiche.');

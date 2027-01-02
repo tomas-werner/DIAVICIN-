@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 
-export function qualifyHistorical(){
+export function qualifyHistorical({ordinals=false}={}){
  const ctx=vm.createContext({window:{}});
  for(const name of ['diavifin-forms-1.js','diavifin-forms-2.js','diavifin-forms-3.js','diavifin-forms-4.js','diavifinforms.js']){
   vm.runInContext(fs.readFileSync(new URL('../public/'+name,import.meta.url),'utf8'),ctx);
@@ -25,6 +25,10 @@ export function qualifyHistorical(){
    assert.equal(result.missing.length,1,id);
    assert.equal(result.missing[0],field.key,id);
   }
+  if(ordinals)return {id,sourceMissing:Boolean(f.seedMissing),fields:Array.from(f.fields,(x,j)=>({
+   ordinal:j+1,required:Boolean(x.required),readonly:Boolean(x.readonly),sourceMissing:Boolean(x.seedMissing),
+   relation:['relation','select'].includes(x.inputType)
+  }))};
   return {id,fields:f.fields.length,required:required.length,readonlyRequired:f.fields.filter(x=>x.required&&x.readonly).length,missingForm:Number(f.seedMissing),missingFields:f.fields.filter(x=>x.seedMissing).length,relations:f.fields.filter(x=>x.inputType==='relation'||x.inputType==='select').length,draftCreate:f.fields.filter(x=>x.draftCreate).length};
  });
 }

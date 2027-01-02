@@ -14,7 +14,7 @@ export function checkHistoricalPlan(entries=[]){
  const targets=new Map(buildRegistry().filter(r=>r.origin==='native').map(r=>[r.id,r]));
  const seen=new Set(),planned=[];
  for(const e of entries){
-  if(!e||Object.keys(e).sort().join(',')!=='decision,id,provenanceRef,reviewRef,target'||!idPattern.test(e.id)||!queue.has(e.id)||seen.has(e.id)||!refPattern.test(e.provenanceRef)||!refPattern.test(e.reviewRef)||e.provenanceRef===e.reviewRef)
+  if(!e||!['id','reviewRef','provenanceRef'].every(k=>typeof e[k]==='string')||Object.keys(e).sort().join(',')!=='decision,id,provenanceRef,reviewRef,target'||!idPattern.test(e.id)||!queue.has(e.id)||seen.has(e.id)||!refPattern.test(e.provenanceRef)||!refPattern.test(e.reviewRef)||e.provenanceRef===e.reviewRef)
    return {ok:false,error:'preuve_ou_ordinal_invalide',writes:0};
   if(!['fusion','conserver_brouillon','archiver_logiquement'].includes(e.decision))return {ok:false,error:'decision_invalide',writes:0};
   if(e.decision==='fusion'&&(!targets.has(e.target)||targets.get(e.target).kind!=='generique'||queue.get(e.id).sourceGap)||e.decision!=='fusion'&&e.target!==null)return {ok:false,error:'cible_ou_source_non_qualifiee',writes:0};

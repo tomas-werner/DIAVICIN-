@@ -13,7 +13,7 @@ Reprise du 01/01/2027, parent vérifié `e338c55d688b`. Préproduction fictive, 
 - [ ] HR03 — Les douze actes synthétiques sont versionnés sous habilitations distinctes de lecture, préparation et approbation. Contrôle de durée des absences et rapprochement brut moins retenues. Restent la validation des règles de paie, la configuration des habilitations de recette et la recette Preview. Aucun calcul réglementaire.
 - [ ] GED03 — PDF fictif déterministe, contrôle des octets, de la taille et de l’empreinte versionnée. Quarantaine et second lecteur avant toute intention de classement ou de signature. Seul le PDF synthétique est admis. Prochaines preuves sur Preview avec fichiers synthétiques, stockage privé, scan et extraction OCR. Aucun fichier réel et aucune signature.
 - [ ] HIST04 — Les 1 645 champs des 115 formulaires sont adressables par ordinal sans recopier les clés. Le contrôle à blanc refuse les collisions et les champs requis oubliés. Neuf formulaires portent un indicateur de source incomplète. Les 115 décisions métier restent ouvertes. Les références de provenance sont contrôlées syntaxiquement. Aucune fusion historique ni migration autorisée.
-- [~] DATA01 : contrôles statiques et sauvegarde locale testés; convergence, rollback/concurrence et restauration indépendante RPO/RTO restent à prouver. Tests : rlsproofcdc172, backupdrillcdc168, backup, neonpack236. [État détaillé](REF01-REC04-ETAT-TESTS.md).
+- [ ] DATA01 — 30 migrations et 53 tables sous FORCE RLS. Concurrence, rollback, écriture comptable et contrepassation sous rôle de test, restauration dans un répertoire séparé [mesurées sur PostgreSQL 17.10](DATA01-PREUVES.md). Le lecteur applicatif reste sans posting. Restent la migration distante contrôlée, la connexion indépendante et la sauvegarde hors site avec objectifs validés.
 - [~] REC04 : matrice/registre/contrôles locaux testés; recette humaine Preview et couverture spécialisée/accessibilité complète restent ouvertes. Tests : recette, recettecdc145, registry-288, screenrecette114, uatevidence, p0readiness246. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 
 Critère par formulaire : référentiel/modele métier, persistance transactionnelle, parcours UI/API, droits RLS/RBAC/ABAC, validation et audit, tests positifs/négatifs A/B, recette Preview. Une consultation/simulation ne compte pas comme achèvement. À date : 119 génériques en code, 54 spécialisés partiels, 115 historiques à qualifier, zéro spécialisé non raccordé. Les 22 anciens partiels n'ont pas été définitivement achevés.
@@ -117,3 +117,11 @@ Les 1 645 champs des 115 formulaires sont adressables par ordinal sans recopier 
 Tests réussis — hist04, historical-qualification, historical-migration-plan et registry-288.
 
 Les 115 décisions métier restent ouvertes. Les références de provenance sont contrôlées syntaxiquement. Aucune fusion historique ni migration autorisée.
+
+### DATA01
+
+30 migrations et 53 tables sous FORCE RLS. Concurrence, rollback, écriture comptable et contrepassation sous rôle de test, restauration dans un répertoire séparé [mesurées sur PostgreSQL 17.10](DATA01-PREUVES.md).
+
+Tests réussis — proof:postgres, data01, sql-integration, int-rec03, int02a/b/c, int-auth02/03/04.
+
+Le lecteur applicatif reste sans posting. Restent la migration distante contrôlée, la connexion indépendante et la sauvegarde hors site avec objectifs validés.

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {actor,fixture} from './helpers/preview.mjs';
+import {saasStore} from '../api/_lib/saas-store.js';
+await fixture(async(db,as)=>{
+ const a=actor(11,'admin','saas'),b=actor(12,'admin','saas'),other=actor(21,'admin','saas');
+ const run=(u,v,action,input)=>as(u,c=>saasStore(c,u,v,action,input));
+ const make=async(v,data)=>(await run(a,v,'create',{data})).record.id;
+ const advance=async(v,id,version,next,u=b)=>{
+   const r=await run(u,v,'advance',{id,version,next});
+   assert(r.simulation&&!r.billed&&!r.provisioned);
+ };
+ const tenant_id=await make('tenants',{code:'FICTIF-X',state:'draft'});
+ const plan_id=await make('plans',{code:'FICTIF-FREE',seat_limit:3});
+ const sub=await make('subscriptions',{tenant_id,plan_id});
+ await assert.rejects(advance('subscriptions',sub,0,'active'),/tenant_inactif/);
+ await assert.rejects(advance('tenants',tenant_id,0,'active',a),/transition_saas_refusee/);
+ await assert.rejects(advance('tenants',tenant_id,0,'active',other),/version_obsolete/);
+ await advance('tenants',tenant_id,0,'active');
+ await advance('subscriptions',sub,0,'active');
+ await assert.rejects(advance('tenants',tenant_id,1,'disabled'),/abonnement_actif/);
+ await advance('subscriptions',sub,1,'suspended');
+ await make('consumption',{tenant_id,metric:'seats',period:'2027-01',declared_value:4});
+ await assert.rejects(advance('subscriptions',sub,2,'active'),/places_depassees/);
+ await advance('subscriptions',sub,2,'cancelled');
+ await advance('tenants',tenant_id,1,'disabled');
+ const support=await make('support',{tenant_id,category:'technical'});
+ for(const [i,next] of ['open','resolved','closed'].entries())await advance('support',support,i,next);
+ assert.equal((await run(b,'support','list')).rows[0].state,'closed');
+ assert.deepEqual((await run(other,'support','list')).rows,[]);
+});
+console.log('SAAS02 — deux opérateurs, quota, révocation, support, prix nul');

@@ -5,11 +5,15 @@ import {readFileSync} from 'node:fs';
 import {saasStore,saasData} from '../api/_lib/saas-store.js';
 const db=new PGlite({extensions:{pgcrypto}}),id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
 try{
- for(const f of ['schema','rls-force-proof','erp01b-preview','int-saas01-preview'])await db.exec(readFileSync(new URL('../db/'+f+'.sql',import.meta.url),'utf8'));
+ for(const f of ['schema','rls-force-proof','erp01b-preview','int-saas01-preview','saas02-preview'])await db.exec(readFileSync(new URL('../db/'+f+'.sql',import.meta.url),'utf8'));
  for(const c of [1,2])await db.query("insert into companies(id,name) values($1,'FICTIF')",[id(c)]);
+ for(const [n,t] of [[3,1],[4,2]]){
+   await db.query("insert into app_users(id,email,display_name,role) values($1,$2,'FICTIF','admin')",[id(n),'test'+n+'@example.invalid']);
+   await db.query("insert into memberships values($1,$2,'admin')",[id(t),id(n)]);
+ }
  await db.exec('set role diavicin_app');
  const a={companyId:id(1),userId:id(3),product:'saas',role:'admin'},b={...a,companyId:id(2),userId:id(4)};
- const run=async (u,view,action,data)=>{await db.query("select set_config('app.company_id',$1,false)",[u.companyId]);return saasStore(db,u,view,action,{data});};
+ const run=async (u,view,action,data)=>{await db.query("select set_config('app.company_id',$1,false),set_config('app.user_id',$2,false)",[u.companyId,u.userId]);return saasStore(db,u,view,action,{data});};
  const t=(await run(a,'tenants','create',{code:'FICTIF-A',state:'draft'})).record;
  const p=(await run(a,'plans','create',{code:'FICTIF-GRATUIT',seat_limit:10})).record;assert.equal(p.price_cents,0);
  for(const [v,data] of Object.entries({subscriptions:{tenant_id:t.id,plan_id:p.id},support:{tenant_id:t.id,category:'technical'},consumption:{tenant_id:t.id,period:'2027-01',metric:'seats',declared_value:3},supervision:{tenant_id:t.id,component:'database',test_state:'simulated_ok'}})){

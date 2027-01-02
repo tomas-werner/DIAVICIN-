@@ -21,14 +21,19 @@
  window.addEventListener('diavicin:record-session',e=>{user=e.detail;reset();});
  async function run(create=false){
   const who=identity(user);if(!who||!mode||busy)return;
-  const data={};if(create)for(const e of $('saasFields').querySelectorAll('[data-key]')){if(!e.checkValidity()){say('Champ invalide.');return;}data[e.dataset.key]=e.type==='number'?Number(e.value):e.value;}
+  const data={};if(create===true)for(const e of $('saasFields').querySelectorAll('[data-key]')){if(!e.checkValidity()){say('Champ invalide.');return;}data[e.dataset.key]=e.type==='number'?Number(e.value):e.value;}
   const t=++seq,m=mode,signal=(controller=new AbortController()).signal;busy=true;controls();
   const get=async(path,opts={})=>{const r=await fetch(path,{credentials:'same-origin',cache:'no-store',signal,headers:{'Content-Type':'application/json','X-Diavicin-Expected-Identity':who},...opts});const x=await r.json();if(!r.ok||!x.ok)throw Error('refus');return x;};
   const path='/api/saas?'+new URLSearchParams({view:m[0]});
   try{if(identity((await get('/api/auth/me')).user)!==who||seq!==t)return;
-   if(create){const x=await get(path,{method:'POST',body:JSON.stringify({action:'create',data})});if(x.durable!==true||x.simulation!==true||x.billed!==false||x.provisioned!==false)throw Error('reponse');}
+   if(create){const x=await get(path,{method:'POST',body:JSON.stringify(create===true?{action:'create',data}:create)});if(x.durable!==true||x.simulation!==true||x.billed!==false||x.provisioned!==false)throw Error('reponse');}
    const r=await get(path);if(identity((await get('/api/auth/me')).user)!==who||seq!==t)return;if(r.durable!==true||r.simulation!==true||!Array.isArray(r.rows)||r.rows.length>50)throw Error('reponse');
-   $('saasRows').replaceChildren();for(const row of r.rows){const p=document.createElement('p');p.textContent=Object.values(row).join(' · ');$('saasRows').append(p);}say(r.rows.length+' simulation(s). Aucun paiement.');
+   $('saasRows').replaceChildren();for(const row of r.rows){const p=document.createElement('p');const {actions=[],...info}=row;p.textContent=Object.values(info).join(' · ')+' ';
+     for(const next of actions){
+       const button=document.createElement('button');button.type='button';
+       button.textContent={active:'Activer',disabled:'Désactiver',suspended:'Suspendre',cancelled:'Résilier',open:'Ouvrir',resolved:'Résoudre',closed:'Clore'}[next]+' en simulation';
+       button.onclick=()=>run({action:'advance',id:row.id,version:row.version,next});p.append(button);
+     }$('saasRows').append(p);}say(r.rows.length+' simulation(s). Aucun paiement.');
   }catch{if(seq===t){$('saasRows').replaceChildren();say('Action refusée ou indisponible.');}}finally{if(seq===t){busy=false;controls();}}
  }
  $('saasLoad').onclick=()=>run();$('saasCreate').onclick=()=>run(true);reset();

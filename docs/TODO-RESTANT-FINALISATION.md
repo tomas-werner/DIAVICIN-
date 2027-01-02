@@ -10,7 +10,7 @@
 - [~] REF01 — Rapprochement persistant versionné des tiers, articles et tarifs historiques, qualité, unité, dates et dépendances contrôlées, sans modifier les anciens tarifs. PostgreSQL natif et 318/318 commandes de la suite complète réussis. Reste — Correspondances historiques réelles et Preview métier à accepter, aucune donnée réelle importée.
 - [~] ADM01 — Révocation des administrateurs par deux autres administrateurs avec MFA, garde SQL conservant deux administrateurs, contrôle des sessions et isolation. PostgreSQL natif et 319/319 commandes réussis. Compte Vercel Hobby confirmé, dernière Preview observée sur ancien SHA. Reste — Provisionnement et changement de rôles synchronisés avec la configuration d’authentification sécurisée, recette distante après réconciliation des migrations.
 - [~] WF01 — File interne et accusé de lecture personnel persistant et idempotent, accessible depuis Relances et Notifications, contrôlé en PostgreSQL natif. 320/320 commandes de la suite complète réussies. Reste — Recette distante des circuits, aucun envoi externe activé.
-- [ ] PORT02 — Quatre types de dossiers nécessitent un lien vers la bonne fiche validée et sa version. Le retrait coupe la lecture, les demandes et les consentements pour ce sujet. Il faut alimenter les liens après contrôle de la correspondance métier. Les dossiers sans lien sont volontairement masqués. Recette Preview à faire.
+- [~] PORT02 — Rattachement des quatre types de dossiers à une fiche validée, version et référence exacte, sujet autorisé et deux administrateurs distincts. Création atomique, consultation, demande, retrait et refus intersociété vérifiés sur PostgreSQL natif. Suite complète 321/321. Reste — Correspondances réelles à approuver, comptes portail sécurisés et recette distante. Aucun dossier réel.
 - [ ] SAAS02 — Simulation des cycles tenant, abonnement et support. Un autre opérateur statue. Quota de places contrôlé sur le maximum déclaré. Les six vues restent à prix nul. Recette Preview à faire. Un ancien brouillon sans auteur reste en lecture. Aucun provisionnement ni paiement.
 - [ ] HR03 — Les douze actes synthétiques sont versionnés sous habilitations distinctes de lecture, préparation et approbation. Contrôle de durée des absences et rapprochement brut moins retenues. Restent la validation des règles de paie, la configuration des habilitations de recette et la recette Preview. Aucun calcul réglementaire.
 - [ ] GED03 — PDF fictif déterministe, contrôle des octets, de la taille et de l’empreinte versionnée. Quarantaine et second lecteur avant toute intention de classement ou de signature. Seul le PDF synthétique est admis. Prochaines preuves sur Preview avec fichiers synthétiques, stockage privé, scan et extraction OCR. Aucun fichier réel et aucune signature.
@@ -183,3 +183,9 @@ Reste — Provisionnement et changement de rôles synchronisés avec la configur
 File interne et accusé de lecture personnel persistant et idempotent, accessible depuis Relances et Notifications, contrôlé en PostgreSQL natif. 320/320 commandes de la suite complète réussies.
 
 Reste — Recette distante des circuits, aucun envoi externe activé.
+
+### PORT02 — reprise intégrée du 2 janvier 2027
+
+Rattachement des quatre types de dossiers à une fiche validée, version et référence exacte, sujet autorisé et deux administrateurs distincts. Création atomique, consultation, demande, retrait et refus intersociété vérifiés sur PostgreSQL natif. Suite complète 321/321.
+
+Reste — Correspondances réelles à approuver, comptes portail sécurisés et recette distante. Aucun dossier réel.

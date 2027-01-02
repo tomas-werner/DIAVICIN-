@@ -27,7 +27,7 @@
    "workflow|Exceptions":{"exception_review":"Suivi du rejet ou de l’annulation"},
    "admin|Utilisateurs":{"revoke":"Révoquer un accès de recette (deux autres administrateurs requis pour un administrateur)"},
    "admin|Rôles & permissions":{"role_review":"Revue sans attribution de droits"},
-   "admin|Sociétés / dossiers":{"company_profile":"Profil de recette"},
+   "admin|Sociétés / dossiers":{"company_profile":"Profil de recette",portal_link:"Rattacher un dossier de portail fictif"},
    "admin|Paramètres":{"reminder_limit":"Plafond des relances internes"},
    "admin|Journal d'audit":{"audit_review":"Avis sur le mois"},
    "admin|Sauvegardes":{"restore_review":"Revue du manifeste de restauration"},

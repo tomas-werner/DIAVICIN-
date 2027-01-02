@@ -7,7 +7,7 @@ Reprise du 01/01/2027, parent vérifié `e338c55d688b`. Préproduction fictive, 
 - [~] FIN01 (partiel, non clôturé) : tests ERP-02A/02B, INT-02A/B/C et vérification migration passés. Sur Neon FREE `preuve-migrations`, RLS/FORCE RLS et droits INSERT/SELECT sans UPDATE/DELETE vérifiés; l’INSERT applicatif de preuve a été refusé par le connecteur, aucun posting durable revendiqué. Restent API et six parcours intégrés, posting sous rôle applicatif, A/B, clôture/contrepassation, états rapprochés et recette Preview. [Preuves](FIN01-PREUVES.md).
 - [ ] REF01 — Six référentiels fictifs accessibles dans Décisions de recette, versions et revue distincte sous RLS. Contrôles des doublons, validités, dépendances et fusion par lien sans réaffectation. Reste à rapprocher le registre des tables commerciales historiques et à valider les écrans sur Preview.
 - [ ] ADM01 — Six écrans de décision. Deux administrateurs distincts peuvent révoquer un membre non administrateur. La politique SQL empêche toute nouvelle session et toute réutilisation à la requête suivante. Restent le parcours sur Preview et le traitement des administrateurs. Les avis de rôle, audit et sauvegarde ne créent aucun droit ni restauration.
-- [~] WF01 : exceptions/SLA/CRUD générique testés; circuits, délégations durables et idempotence restent ouverts. int09c-workflow-drafts bloque sans PGlite. Tests : int09a-exceptions-scan, workflowsla, workflow. [État détaillé](REF01-REC04-ETAT-TESTS.md).
+- [ ] WF01 — Le circuit restreint les approbations et rejets des fiches génériques. Une délégation datée peut désigner un autre contrôleur. La file SQL conserve les rappels et notifications sans doublon ni envoi. Restent la recette Preview des six écrans et le suivi de lecture de la file. Les écrans de préparation historiques restent distincts.
 - [~] PORT02 : contrats/demandes/consentements testés; preuve intégrée PostgreSQL et raccordement canonique restent ouverts. int-portal01 bloque sans PGlite. Tests : flowportals, portalaccess, portalrequests126. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 - [~] SAAS02 : supervision et simulation sans paiement testées; cycle intégré et séparation opérateur restent ouverts. int-saas01 bloque sans PGlite. Tests : saasops, saasbilling127. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 - [~] HR03 : parcours synthétiques et habilitations testés; persistance RH/paie et validation métier restent ouvertes. int-hr02-dossiers bloque sans PGlite. Tests : erp07-hr, hr, hrdossier, payroll, leaves, int06a-hr-access, int06b-hr-scoped. [État détaillé](REF01-REC04-ETAT-TESTS.md).
@@ -69,3 +69,11 @@ Six écrans de décision. Deux administrateurs distincts peuvent révoquer un me
 Tests réussis — adm01, ref01, int07a, int07b, int-auth03 et syntaxe navigateur.
 
 Restent le parcours sur Preview et le traitement des administrateurs. Les avis de rôle, audit et sauvegarde ne créent aucun droit ni restauration.
+
+### WF01
+
+Le circuit restreint les approbations et rejets des fiches génériques. Une délégation datée peut désigner un autre contrôleur. La file SQL conserve les rappels et notifications sans doublon ni envoi.
+
+Tests réussis — wf01, int09c, int09a, workflow, int01-transition et syntaxe navigateur.
+
+Restent la recette Preview des six écrans et le suivi de lecture de la file. Les écrans de préparation historiques restent distincts.

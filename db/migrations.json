@@ -22,5 +22,6 @@
   "int-auth04-recovery-preview",
   "fin01-posting-runtime-preview",
   "ref01-preview",
-  "adm01-preview"
+  "adm01-preview",
+  "wf01-preview"
 ]

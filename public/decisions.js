@@ -1,5 +1,11 @@
 (()=>{
  const routes={
+   "workflow|Boîte d'approbation":{"review_request":"Demande de revue"},
+   "workflow|Circuits de validation":{"circuit":"Contrôleur désigné"},
+   "workflow|Délégations":{"delegation":"Délégation temporaire"},
+   "workflow|Relances":{"reminder_queue":"File interne de relances (administrateur)"},
+   "workflow|Notifications":{"notice_queue":"Notification interne sans envoi"},
+   "workflow|Exceptions":{"exception_review":"Suivi du rejet ou de l’annulation"},
    "admin|Utilisateurs":{"revoke":"Révoquer définitivement un accès de recette hors administrateurs"},
    "admin|Rôles & permissions":{"role_review":"Revue sans attribution de droits"},
    "admin|Sociétés / dossiers":{"company_profile":"Profil de recette"},

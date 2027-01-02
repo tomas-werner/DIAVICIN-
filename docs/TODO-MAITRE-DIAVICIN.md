@@ -472,3 +472,7 @@ Liste des sessions et révocation ciblée/globale des autres sessions sous RLS. 
 
 ### INT-AUTH04 — Récupération MFA
 Codes de secours 128 bits hachés, consommation atomique, anti-rejeu, révocation des sessions, limitation par empreinte HMAC et journal append-only sans facteur secret. Tests Node ciblés + preuves PostgreSQL FREE réelle sur `preuve-migrations`. [Preuves](INT-AUTH04-PREUVES.md). Reste : login Vercel Preview avec téléphone, les autres migrations de preuve, 13 P0 ouvertes.
+
+## Reprise intégrée FIN01 → REC04 — 2 janvier 2027
+
+Les onze lots ont été traités par ordre, avec un commit vérifié et tests ciblés par lot. Suite complète finale : 327/327 commandes, 21 fichiers ciblés natifs ou sans base selon leur objet, Chromium 158 et OCR local. Neon FREE : 20 migrations manquantes appliquées sur preuve-migrations, 37 migrations au total, 55 tables FORCE RLS. Restauration exacte du témoin comptable synthétique hors Neon. Production NO-GO et 0/13 portes P0 fermées. Voir [to-do actuelle](TODO-RESTANT-FINALISATION.md), [architecture](ARCHITECTURE-REPRISE.md) et [preuve DATA01](DATA01-PREUVES.md). Restent la Preview sécurisée, les validations humaines et la sauvegarde complète hors site, sans usage de données réelles.

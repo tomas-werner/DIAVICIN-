@@ -4,12 +4,12 @@ import {operation} from '../api/_lib/modules/index.js';
 import {financeRead} from '../api/_lib/finance-read.js';
 await fixture(async(db,as)=>{
  const a=actor(11), b=actor(12), x=actor(21), company=a.companyId;
- await db.query("insert into records(id,company_id,module,form,status,created_by,data,amount_ttc) values($1,$2,'finance','Encaissements','Validé',$3,$4,12.30)",[id(90),company,id(14),JSON.stringify({'Référence':'FICTIF-SOURCE'})]);
+ await db.query("insert into records(id,company_id,module,form,status,created_by,data,amount_ttc) values($1,$2,'finance','Encaissements','Validé',$3,$4,1.13)",[id(90),company,id(14),JSON.stringify({'Référence':'FICTIF-SOURCE'})]);
  await db.query("insert into finance_periods values($1,'FICTIF-P','2027-01-01','2027-12-31','Ouverte')",[company]);
  await db.query("insert into finance_accounts values($1,'FICTIF-D','Fictif',true,true),($1,'FICTIF-C','Fictif',true,true)",[company]);
  await db.query("insert into finance_journals values($1,'FICTIF-J','Fictif',true)",[company]);
  const run=(u,kind,action,input)=>as(u,c=>operation(c,u,kind,action,input));
- const data={source:id(90),sourceVersion:1,period:'FICTIF-P',journal:'FICTIF-J',date:'2027-01-02',debit:'FICTIF-D',credit:'FICTIF-C',cents:1230};
+ const data={source:id(90),sourceVersion:1,period:'FICTIF-P',journal:'FICTIF-J',date:'2027-01-02',debit:'FICTIF-D',credit:'FICTIF-C',cents:113};
  const propose=(kind,d)=>run(a,kind,'propose',{data:d,version:0});
  const approve=(u,k,r)=>run(u,k,'approve',{code:r.code,version:r.version});
  const read=(u,view,period)=>as(u,c=>financeRead(c,u,{view,...(period?{period}:{})}));
@@ -22,9 +22,9 @@ await fixture(async(db,as)=>{
  await assert.rejects(approve(x,'finance_post',p),/version_obsolete/);
  await approve(b,'finance_post',p);
  await assert.rejects(approve(b,'finance_post',p),/version_obsolete/);
- const entries=(await read(a,'entries')).rows;assert.equal(entries.length,1);assert.equal(entries[0].debit_cents,'1230');
+ const entries=(await read(a,'entries')).rows;assert.equal(entries.length,1);assert.equal(entries[0].debit_cents,'113');
  assert.equal((await read(x,'entries')).rows.length,0);
- const balance=await read(a,'balance',data.period);assert.equal(balance.totals.debitCents,'1230');
+ const balance=await read(a,'balance',data.period);assert.equal(balance.totals.debitCents,'113');
  assert.equal((await read(a,'lettering',data.period)).rows.length,2);
  for(const view of ['accounts','journals','periods'])assert((await read(a,view)).rows.length>0);
  const reversal=(await propose('finance_reverse',{posting:entries[0].id,period:data.period,journal:data.journal,date:data.date})).record;

@@ -11,8 +11,8 @@ Conserver une application modulaire et une base PostgreSQL transactionnelle. Une
 | Frontière | Entrée et autorité | Règle |
 | --- | --- | --- |
 | Business, formulaires génériques | [API fiches](../api/records.js) et [registre métier](../api/_lib/record-store.js) | 119 contrats. Créateur, état, version, séparation des tâches, réservation canonique et journal chaîné. |
-| Business, actes spécialisés | [API décisions](../api/operations.js) et [répartition des opérations](../api/_lib/modules/index.js) | Les référentiels, l’administration et le workflow partagent un journal versionné. RH et GED ont leurs propres registres et périmètres. |
-| Business, comptabilité | [Lecteur](../api/finance-read.js) | Six consultations limitées aux colonnes autorisées. FIN01 reste partiel. Le rôle de test comptable reste dans le banc d’essai. |
+| Business, actes spécialisés | [API décisions](../api/operations.js) et [répartition des opérations](../api/_lib/modules/index.js) | Référentiels, administration, workflow et finance partagent un journal versionné. Habilitations RH, rattachements portail et dépôt GED disposent de fonctions ciblées. RH et GED ont des périmètres dédiés. |
+| Business, comptabilité | [Lecteur](../api/finance-read.js) | Six consultations limitées aux colonnes autorisées. Les décisions de posting, contrepassation, clôture passent par une fonction à propriétaire NOLOGIN sans BYPASSRLS. Code et SQL synthétiques prouvés. CGNC, lettrage et certification restent ouverts. |
 | Portail | [API Portail](../api/portal.js) | Sujet, société, type et version d’une fiche validée sont liés. Une liaison absente ou retirée coupe la consultation. |
 | Administration SaaS | [API SaaS](../api/saas.js) | Administrateur SaaS, cycle contrôlé par deux opérateurs, quota déclaré, coût nul, aucun paiement. |
 | Historique | [Contrôle des champs](../tools/historical-fields.mjs) | 115 formulaires et 1 645 champs indexés par ordinal. La simulation refuse les collisions, signale les manques et conserve zéro écriture. |
@@ -32,25 +32,26 @@ Utiliser Node.js 24, la racine du dépôt et des dépendances verrouillées. Les
 | Commande | Preuve et limite |
 | --- | --- |
 | `npm ci --ignore-scripts --no-audit --no-fund` | Installation depuis le verrou. PGlite, Playwright Core et axe-core sont des dépendances de développement. |
-| `npm test` | 315 scripts de test et une vérification du contrat KPI. Les 192 identifiants uniques ne certifient pas les calculs métier. |
-| `npm run build` puis `npm run test:ocr-engine` | Le moteur local reconnaît une image, un PDF scanné et un PDF texte fictifs. GED03 utilise une transcription de test contrôlée. Il reste à intégrer le moteur à la quarantaine privée. |
-| `npm run proof:lots` | Les dix lots dans l’ordre. Neuf tests sur PostgreSQL avec connexion applicative distincte. HIST04 sans base. Chaque lot dispose d’un nouveau cluster si nécessaire. Les échecs sont regroupés et rendent la commande non valide. |
-| `npm run proof:postgres` | Installation neuve et reprise, concurrence réelle, rollback, limitation des droits, écritures sous rôle de test et restauration sur la même machine. |
+| `npm test` | 327 commandes de test, dont le contrôle du contrat KPI. Les 192 identifiants uniques ne certifient pas les calculs métier. |
+| `npm run test:all` | Exécute chaque commande de `npm test` sans filtrage, cinq workers ; le résultat indique total, succès et échecs. |
+| `npm run build` puis `npm run test:ocr-engine` | Le moteur local reconnaît une image, un PDF scanné et un PDF texte fictifs. GED03 relie le moteur local à la lecture du PDF privé, contrôle SHA-256 et revue humaine. |
+| `npm run proof:lots` | Les onze lots dans l’ordre, 21 fichiers ciblés. Tests avec fixtures PostgreSQL natif et connexion applicative distincte. HIST04 sans base. Chaque lot dispose d’un nouveau cluster si nécessaire. Les échecs sont regroupés et rendent la commande non valide. |
+| `npm run proof:postgres` | Installation neuve et reprise, concurrence réelle, rollback, limitation des droits, écritures sous rôle de test et posting applicatif, restauration sur la même machine. Une restauration hors Neon du seul témoin synthétique est vérifiée dans DATA01. |
 | `npm run proof:browser` | Chromium et PGlite sur une origine fictive interceptée. |
-| `npm run proof:browser -- --postgres` | Même navigateur avec PostgreSQL natif. Le gestionnaire de décisions et la transaction sont exécutés. L’authentification et le transport HTTP sont simulés. Les autres API sont indisponibles dans ce banc. |
+| `npm run proof:browser -- --postgres` | Même navigateur avec PostgreSQL natif. Les gestionnaires de décisions, finance, portail, SaaS et GED/ops03 sont exécutés et les transactions persistées. L’authentification et le transport HTTP sont simulés. |
 
 ## Lecture des résultats
 
 - Les 119 formulaires génériques ont chacun franchi création, édition, soumission et approbation distincte. Chaque auto-approbation est refusée et la société témoin ne voit rien. Le bilan comporte 476 événements d’audit et cinq réservations. Les 54 formulaires spécialisés refusent les lectures et créations génériques.
-- Chromium a activé les 173 formulaires natifs et vérifié le panneau spécialisé ou l’accès générique attendu. La navigation est automatisée. Seul le scénario Tiers est exercé ici de bout en bout entre le panneau, le gestionnaire serveur et le stockage. Deux utilisateurs interviennent puis une autre société relit une liste vide.
-- Les deux états de Tiers, à 1 366 et 390 pixels, passent le contrôle de débordement et les règles automatisées WCAG 2.0 et 2.1 A et AA d’axe-core. L’ouverture au clavier est exercée. Lecture d’écran, navigation complète, appareil physique et acceptation humaine restent à faire.
+- Chromium a activé les 173 formulaires natifs et vérifié le panneau spécialisé ou l’accès générique attendu. La navigation est automatisée. Le scénario Tiers et les parcours spécialisés ajoutés en REC04 exercent le panneau, le gestionnaire serveur et le stockage. Le contrôle de société témoin reste systématique dans les tests ciblés.
+- Les deux états de Tiers, à 1 366 et 390 pixels, ainsi que le panneau SaaS à 390 pixels, passent le contrôle de débordement et les règles automatisées WCAG 2.0 et 2.1 A et AA d’axe-core. L’ouverture au clavier est exercée. Lecture d’écran, navigation complète, appareil physique et acceptation humaine restent à faire.
 - Neuf formulaires historiques portent un signal de source incomplète. Chaque décision de conservation en brouillon, fusion ou archivage logique doit être accompagnée d’une provenance validée. Aucun import n’est déclenché.
 
 ## Avant toute recette distante
 
 Comparer sur la branche isolée l’état du schéma au [manifeste](../db/migrations.json). Les scripts de migration suivent un ordre précis et leur réexécution aveugle est exclue. Les tests locaux ne modifient ni la base distante ni ses droits.
 
-Réserver les fonctions à une Preview isolée. Vérifier le SHA déployé, deux sociétés fictives, les rôles distincts et les variables dans l’interface sécurisée. En particulier, `DIAVICIN_DB_PREVIEW_ENABLED` et `DIAVICIN_OPERATIONS_PREVIEW_ENABLED` contrôlent l’accès aux décisions. Le portail et le SaaS disposent de leurs propres indicateurs. Le parcours téléphonique MFA et la restauration hors site restent à prouver. Conserver pour chaque porte le SHA, l’environnement, le scénario accepté, le refus observé et le résultat expurgé. Aucun secret, facteur ou dossier réel dans les traces.
+Réserver les fonctions à une Preview isolée. Vérifier le SHA déployé, deux sociétés fictives, les rôles distincts et les variables dans l’interface sécurisée. En particulier, `DIAVICIN_DB_PREVIEW_ENABLED` et `DIAVICIN_OPERATIONS_PREVIEW_ENABLED` contrôlent l’accès aux décisions. Le portail et le SaaS disposent de leurs propres indicateurs. Le parcours téléphonique MFA, la connexion applicative distante et le stockage durable d’une sauvegarde complète hors site restent à prouver. Neon FREE preuve-migrations a 37 migrations réconciliées et 55 tables FORCE RLS. La tentative de déploiement Preview sur Vercel a été bloquée car la cible sûre n’était pas établie. Aucune promotion production. Conserver pour chaque porte le SHA, l’environnement, le scénario accepté, le refus observé et le résultat expurgé. Aucun secret, facteur ou dossier réel dans les traces.
 
 ## Fondements et portée
 

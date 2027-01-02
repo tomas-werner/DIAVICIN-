@@ -16,6 +16,8 @@ create policy private_file_scope on public.ged_private_files for select to diavi
  s.company_id=ged_private_files.company_id and s.document_id=ged_private_files.document_id and s.document_version=ged_private_files.version
  and s.subject_id=nullif(current_setting('app.user_id',true),'')::uuid and s.active));
 create role diavicin_ged_executor nologin nosuperuser nocreatedb nocreaterole nobypassrls;
+-- PostgreSQL 16+ non-superuser migration owner needs temporary SET membership.
+grant diavicin_ged_executor to current_user with set true, inherit false;
 grant usage,create on schema public to diavicin_ged_executor;
 grant select on public.memberships,public.documents,public.ged_document_versions to diavicin_ged_executor;
 grant insert on public.documents,public.ged_document_versions,public.ged_review_scopes,public.ged_private_files to diavicin_ged_executor;
@@ -58,6 +60,7 @@ begin
 end $$;
 alter function public.execute_ged_intake() owner to diavicin_ged_executor;
 revoke create on schema public from diavicin_ged_executor;
+revoke set option for diavicin_ged_executor from current_user;
 revoke all on function public.execute_ged_intake() from public,diavicin_app;
 create trigger execute_ged_intake after insert on public.business_events for each row execute function public.execute_ged_intake();
 commit;

@@ -3,6 +3,8 @@ begin;
 alter table public.business_events drop constraint business_events_domain_check;
 alter table public.business_events add check(domain in ('referentiels','admin','workflow','finance'));
 create role diavicin_finance_executor nologin nosuperuser nocreatedb nocreaterole nobypassrls;
+-- PostgreSQL 16+ non-superuser migration owner needs temporary SET membership.
+grant diavicin_finance_executor to current_user with set true, inherit false;
 grant usage,create on schema public to diavicin_finance_executor;
 grant select on public.records,public.finance_periods,public.finance_accounts,public.finance_journals,
  public.finance_proposals,public.finance_postings,public.finance_lines,public.memberships,public.business_events to diavicin_finance_executor;
@@ -69,6 +71,7 @@ begin
 end $$;
 alter function public.execute_finance_review() owner to diavicin_finance_executor;
 revoke create on schema public from diavicin_finance_executor;
+revoke set option for diavicin_finance_executor from current_user;
 revoke all on function public.execute_finance_review() from public,diavicin_app;
 create trigger execute_finance_review after insert on public.business_events for each row execute function public.execute_finance_review();
 commit;

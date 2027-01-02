@@ -1,5 +1,7 @@
 begin;
 create role diavicin_hr_executor nologin nosuperuser nocreatedb nocreaterole nobypassrls;
+-- PostgreSQL 16+ non-superuser migration owner needs temporary SET membership.
+grant diavicin_hr_executor to current_user with set true, inherit false;
 grant usage,create on schema public to diavicin_hr_executor;
 grant select on public.memberships,public.hr_access_grants to diavicin_hr_executor;
 grant insert on public.hr_access_grants to diavicin_hr_executor;
@@ -29,6 +31,7 @@ begin
 end $$;
 alter function public.execute_hr_grant() owner to diavicin_hr_executor;
 revoke create on schema public from diavicin_hr_executor;
+revoke set option for diavicin_hr_executor from current_user;
 revoke all on function public.execute_hr_grant() from public,diavicin_app;
 create trigger execute_hr_grant after insert on public.business_events for each row execute function public.execute_hr_grant();
 commit;

@@ -1,5 +1,7 @@
 begin;
 create role diavicin_portal_executor nologin nosuperuser nocreatedb nocreaterole nobypassrls;
+-- PostgreSQL 16+ non-superuser migration owner needs temporary SET membership.
+grant diavicin_portal_executor to current_user with set true, inherit false;
 grant usage,create on schema public to diavicin_portal_executor;
 grant select on public.memberships,public.records,public.portal_dossiers,public.portal_bindings to diavicin_portal_executor;
 grant insert on public.portal_dossiers,public.portal_bindings to diavicin_portal_executor;
@@ -32,6 +34,7 @@ begin
 end $$;
 alter function public.execute_portal_link() owner to diavicin_portal_executor;
 revoke create on schema public from diavicin_portal_executor;
+revoke set option for diavicin_portal_executor from current_user;
 revoke all on function public.execute_portal_link() from public,diavicin_app;
 create trigger execute_portal_link after insert on public.business_events for each row execute function public.execute_portal_link();
 commit;

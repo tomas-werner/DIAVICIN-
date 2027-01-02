@@ -14,11 +14,19 @@
   const get=async(url,opts={})=>{const r=await fetch(url,{credentials:'same-origin',cache:'no-store',signal,headers:{'Content-Type':'application/json','X-Diavicin-Expected-Identity':who},...opts});const x=await r.json();if(!r.ok||x.ok!==true)throw Error('refus');return x;};
   try{
    if(identity((await get('/api/auth/me')).user)!==who||seq!==ticket)return;
-   if(create){const body={action:'create',dossierId:$('portalDossier').value};if(v==='requests')body.category=$('portalCategory').value;else{body.purpose=$('portalPurpose').value;body.choice=$('portalChoice').checked;}const r=await get(path,{method:'POST',body:JSON.stringify(body)});if(r.durable!==true||r.sent!==false)throw Error('reponse');}
+   if(typeof create==='string'){
+     const ack=await get(path,{method:'POST',body:JSON.stringify({action:'withdraw',dossierId:create})});
+     if(!ack.durable||!ack.withdrawn)throw Error('retrait');
+   }else if(create){const body={action:'create',dossierId:$('portalDossier').value};if(v==='requests')body.category=$('portalCategory').value;else{body.purpose=$('portalPurpose').value;body.choice=$('portalChoice').checked;}const r=await get(path,{method:'POST',body:JSON.stringify(body)});if(r.durable!==true||r.sent!==false)throw Error('reponse');}
    const result=await get(path);if(identity((await get('/api/auth/me')).user)!==who||seq!==ticket)return;
    if(result.durable!==true||!Array.isArray(result.rows)||result.rows.length>50)throw Error('reponse');
    $('portalRows').replaceChildren();
-   for(const row of result.rows){const p=document.createElement('p');p.textContent=Object.values(row).join(' · ');$('portalRows').append(p);}
+   for(const row of result.rows){const p=document.createElement('p');p.textContent=Object.values(row).join(' · ');if(row.external_ref&&user.permissions.includes('create')){
+     const btn=document.createElement('button');btn.type='button';btn.textContent='Retirer définitivement mon accès à '+row.external_ref;
+     btn.onclick=()=>{if(confirm('Ce retrait ferme votre accès au dossier et à ses demandes. Continuer ?'))run(row.id)};
+     p.append(btn);
+    }
+    $('portalRows').append(p);}
    say(result.rows.length+' élément(s). Aucun envoi externe.');
   }catch{if(seq===ticket){$('portalRows').replaceChildren();say('Action refusée ou indisponible.');}}finally{if(seq===ticket){busy=false;controls();}}
  }

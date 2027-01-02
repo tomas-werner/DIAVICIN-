@@ -8,7 +8,7 @@ Reprise du 01/01/2027, parent vérifié `e338c55d688b`. Préproduction fictive, 
 - [ ] REF01 — Six référentiels fictifs accessibles dans Décisions de recette, versions et revue distincte sous RLS. Contrôles des doublons, validités, dépendances et fusion par lien sans réaffectation. Reste à rapprocher le registre des tables commerciales historiques et à valider les écrans sur Preview.
 - [ ] ADM01 — Six écrans de décision. Deux administrateurs distincts peuvent révoquer un membre non administrateur. La politique SQL empêche toute nouvelle session et toute réutilisation à la requête suivante. Restent le parcours sur Preview et le traitement des administrateurs. Les avis de rôle, audit et sauvegarde ne créent aucun droit ni restauration.
 - [ ] WF01 — Le circuit restreint les approbations et rejets des fiches génériques. Une délégation datée peut désigner un autre contrôleur. La file SQL conserve les rappels et notifications sans doublon ni envoi. Restent la recette Preview des six écrans et le suivi de lecture de la file. Les écrans de préparation historiques restent distincts.
-- [~] PORT02 : contrats/demandes/consentements testés; preuve intégrée PostgreSQL et raccordement canonique restent ouverts. int-portal01 bloque sans PGlite. Tests : flowportals, portalaccess, portalrequests126. [État détaillé](REF01-REC04-ETAT-TESTS.md).
+- [ ] PORT02 — Quatre types de dossiers nécessitent un lien vers la bonne fiche validée et sa version. Le retrait coupe la lecture, les demandes et les consentements pour ce sujet. Il faut alimenter les liens après contrôle de la correspondance métier. Les dossiers sans lien sont volontairement masqués. Recette Preview à faire.
 - [~] SAAS02 : supervision et simulation sans paiement testées; cycle intégré et séparation opérateur restent ouverts. int-saas01 bloque sans PGlite. Tests : saasops, saasbilling127. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 - [~] HR03 : parcours synthétiques et habilitations testés; persistance RH/paie et validation métier restent ouvertes. int-hr02-dossiers bloque sans PGlite. Tests : erp07-hr, hr, hrdossier, payroll, leaves, int06a-hr-access, int06b-hr-scoped. [État détaillé](REF01-REC04-ETAT-TESTS.md).
 - [~] GED03 : lecture GED/OCR et garde-fous testés; versions, quarantaine persistée et validation humaine restent ouvertes. int09b-ged-versions bloque sans PGlite. Tests : int08a-ged-read, gedassets, cloudinaryged238, ocr-intake. [État détaillé](REF01-REC04-ETAT-TESTS.md).
@@ -77,3 +77,11 @@ Le circuit restreint les approbations et rejets des fiches génériques. Une dé
 Tests réussis — wf01, int09c, int09a, workflow, int01-transition et syntaxe navigateur.
 
 Restent la recette Preview des six écrans et le suivi de lecture de la file. Les écrans de préparation historiques restent distincts.
+
+### PORT02
+
+Quatre types de dossiers nécessitent un lien vers la bonne fiche validée et sa version. Le retrait coupe la lecture, les demandes et les consentements pour ce sujet.
+
+Tests réussis — port02, int-portal01, flowportals, portalaccess, portalrequests126 et syntaxe navigateur.
+
+Il faut alimenter les liens après contrôle de la correspondance métier. Les dossiers sans lien sont volontairement masqués. Recette Preview à faire.

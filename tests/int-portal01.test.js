@@ -7,7 +7,7 @@ import {sessionTransaction} from '../api/_lib/session-store.js';
 const db=new PGlite({extensions:{pgcrypto}}),id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
 const u=(c,n)=>({companyId:id(c),userId:id(n),product:'portal',role:'editor'});
 try{
- for(const f of ['schema','rls-force-proof','erp01b-preview','int-auth02-sessions-preview','int-portal01-preview'])await db.exec(readFileSync(new URL('../db/'+f+'.sql',import.meta.url),'utf8'));
+ for(const f of ['schema','rls-force-proof','erp01b-preview','int-auth02-sessions-preview','int-portal01-preview','port02-preview'])await db.exec(readFileSync(new URL('../db/'+f+'.sql',import.meta.url),'utf8'));
  for(const c of [1,2]){
   await db.query("insert into companies(id,name) values($1,'FICTIF')",[id(c)]);
   for(const n of [c*10+1,c*10+2]){
@@ -18,6 +18,12 @@ try{
  for(const [i,k] of ['buyer','tenant','coowner','supplier'].entries())await db.query("insert into portal_dossiers(company_id,id,subject_id,kind,external_ref,status,active) values($1,$2,$3,$4,$5,'En cours',true)",[id(1),id(100+i),id(11),k,'FICTIF-'+i]);
  await db.query("insert into portal_dossiers(company_id,id,subject_id,kind,external_ref,status,active) values($1,$2,$3,'buyer','FICTIF-TEMOIN','En cours',true)",[id(1),id(105),id(12)]);
  await db.query("insert into portal_dossiers(company_id,id,subject_id,kind,external_ref,status,active) values($1,$2,$3,'buyer','FICTIF-B','En cours',true)",[id(2),id(106),id(21)]);
+ for(const [i,k] of ['buyer','tenant','coowner','supplier','buyer','buyer'].entries()){
+  const [m,f]={buyer:['crm','Clients / acquéreurs'],tenant:['locatif','Baux'],coowner:['syndic','Copropriétaires'],supplier:['achats','Fournisseurs']}[k];
+  const cid=id(i===5?2:1);
+  await db.query("insert into records(id,company_id,module,form,status) values($1,$2,$3,$4,'Validé')",[id(300+i),cid,m,f]);
+  await db.query('insert into portal_bindings values($1,$2,$3,$4,$5,1)',[cid,id(i<4?100+i:101+i),id(i<4?11:i===4?12:21),k,id(300+i)]);
+ }
  await db.exec('set role diavicin_app');
  const run=async(actor,view,action,input={})=>{await db.query("select set_config('app.company_id',$1,false),set_config('app.user_id',$2,false)",[actor.companyId,actor.userId]);return portalStore(db,actor,view,action,input)};
  const a=u(1,11),other=u(1,12),b=u(2,21);

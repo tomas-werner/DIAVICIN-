@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {actor,id,fixture} from './helpers/preview.mjs';
+import {portalStore} from '../api/_lib/portal-store.js';
+await fixture(async(db,as)=>{
+ const u=actor(14,'editor','portal'),dossierId=id(81);
+ const run=(view='buyer',action='list',input={},who=u)=>as(who,c=>portalStore(c,who,view,action,input));
+ await db.query("insert into portal_dossiers values($1,$2,$3,'buyer','FICTIF-A','En cours',true)",[id(1),dossierId,id(14)]);
+ assert.equal((await run()).rows.length,0);
+ await db.query("insert into records(id,company_id,module,form,status) values($1,$2,'crm','Prospects','Validé')",[id(82),id(1)]);
+ await db.query("insert into portal_bindings values($1,$2,$3,'buyer',$4,1)",[id(1),dossierId,id(14),id(82)]);
+ assert.equal((await run()).rows.length,0);
+ await db.query("update records set form='Clients / acquéreurs' where id=$1",[id(82)]);
+ assert.deepEqual(Object.keys((await run()).rows[0]).sort(),['external_ref','id','status']);
+ await db.query('update records set row_version=2 where id=$1',[id(82)]);
+ assert.equal((await run()).rows.length,0);
+ await db.query('update portal_bindings set record_version=2 where dossier_id=$1',[dossierId]);
+ await run('requests','create',{dossierId,category:'document'});
+ await assert.rejects(run('buyer','withdraw',{dossierId},actor(24,'editor','portal')),/dossier_refuse/);
+ await assert.rejects(run('buyer','withdraw',{dossierId},actor(13,'reviewer','portal')),/dossier_refuse/);
+ assert((await run('buyer','withdraw',{dossierId})).withdrawn);
+ assert.equal((await run()).rows.length,0);
+ assert.equal((await run('requests')).rows.length,0);
+ await assert.rejects(run('consents','create',{dossierId,purpose:'suivi_demande',choice:true}),/dossier_refuse/);
+});
+console.log('PORT02 — dossier sans lien, erreur de type, version, retrait et refus A/B');

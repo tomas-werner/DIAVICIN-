@@ -1,5 +1,7 @@
 (()=>{
  const routes={
+   'compta|Écritures':{finance_post:'Proposer une écriture fictive',finance_reverse:'Contrepasser une écriture fictive'},
+   'compta|Clôture':{finance_close:'Clôturer une période fictive'},
    'ged|Documents':{ged_check:'Placer un PDF fictif en quarantaine'},
    'ged|Scan OCR':{ged_check:'Contrôler la transcription de test'},
    'ged|Validation OCR':{ged_check:'Revue humaine du PDF fictif'},

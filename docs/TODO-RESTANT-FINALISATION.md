@@ -6,7 +6,7 @@
 
 - [x] INT-AUTH03 : gestion personnelle des sessions actives et révocation des autres sessions, sous identité et RLS ; aucun droit supplémentaire sur les autres sujets.
 - [x] AUTH04 : récupération MFA avec codes à usage unique de 128 bits hachés, consommation atomique et anti-rejeu, révocation des sessions, limitation PostgreSQL des tentatives par empreinte HMAC, audit sans facteur secret. API Preview + écran de secours ajoutés. Tests ciblés verts et preuve PostgreSQL FREE réelle sur `preuve-migrations` (RLS, isolation, consommation concurrente, limiteur). Détail : [INT-AUTH04](INT-AUTH04-PREUVES.md). La recette login téléphone/Preview reste ouverte; les 13 P0 ne sont pas fermées.
-- [~] FIN01 (partiel, non clôturé) : tests ERP-02A/02B, INT-02A/B/C et vérification migration passés. Sur Neon FREE `preuve-migrations`, RLS/FORCE RLS et droits INSERT/SELECT sans UPDATE/DELETE vérifiés; l’INSERT applicatif de preuve a été refusé par le connecteur, aucun posting durable revendiqué. Restent API et six parcours intégrés, posting sous rôle applicatif, A/B, clôture/contrepassation, états rapprochés et recette Preview. [Preuves](FIN01-PREUVES.md). Le banc local [DATA01](DATA01-PREUVES.md) dispose d’un rôle de preuve séparé. FIN01 reste au même stade.
+- [~] FIN01 — Posting fictif via validation distincte, déclencheur propriétaire NOLOGIN sans BYPASSRLS, contrepassation et clôture, six consultations contrôlées. Test natif PostgreSQL et suite npm test 317/317 réussis. Reste — Plan CGNC, allocations de lettrage, certification des états et Preview distante à valider. Aucun compte réglementaire ni donnée réelle.
 - [ ] REF01 — Six référentiels fictifs accessibles dans Décisions de recette, versions et revue distincte sous RLS. Contrôles des doublons, validités, dépendances et fusion par lien sans réaffectation. Reste à rapprocher le registre des tables commerciales historiques et à valider les écrans sur Preview.
 - [ ] ADM01 — Six écrans de décision administrative soumis au MFA, y compris la lecture et le rejet. Deux administrateurs distincts peuvent révoquer un membre non administrateur. La politique SQL empêche toute nouvelle session et toute réutilisation à la requête suivante. Restent le parcours sur Preview et le traitement des administrateurs. Les avis de rôle, audit et sauvegarde ne créent aucun droit ni restauration.
 - [ ] WF01 — Le circuit restreint les approbations et rejets des fiches génériques. Une délégation datée peut désigner un autre contrôleur. La file SQL conserve les rappels et notifications sans doublon ni envoi. Restent la recette Preview des six écrans et le suivi de lecture de la file. Les écrans de préparation historiques restent distincts.
@@ -159,3 +159,9 @@ La suite finale locale a réussi après installation verrouillée. Elle contient
 - HIST04 [`07a4247be4`](https://github.com/tomas-werner/DIAVICIN-/commit/07a4247be4b65664686e35329cdb3c8d68bdbece8862b0ec7ded3a3be14e7c4e)
 - DATA01 [`d28bc396f4`](https://github.com/tomas-werner/DIAVICIN-/commit/d28bc396f41292aae41caee2c84c2ab2b175900de2804aed6057cb1041b990e5)
 - REC04 est la révision qui introduit [le guide de reproduction](ARCHITECTURE-REPRISE.md) et [la recette des 119 formulaires](../tests/rec04.test.js).
+
+### FIN01 — reprise intégrée du 2 janvier 2027
+
+Posting fictif via validation distincte, déclencheur propriétaire NOLOGIN sans BYPASSRLS, contrepassation et clôture, six consultations contrôlées. Test natif PostgreSQL et suite npm test 317/317 réussis.
+
+Reste — Plan CGNC, allocations de lettrage, certification des états et Preview distante à valider. Aucun compte réglementaire ni donnée réelle.

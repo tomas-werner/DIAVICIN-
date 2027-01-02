@@ -35,7 +35,7 @@ export async function decide(c,u,def,action,input={}){
   check(u?.product==='business'&&validUuid(u.companyId)&&validUuid(u.userId)
     &&(u.role==='admin'||(domain!=='admin'&&u.role==='reviewer'))
     &&can(u.role,action==='list'?'read':action==='propose'?'create':'approve'),'operation_refusee',403);
-  if(domain==='admin')check(u.mfa===true,'mfa_requise',403);
+  if(['admin','finance'].includes(domain))check(u.mfa===true,'mfa_requise',403);
   const proof=await c.query(`select relforcerowsecurity and row_security_active(oid)
     and not pg_has_role(current_user,relowner,'MEMBER')
     and not has_any_column_privilege(oid,'UPDATE,INSERT WITH GRANT OPTION')

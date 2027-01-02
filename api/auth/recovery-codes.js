@@ -1,7 +1,7 @@
 import {authConfigured,configuredUsers,requiresMfa,verifyPassword,verifiedRequest,sameOriginMutation} from '../_lib/auth.js';
 import {sessionTransaction,touchSession} from '../_lib/session-store.js';
 import {recoveryCodes} from '../_lib/mfa.js';
-import {replaceRecoveryCodes,recordRecoveryEvent} from '../_lib/recovery-store.js';
+import {lockRecovery,replaceRecoveryCodes,recordRecoveryEvent} from '../_lib/recovery-store.js';
 import {guardRoute} from '../_lib/route-guard.js';
 
 export function createHandler({env=process.env,transaction=sessionTransaction}={}){
@@ -19,18 +19,18 @@ export function createHandler({env=process.env,transaction=sessionTransaction}={
   if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>k!=='password')||typeof body.password!=='string'||Buffer.byteLength(body.password)>1024)return res.status(400).json({ok:false,error:'requete_invalide'});
   const configured=configuredUsers(env).find(u=>u.email===user.email&&u.companyId===user.companyId&&u.userId===user.userId&&u.product==='business');
   const check=await transaction(env,user,async c=>{
+   await lockRecovery(c,user);
    if(!await touchSession(c,user,payload))return {ok:false,error:'session_revoquee_ou_inactive'};
    if(!configured||!requiresMfa(configured)||!verifyPassword(body.password,configured.passwordHash)){
     await recordRecoveryEvent(c,user,'mfa.recovery.denied');return {ok:false,error:'password_refuse'};
    }
-   return {ok:true};
+   const codes=recoveryCodes();
+   const {issued}=await replaceRecoveryCodes(c,user,codes);
+   return {ok:true,codes,issued};
   },undefined,{extraTables:['auth_recovery_codes','auth_security_events']});
   if(!check.ok)return res.status(check.status||503).json({ok:false,error:'recuperation_indisponible'});
   if(!check.result.ok)return res.status(401).json({ok:false,error:'reauthentification_refusee'});
-  const codes=recoveryCodes();
-  const issued=await transaction(env,user,c=>replaceRecoveryCodes(c,user,codes),undefined,{extraTables:['auth_recovery_codes','auth_security_events']});
-  if(!issued.ok)return res.status(issued.status||503).json({ok:false,error:'recuperation_indisponible'});
-  return res.status(200).json({ok:true,codes,issued:issued.result.issued,shownOnce:true});
+  return res.status(200).json({...check.result,shownOnce:true});
  };
 }
 export default createHandler();

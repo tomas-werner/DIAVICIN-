@@ -106,7 +106,15 @@ $('exportBtn').onclick=()=>{const rows=load(),cols=fieldsFor(),cell=v=>{let s=St
 render();
 // --- Auth DIAVICIN (lot 1) ---
 window.DIAVICIN_USER=null;
-async function refreshSession(){window.dispatchEvent(new CustomEvent('diavicin:record-session',{detail:null}));try{const r=await fetch('/api/auth/me');const x=await r.json();window.DIAVICIN_USER=x.user;window.dispatchEvent(new CustomEvent('diavicin:record-session',{detail:x.user}));
+let sessionEpoch=0;
+window.addEventListener('diavicin:record-session',()=>{
+  ++sessionEpoch;
+  $('recoveryCodesOutput').textContent='';
+  $('recoveryCodesPassword').value='';
+  $('recoveryCodesStatus').textContent='Renouveler révoque les codes précédents.';
+  $('recoveryCodesPanel').hidden=true;
+});
+async function refreshSession(){window.DIAVICIN_USER=null;window.dispatchEvent(new CustomEvent('diavicin:record-session',{detail:null}));const ticket=sessionEpoch;try{const r=await fetch('/api/auth/me',{cache:'no-store'});const x=await r.json();if(ticket!==sessionEpoch)return;window.DIAVICIN_USER=x.user;window.dispatchEvent(new CustomEvent('diavicin:record-session',{detail:x.user}));
   $('sessionBadge').textContent=x.user?('Connecté : '+x.user.name+' · '+x.user.role):(x.authConfigured?'Non connecté':'Auth non configurée');
   $('authState').textContent=x.user?('Session active — '+x.user.email+' ('+x.user.role+') · '+x.user.company):(x.authConfigured?'Connectez-vous avec votre compte DIAVICIN.':'Aucun compte configuré : fournir e-mail admin, hash mot de passe et secret de session en variables chiffrées.');
   $('logoutBtn').hidden=!x.user;$('loginForm').querySelector('button[type=submit]').hidden=Boolean(x.user);
@@ -120,12 +128,14 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();
   const x=await r.json();$('loginPassword').value='';$('loginTotp').value='';$('loginRecoveryCode').value='';
   $('authState').textContent=r.ok?('Bienvenue '+x.user.name):('Connexion refusée : '+(x.detail||x.error));refreshSession();});
 $('recoveryCodesForm').addEventListener('submit',async e=>{e.preventDefault();
+  const epoch=sessionEpoch;
   const who=window.DIAVICIN_USER?.companyId+'|'+window.DIAVICIN_USER?.userId;
   $('recoveryCodesOutput').textContent='';$('recoveryCodesStatus').textContent='Vérification et renouvellement en cours…';
   try{const r=await fetch('/api/auth/recovery-codes',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-Diavicin-Expected-Identity':who},body:JSON.stringify({password:$('recoveryCodesPassword').value})});const x=await r.json();
+    if(epoch!==sessionEpoch)return;
     $('recoveryCodesPassword').value='';if(!r.ok||x.ok!==true||!Array.isArray(x.codes))throw Error('refus');
     $('recoveryCodesOutput').textContent=x.codes.join('\n');$('recoveryCodesStatus').textContent='Codes affichés une fois. Enregistrez-les dans un gestionnaire sécurisé; cette page ne les stocke pas.';
-  }catch{$('recoveryCodesPassword').value='';$('recoveryCodesOutput').textContent='';$('recoveryCodesStatus').textContent='Renouvellement refusé ou indisponible.';}
+  }catch{if(epoch!==sessionEpoch)return;$('recoveryCodesPassword').value='';$('recoveryCodesOutput').textContent='';$('recoveryCodesStatus').textContent='Renouvellement refusé ou indisponible.';}
 });
 $('logoutBtn').onclick=async()=>{window.dispatchEvent(new CustomEvent('diavicin:record-session',{detail:null}));await fetch('/api/auth/logout',{method:'POST'});refreshSession();};
 refreshSession();

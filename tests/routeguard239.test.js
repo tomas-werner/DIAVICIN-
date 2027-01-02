@@ -16,4 +16,6 @@ a.equal(guardRoute({role:"viewer",product:"portal"},"GET","/api/specialized-prop
 a.equal(guardRoute({role:"editor",product:"portal"},"POST","/api/portal").allowed,true);
 a.equal(guardRoute({role:'admin',product:'saas'},'GET','/api/saas').allowed,true);
 a.equal(guardRoute({role:'admin',product:'business'},'GET','/api/saas').allowed,false);
+a.equal(guardRoute(editor,'GET','/api/portal').allowed,false);
+a.equal(guardRoute({...editor,product:'portal'},'POST','/api/records',{product:'portal'}).allowed,false);
 console.log('routeguard239 OK');

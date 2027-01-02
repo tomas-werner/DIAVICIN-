@@ -41,3 +41,15 @@ Critère par formulaire : référentiel/modele métier, persistance transactionn
 13. FREE : quotas et conditions vérifiés, procédures exploitation ; aucun paiement.
 
 Chaque porte nécessite preuve runtime identifiée et reproductible. Aucune fermeture sur une simple suite locale. ERP-10 après pilote seulement.
+
+## Reprise technique du 2 janvier 2027
+
+Les preuves ci-dessous portent sur des données synthétiques locales. Les états précédents sont historiques. Aucune porte P0 fermée.
+
+### Socle
+
+PGlite 0.6.4 installé avec npm ci. Le manifeste inclut AUTH04 et FIN01. La délivrance des codes et la vérification de session partagent une transaction. La route impose le produit et les codes disparaissent au changement de session.
+
+Tests réussis — int-rec03-cumulative, int-auth04-recovery, routeguard239, abac235, int-auth03-sessions, syntaxe app.js.
+
+La preuve d’enrôlement MFA téléphone en Preview reste ouverte.

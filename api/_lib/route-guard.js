@@ -33,6 +33,7 @@ export function guardRoute(user,method,path,resource={},policy={}){
   const route=ROUTES[`${method} ${path}`];
   if(!route)return{allowed:false,reason:'route_inconnue',status:404,writePerformed:false};
   if(route.public)return{allowed:true,reason:'route_publique_etat',status:200,writePerformed:false};
-  const decision=decideAccess(user,route.action,{...resource,product:resource.product||route.product},policy);
+  if(resource.product!==undefined&&resource.product!==route.product)return {allowed:false,reason:'produit_refuse',status:403,writePerformed:false};
+  const decision=decideAccess(user,route.action,{...resource,product:route.product},policy);
   return{...decision,status:decision.allowed?200:!user?401:403};
 }

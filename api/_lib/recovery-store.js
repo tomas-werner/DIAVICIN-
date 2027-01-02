@@ -42,8 +42,14 @@ export async function replaceRecoveryCodes(client,user,codes){
   return {issued:codes.length};
 }
 
+// Même ordre de verrouillage pour le renouvellement et la récupération.
+export async function lockRecovery(client,user){
+  await client.query("select pg_advisory_xact_lock(hashtextextended($1,0))",['recovery|'+user.companyId+'|'+user.userId]);
+}
+
 export async function recoverSession(client,user,payload,code){
   if(!validUuid(user?.companyId)||!validUuid(user?.userId)||!payload?.jti)fail('identite_recuperation_invalide',401);
+  await lockRecovery(client,user);
   let codeHash;
   try{codeHash=hashRecovery(code);}catch{await recordRecoveryEvent(client,user,'mfa.recovery.denied');return false;}
   const consumed=await client.query(`update public.auth_recovery_codes set consumed_at=clock_timestamp()

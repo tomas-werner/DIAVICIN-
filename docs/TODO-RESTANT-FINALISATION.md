@@ -238,3 +238,6 @@ Reste — Preview Vercel non actualisée : target preview rejeté 400, déploiem
 - [~] P0-13 : Neon FREE/Vercel Hobby observés, 4/10 branches, garde FREE à échec fermé ; sept métriques inconnues et usage non commercial non confirmé.
 
 Vérification finale : 330/330 commandes réussies, 21 fichiers ciblés, build et OCR verts. **0/13 P0 fermées** ; le détail des preuves, limites, sources de recherche et blocages personnels/techniques est dans [P0-CLOTURE-PREUVES](P0-CLOTURE-PREUVES.md). Production NO-GO.
+
+### P0-09 — garde des octets, reprise du 2 janvier 2027
+La revue GED refuse désormais une fiche sans fichier privé réellement persisté : plus de reconstruction d'octets de substitution. Le nouveau déclencheur PostgreSQL vérifie l'empreinte et l'égalité du document avec le PDF synthétique canonique, y compris pour une insertion SQL directe ; un ancien état approuvé sans octets ne permet plus de classer. Lecture contrôlée par la même validation canonique. Tests négatifs directs et parcours privé/OCR sur PostgreSQL natif réussis. Migration 38 locale ; reste la réconciliation distante (connexion Neon refusée INVALID_ARGUMENT), le moteur antivirus pour des fichiers non synthétiques et la recette Preview. Aucun fichier externe activé ; P0-09 ouverte.

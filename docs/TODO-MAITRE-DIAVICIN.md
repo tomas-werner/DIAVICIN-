@@ -480,3 +480,6 @@ Les onze lots ont été traités par ordre, avec un commit vérifié et tests ci
 ## Reprise P0 — 2 janvier 2027
 
 HTTPS local et PostgreSQL TLS natif avec authentification réelle synthétique ; témoin d'audit indépendant de la base, copie Neon isolée complète et restauration locale native chiffrée intégrale ; garde FREE à échec fermé. Suite 330/330, 21 fichiers ciblés et recette Chromium/OCR réussis. Toujours 0/13 P0 fermées, production NO-GO : Preview distante, téléphone et acceptations métier, sauvegarde intégrale hors site durable, gouvernance GitHub/quotas FREE restent ouvertes. Voir [preuves et conditions exactes](P0-CLOTURE-PREUVES.md) et [to-do](TODO-RESTANT-FINALISATION.md).
+
+### P0-09 — garde des octets
+Correction du faux témoin GED reconstruit : octets privés obligatoires, contrôle canonique SQL et API, classification bloquée si le témoin physique manque. Migration 38 testée localement. P0-09 reste ouverte, voir [to-do](TODO-RESTANT-FINALISATION.md).

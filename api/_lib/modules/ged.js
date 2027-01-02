@@ -56,7 +56,8 @@ export async function quarantine(c,u,action,input={}){
   const {ref,ocr}=first?input.data:old;
   check(action!=='approve'||ref===ocr,'ocr_a_corriger');
   const stored=(await c.query('select bytes from public.ged_private_files where company_id=$1 and document_id=$2 and version=$3',k)).rows[0];
-  const hash=inspectFixture(stored?Buffer.from(stored.bytes):fixturePdf(ref),ref);
+  check(stored,'fichier_introuvable',404);
+  const hash=inspectFixture(Buffer.from(stored.bytes),ref);
   const phase=first?'pending':action==='approve'?'approved':'rejected';
   const result=await c.query(`insert into public.ged_quarantine(company_id,document_id,document_version,
     sha256,author_id,actor_id,ref,ocr,step,phase) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning *`,
